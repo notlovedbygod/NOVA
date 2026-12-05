@@ -28,15 +28,27 @@ object BuiltInThemes {
     /** Settings value of `UserSettings.selectedThemeId` for the Modern theme. */
     const val MODERN_ID = "builtin:modern"
 
-    /** Whether [id] names a theme provided by this object. */
-    fun isBuiltIn(id: String?): Boolean = id == MODERN_ID
+    /** Settings value of `UserSettings.selectedThemeId` for NOVA, the default look of this fork. */
+    const val NOVA_ID = "builtin:nova"
+
+    /** The theme used when the user never picked one (`selectedThemeId == null`) or picked one that is gone. */
+    const val DEFAULT_ID = NOVA_ID
+
+    /** Whether [id] names a JSON theme provided by this object (not the plain Millennium look). */
+    fun isBuiltIn(id: String?): Boolean = id == MODERN_ID || id == NOVA_ID
 
     private val modern: ThemePackage by lazy { ThemePackage(MODERN_JSON, emptyMap()) }
+    private val nova: ThemePackage by lazy { ThemePackage(novaThemeJson, emptyMap()) }
 
     /** Parses the Modern theme; the id inside its JSON is internal, the selectable id is [MODERN_ID]. */
-    fun loadModern(cacheDir: String): LoadedTheme {
-        val base = requireNotNull(loadTheme(modern, cacheDir, LinkedHashSet())) { "built-in Modern theme is invalid" }
-        // Modern swaps the Iconsax set for Lucide. Vectors can't be expressed in JSON (a package can't ship
+    fun loadModern(cacheDir: String): LoadedTheme = load(modern, cacheDir, "Modern")
+
+    /** Parses NOVA (Modern's components plus the NOVA tokens); the selectable id is [NOVA_ID]. */
+    fun loadNova(cacheDir: String): LoadedTheme = load(nova, cacheDir, "NOVA")
+
+    private fun load(pkg: ThemePackage, cacheDir: String, name: String): LoadedTheme {
+        val base = requireNotNull(loadTheme(pkg, cacheDir, LinkedHashSet())) { "built-in $name theme is invalid" }
+        // Built-in themes swap the Iconsax set for Lucide. Vectors can't be expressed in JSON (a package can't ship
         // code), so only built-in themes carry them; MillenniumIcon applies them to every icon it draws.
         val icons = lucideIconReplacements.mapValues { ThemeIcon.Vector(it.value) }
         return LoadedTheme(
@@ -46,10 +58,6 @@ object BuiltInThemes {
     }
 }
 
-/**
- * "Modern": a neutral, flat look in the spirit of shadcn/ui's zinc palette. Solid surfaces, 1px hairline
- * borders, small radii, no gloss, no hover scaling; the primary action is the foreground colour. Icons are Lucide.
- */
 internal const val MODERN_JSON = """
 {
   "schema": "1.3.0",

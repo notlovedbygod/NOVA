@@ -131,11 +131,24 @@ class ThemeRuntime(settings: UserSettingsSource, themes: ThemePackageRepository)
     private data class Selection(val id: String?, val palette: MillenniumPalette, val parameters: Map<String, String>)
 
     val precompiled: StateFlow<PrecompiledTheme> = combine(
-        settings.userSettings.map { Selection(it.selectedThemeId, it.palette, parametersFor(it.selectedThemeId, it.themeParameters)) }
+        settings.userSettings.map {
+            // A fresh install has no selection; its parameters are stored under the default theme's id.
+            val paramsId = it.selectedThemeId ?: BuiltInThemes.DEFAULT_ID
+            Selection(it.selectedThemeId, it.palette, parametersFor(paramsId, it.themeParameters))
+        }
             .distinctUntilChanged(),
         themes.installed,
     ) { selection, installed -> Pair(themes.themeFor(selection.id, installed), selection) }
         .distinctUntilChanged { a, b -> a.first === b.first && a.second == b.second }
         .mapLatest { (loaded, selection) -> PrecompiledTheme.create(loaded, selection.palette, selection.parameters) }
-        .stateIn(scope, SharingStarted.Eagerly, PrecompiledTheme.create(null, settings.userSettings.value.palette))
+        .stateIn(scope, SharingStarted.Eagerly, initial(settings, themes))
+
+    private companion object {
+        /** Compile the default theme up front on a fresh install, so the first frame isn't the Millennium look. */
+        fun initial(settings: UserSettingsSource, themes: ThemePackageRepository): PrecompiledTheme {
+            val current = settings.userSettings.value
+            val loaded = if (current.selectedThemeId == null) themes.themeFor(null, emptyList()) else null
+            return PrecompiledTheme.create(loaded, current.palette)
+        }
+    }
 }

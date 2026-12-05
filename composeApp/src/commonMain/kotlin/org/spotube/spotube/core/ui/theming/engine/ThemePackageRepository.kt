@@ -100,9 +100,25 @@ class ThemePackageRepository(private val dataDir: String, private val cacheDir: 
     /** The bundled Modern theme (`builtin:modern`); no package, nothing to install or remove. */
     val modern: LoadedTheme = BuiltInThemes.loadModern(cacheDir)
 
-    /** The theme to apply for the selected id: a built-in one, an installed one, or null for the plain Millennium look. */
+    /** The bundled NOVA theme (`builtin:nova`), the default look. */
+    val nova: LoadedTheme = BuiltInThemes.loadNova(cacheDir)
+
+    /** The built-in JSON theme for [id], or null when [id] is not one. */
+    fun builtIn(id: String?): LoadedTheme? = when (id) {
+        BuiltInThemes.MODERN_ID -> modern
+        BuiltInThemes.NOVA_ID -> nova
+        else -> null
+    }
+
+    /**
+     * The theme to apply for the selected id: a built-in one, an installed one, or null for the plain Millennium look.
+     * No selection yet (a fresh install) means the default, NOVA. Explicit selections are honoured as upstream does:
+     * Millennium, legacy `builtin:<palette>` ids and themes that are no longer installed all mean the Millennium look.
+     */
     fun themeFor(selectedId: String?, installed: List<LoadedTheme>): LoadedTheme? = when {
-        BuiltInThemes.isBuiltIn(selectedId) -> modern
+        selectedId == null -> builtIn(BuiltInThemes.DEFAULT_ID)
+        selectedId == BuiltInThemes.MILLENNIUM_ID -> null
+        BuiltInThemes.isBuiltIn(selectedId) -> builtIn(selectedId)
         else -> installed.firstOrNull { it.id == selectedId }
     }
 

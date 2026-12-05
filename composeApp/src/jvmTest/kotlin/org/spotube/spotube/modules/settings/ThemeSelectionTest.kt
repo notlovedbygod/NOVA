@@ -24,8 +24,13 @@ import kotlin.test.assertEquals
 
 class ThemeSelectionTest {
     @Test
+    fun noSelectionMeansTheNovaDefault() {
+        assertEquals(BuiltInThemes.NOVA_ID, normalizeSelectedThemeId(null, listOf("mine")))
+    }
+
+    @Test
     fun legacyAndUnknownSelectionsMeanMillennium() {
-        for (legacy in listOf(null, "builtin:blue", "builtin:orange", "builtin:lime", "gone-theme", "")) {
+        for (legacy in listOf("builtin:blue", "builtin:orange", "builtin:lime", "gone-theme", "")) {
             assertEquals(BuiltInThemes.MILLENNIUM_ID, normalizeSelectedThemeId(legacy, listOf("mine")), "'$legacy'")
         }
     }
@@ -33,6 +38,7 @@ class ThemeSelectionTest {
     @Test
     fun knownSelectionsAreKept() {
         assertEquals(BuiltInThemes.MODERN_ID, normalizeSelectedThemeId(BuiltInThemes.MODERN_ID, emptyList()))
+        assertEquals(BuiltInThemes.NOVA_ID, normalizeSelectedThemeId(BuiltInThemes.NOVA_ID, emptyList()))
         assertEquals(BuiltInThemes.MILLENNIUM_ID, normalizeSelectedThemeId(BuiltInThemes.MILLENNIUM_ID, emptyList()))
         assertEquals("mine", normalizeSelectedThemeId("mine", listOf("mine", "other")))
     }
