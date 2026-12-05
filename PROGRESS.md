@@ -1,0 +1,24 @@
+# Progress log
+
+| Phase | Status | Evidence |
+|---|---|---|
+| 0 Environment audit | Done | ENVIRONMENT_AUDIT.md |
+| 1 Upstream audit + baseline build | Done | UPSTREAM_AUDIT.md, INITIAL_BUILD_REPORT.md (upstream APK built, 417/417 tests) |
+| 2 Feature inventory | Done | FEATURE_INVENTORY.md |
+| 3 Architecture | Done | ARCHITECTURE.md |
+| 4–5 Design system + redesign | Done as a theme (all screens via the theme engine) + home greeting + wordmark | DESIGN_SYSTEM.md, `NovaTheme.kt`, gallery renders, `NovaThemeTest` |
+| 6 Spotify plugin | Done: pinned, patched, built, bundled, first-run install + selection | PLUGIN_INTEGRATION.md, `BundledPluginActionTest`, APK contains the plugin |
+| 7 Feature work beyond upstream | Not done (e.g. listening history doesn't exist upstream and wasn't added) | FEATURE_INVENTORY.md |
+| 8 Performance | Measured off-device only | PERFORMANCE_REPORT.md |
+| 9 Tests | Done for what the environment allows: 430/430 JVM tests | TEST_PLAN.md, TEST_RESULTS.md, REGRESSION_REPORT.md |
+| 10 Security | Done (static review) | SECURITY_AUDIT.md |
+| 11 Branding | Done: name, icons, ids, data dirs, strings | `tools/nova/gen_icons.py`, `core/branding/` |
+| 12 CI/CD | Workflow written and running on GitHub | `.github/workflows/nova-release.yml`, PROJECT_STATUS.md |
+| 13 Docs + release | Done; release is drafted only on manual dispatch | README.md, RELEASE_NOTES.md, BUILD_*.md, INSTALLATION.md |
+
+## Log
+* 2026-12-05 — Environment audited; upstream 6.1.0 built (after SDK symlink, Maven mirror, compose-webview from
+  source). Design system, plugin bundling, branding and CI implemented.
+* 2026-12-05 — Spotify plugin built (needed placeholder properties in a second module; script fixed). NOVA APK built;
+  JVM tests 430/430 after updating one upstream test to the new default theme and providing audio fixtures.
+  Gallery render found a dark-mode background defect; fixed. CI fixed (runner Android SDK, upstream action versions).

@@ -1,0 +1,47 @@
+# Test results
+
+Environment: Linux x86_64 container (4 cores, 15 GB), OpenJDK 21, 2026-12-05. Only what is listed as run was run.
+
+## Automated — `./gradlew :composeApp:jvmTest --rerun-tasks`
+| | Upstream 6.1.0 (`29cf840c`) | NOVA (branch HEAD) |
+|---|---|---|
+| Test classes | 58 | 60 |
+| Tests | 417 | 430 |
+| Failures / errors | 0 / 0 | 0 / 0 |
+| Wall time | 1 min 12 s | — (rerun with `--rerun-tasks`, not timed) |
+
+New / changed NOVA tests, all passing: `NovaThemeTest` (5), `BundledPluginActionTest` (7), `ThemeSelectionTest`
+(4, one added), `ThemeRuntimeTest` (6, one adjusted: the default selection is now NOVA), `ThemeGalleryTest`
+(renders NOVA dark/light plus two parameter combinations).
+
+Notes, so the numbers are read correctly:
+* `AudioPlayerTest` (26 tests) needs libVLC and five audio files that upstream doesn't ship; without them all 26
+  fail in setup (seen in NOVA's first run; the test is unchanged from upstream, so upstream behaves the same). They were run with libVLC 3.0.20 installed and five generated 20 s sine-tone WAVs
+  in `composeApp/src/jvmTest/resources/test-audio/` (not committed); CI does the same.
+* `JamRoomClientIntegrationTest` / `JamSessionSimulationTest` need `JAM_TEST_URL` (a running jam-server); without it
+  they return early and are reported as passed. No jam-server was run.
+* First NOVA run: 27 failures = the 26 `AudioPlayerTest` (missing fixtures, environment) + `ThemeRuntimeTest`
+  asserting the old default (no theme). The latter was updated to the new intended default; it now also asserts that
+  an explicit Millennium selection still gives the stock look.
+
+## Visual check (ThemeGalleryTest renders, inspected by eye)
+`composeApp/build/theme-gallery/nova-*.png`. The first render showed a defect in dark mode: the background glow
+was semi-transparent and let the white base layer through. Fixed (opaque tint); re-rendered dark, light, Ember dark
+(radius 18, spacious) and Lagoon light (radius 4, compact): consistent, readable.
+
+## Builds
+| Build | Result |
+|---|---|
+| Upstream `assembleStableDebug` | Passed, 10 min 51 s (cold), APK 219,567,610 B |
+| NOVA `assembleStableDebug` | Passed, 1 min 48 s (warm caches from the upstream build), APK 220,361,759 B, `io.github.notlovedbygod.nova` 1.0.0 (1), contains `files/plugins/spotify.smplug` |
+| Spotify plugin `packageProductionPlugin` (patched) | Passed, 1 min 30 s, 905,437 B, SHA-256 `e0ebb63a…8042e94` |
+| Android release APK/AAB, Windows installer | CI only — see "CI" below |
+
+## CI (`.github/workflows/nova-release.yml`)
+See PROJECT_STATUS.md for the latest run's outcome (updated after each run).
+
+## Not tested (no means in this environment)
+* Live Spotify: sign-in, search, browse, library (no account).
+* Playback on a device, notification controls, Android UI on phone/tablet, Windows UI (no device, no Windows host).
+* The app was not launched interactively (headless container); screens were checked through the theme gallery
+  renders only.
