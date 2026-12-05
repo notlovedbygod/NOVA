@@ -268,7 +268,8 @@ class AudioPlayerTest {
     @Test
     fun `load with autoPlay false stays paused`() = runBlocking {
         player.load(testItems(1), autoPlay = false, startPosition = 0)
-        delay(200.milliseconds)
+        // A fixed 200 ms wait was flaky on slow CI runners; wait for the state instead (fails after the timeout).
+        awaitState(PlayerState.PAUSED)
 
         assertEquals(PlayerState.PAUSED, player.playerStateFlow.value)
     }
