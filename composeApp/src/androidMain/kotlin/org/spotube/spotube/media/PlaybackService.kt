@@ -56,6 +56,7 @@ import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.spotube.spotube.core.i18n.getString
+import org.spotube.spotube.widget.NowPlayingWidgets
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.notification_playback_channel_description
 import spotube.composeapp.generated.resources.notification_playback_channel_name
@@ -123,6 +124,7 @@ class PlaybackService : MediaLibraryService(), KoinComponent {
                 .build()
 
         addSession(librarySession)
+        NowPlayingWidgets.bind(this, audioPlayer, serviceScope)
 
         Log.i(TAG, "Library session created")
     }
@@ -161,6 +163,7 @@ class PlaybackService : MediaLibraryService(), KoinComponent {
 
     override fun onDestroy() {
         Log.i(TAG, "onDestroy")
+        NowPlayingWidgets.unbind(this)
         removeSession(librarySession)
         librarySession.release()
         super.onDestroy()

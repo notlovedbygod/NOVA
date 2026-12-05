@@ -374,8 +374,6 @@
     <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">Müzik, hiçbir kısıtlama olmadan.</string>
     <string name="welcome_brand_quiet_description">Koca bir müzik dünyası için açık kaynaklı bir oynatıcı.\nKeşfetmesi sana kalmış. Kendine göre şekillendirmesi de.</string>
-    <string name="welcome_donate_quiet_title">Bu projeyi yaşat.</string>
-    <string name="welcome_donate_letter">Spotube'u bir abonelik şirketi değil, insanlar geliştiriyor. Günlük hayatının bir parçası olduysa, küçük bir destek bile ona hak ettiği özeni göstermemize yardımcı olur.\n\nBağımsız yazılıma yer açtığın için teşekkürler.</string>
     <string name="welcome_plugins_setup_guide">Şarkı ve çalma listesi bulmak için bir katalog eklentisiyle başla. Onları çalmak için bir ses eklentisi seç. Şarkı sözleri ve dinleme geçmişi isteğe bağlı. Aşağıdan bir eklenti keşfet, izinlerini incele, yükle ve burada seç.</string>
     <string name="welcome_plugins_discover">Eklentileri keşfet</string>
     <string name="welcome_plugins_sources">Kaynakların</string>
@@ -409,27 +407,11 @@
     <string name="welcome_lets_go">Hadi Başlayalım</string>
 
     <!-- Page 2: donations -->
-    <string name="welcome_donate_eyebrow">Destekçilerimiz bizi ayakta tutuyor</string>
-    <string name="welcome_donate_title">Tutkuyla yapıldı. Seninle yaşıyor.</string>
-    <string name="welcome_donate_message">Spotube %100 ücretsiz, özgür ve açık kaynak — reklam yok, abonelik yok, takip yok. Her özellik, kodun akmaya devam etmesine yardım etmeyi seçen senin gibi insanlar sayesinde var.</string>
-    <string name="welcome_donate_patreon_title">Patreon</string>
-    <string name="welcome_donate_patreon_tag">Aylık Sponsor</string>
-    <string name="welcome_donate_patreon_subtitle">Sürekli geliştirmeyi ve altyapıyı destekle</string>
-    <string name="welcome_donate_bmac_title">Buy Me a Coffee</string>
-    <string name="welcome_donate_bmac_tag">Tek Seferlik Kahve</string>
-    <string name="welcome_donate_bmac_subtitle">Küçük bir bahşişle gece yarısı kodlama seansına güç ver</string>
-    <string name="welcome_donate_opencollective_title">Open Collective</string>
-    <string name="welcome_donate_opencollective_tag">Topluluk Fonu</string>
-    <string name="welcome_donate_opencollective_subtitle">Şeffaf, topluluk tarafından yönetilen finansal destek</string>
-    <string name="welcome_donate_thanks">Açık müziğe inandığın için tüm kalbimizle teşekkür ederiz.</string>
-    <string name="welcome_donate_optional">Destek tamamen isteğe bağlı — Spotube her durumda ücretsiz kalır.</string>
-    <string name="welcome_donate_action">Sponsor ol</string>
-    <string name="welcome_donate_open_content_description">%1$s sayfasını aç</string>
 
     <!-- Support / donations -->
-    <string name="support_button_label">Spotube'u destekle</string>
-    <string name="support_dialog_title">Spotube'u destekle</string>
-    <string name="support_dialog_message">Spotube ücretsiz, özgür ve açık kaynak — reklam yok, abonelik yok, takip yok. Sana keyif veriyorsa projeyi desteklemeyi düşünebilirsin.</string>
+    <string name="support_button_label">NOVA'u destekle</string>
+    <string name="support_dialog_title">NOVA'u destekle</string>
+    <string name="support_dialog_message">NOVA ücretsiz, özgür ve açık kaynak — reklam yok, abonelik yok, takip yok. Sana keyif veriyorsa projeyi desteklemeyi düşünebilirsin.</string>
     <string name="support_dialog_reminder_hint">Bu hatırlatıcıları Ayarlar → Destek bölümünden kapatabilirsin.</string>
     <string name="support_dialog_dismiss">Belki sonra</string>
     <string name="settings_support_reminders_title">Destek hatırlatıcıları</string>

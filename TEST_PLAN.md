@@ -36,6 +36,11 @@ their variable is set, as upstream.
 9. Android: notification controls, background playback, rotation, phone and tablet layouts.
 10. Windows: tray icon tooltip "NOVA", media keys, window resize from compact to wide.
 11. Offline start: app opens, shows the error/empty states instead of crashing.
+12. Android widgets: add "NOVA · Now playing" (4×2) and "NOVA · Mini player" (4×1). Idle: "Nothing playing", any tap
+    opens the app. While playing: cover, title, artist; play/pause, next (and previous on the large one) control
+    playback; the icon follows the play state; swiping NOVA out of recents returns both to idle.
+13. Support: sidebar/home "Support NOVA", Settings → Support and the weekly reminder open
+    https://dalink.to/notlovedbygod.
 
-Items 3–6 need a Spotify account; 9–10 need a device / Windows machine. Neither was available in the environment
+Items 3–6 need a Spotify account; 9–10 and 12 need a device / Windows machine. Neither was available in the environment
 that produced this fork (see TEST_RESULTS.md).

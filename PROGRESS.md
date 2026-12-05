@@ -27,3 +27,5 @@
   installer built.
 * 2026-12-05 — Owner feedback: first-run onboarding replaced by a short NOVA start (welcome → Spotify sign-in);
   donation and manual plugin pages removed. 431/431 JVM tests; pages checked in renders.
+* 2026-12-05 — Support links switched to the owner's DonationAlerts page. Two Android widgets added (Now playing,
+  Mini player); debug APK builds and lists them; not run on a device (no emulator here).

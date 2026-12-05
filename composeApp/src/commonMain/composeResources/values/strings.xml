@@ -733,8 +733,6 @@
     <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">Music, without the strings.</string>
     <string name="welcome_brand_quiet_description">An open-source player for a world of music.\nYours to explore. Yours to make your own.</string>
-    <string name="welcome_donate_quiet_title">Keep this project alive.</string>
-    <string name="welcome_donate_letter">Spotube is built by people, not a subscription business. If it becomes part of your everyday life, a little support helps us give it the care it deserves.\n\nThank you for making room for independent software.</string>
     <string name="welcome_plugins_setup_guide">Start with a catalog plugin to find songs and playlists. Choose an audio plugin to play them. Lyrics and listening history are optional. Discover a plugin below, review its permissions, install it, then select it here.</string>
     <string name="welcome_plugins_discover">Discover plugins</string>
     <string name="welcome_plugins_sources">Your sources</string>
@@ -772,28 +770,14 @@
     <string name="welcome_lets_go">Let’s Go</string>
 
     <!-- Page 2: donations -->
-    <string name="welcome_donate_eyebrow">Supporters keep us going</string>
-    <string name="welcome_donate_title">Built with passion. Kept alive by you.</string>
-    <string name="welcome_donate_message">Spotube is 100% free, libre, and open source — no ads, no subscriptions, no tracking. Every feature exists because people like you chose to help keep the code flowing.</string>
-    <string name="welcome_donate_patreon_title">Patreon</string>
-    <string name="welcome_donate_patreon_tag">Monthly Sponsor</string>
-    <string name="welcome_donate_patreon_subtitle">Support recurring development and infrastructure</string>
-    <string name="welcome_donate_bmac_title">Buy Me a Coffee</string>
-    <string name="welcome_donate_bmac_tag">One-Time Coffee</string>
-    <string name="welcome_donate_bmac_subtitle">Fuel a late-night coding session with a quick tip</string>
-    <string name="welcome_donate_opencollective_title">Open Collective</string>
-    <string name="welcome_donate_opencollective_tag">Community Fund</string>
-    <string name="welcome_donate_opencollective_subtitle">Transparent, community-governed financial backing</string>
-    <string name="welcome_donate_thanks">Thank you from the bottom of our hearts for believing in open music.</string>
-    <string name="welcome_donate_optional">Supporting is completely optional — Spotube stays free either way.</string>
-    <string name="welcome_donate_action">Sponsor</string>
-    <string name="welcome_donate_open_content_description">Open %1$s</string>
 
     <!-- Support / donations -->
-    <string name="support_button_label">Support Spotube</string>
-    <string name="support_dialog_title">Support Spotube</string>
-    <string name="support_dialog_message">Spotube is free, libre and open source — no ads, no subscriptions, no tracking. If it brings you joy, consider supporting the project.</string>
+    <string name="support_button_label">Support NOVA</string>
+    <string name="support_dialog_title">Support NOVA</string>
+    <string name="support_dialog_message">NOVA is free and open source — no ads, no subscriptions, no tracking. If you enjoy it, you can support the developer.</string>
     <string name="support_dialog_reminder_hint">You can turn these reminders off in Settings → Support.</string>
+    <string name="support_donationalerts_title">DonationAlerts</string>
+    <string name="support_donationalerts_subtitle">One-time tip to the NOVA developer</string>
     <string name="support_dialog_dismiss">Maybe later</string>
     <string name="settings_support_reminders_title">Support reminders</string>
     <string name="settings_support_reminders_subtitle">Show a gentle reminder to support the project every 7 days.</string>

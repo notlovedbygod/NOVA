@@ -374,8 +374,6 @@
     <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">মিউজিক, কোনো বাঁধন ছাড়াই।</string>
     <string name="welcome_brand_quiet_description">মিউজিকের জগতের জন্য একটি ওপেন-সোর্স প্লেয়ার।\nআপনার মতো করে ঘুরে দেখুন। নিজের মতো করে সাজিয়ে নিন।</string>
-    <string name="welcome_donate_quiet_title">এই প্রজেক্টটি বাঁচিয়ে রাখুন।</string>
-    <string name="welcome_donate_letter">Spotube মানুষের তৈরি, কোনো সাবস্ক্রিপশন ব্যবসার নয়। এটি যদি আপনার প্রতিদিনের জীবনের অংশ হয়ে ওঠে, তাহলে একটু সাপোর্ট আমাদের এর প্রাপ্য যত্ন নিতে সাহায্য করে।\n\nস্বাধীন সফটওয়্যারকে জায়গা দেওয়ার জন্য ধন্যবাদ।</string>
     <string name="welcome_plugins_setup_guide">গান ও প্লেলিস্ট খুঁজতে একটি ক্যাটালগ প্লাগইন দিয়ে শুরু করুন। সেগুলো বাজাতে একটি অডিও প্লাগইন বেছে নিন। লিরিক্স ও শোনার হিস্ট্রি ঐচ্ছিক। নিচে একটি প্লাগইন খুঁজুন, এর পারমিশন দেখে নিন, ইনস্টল করুন, তারপর এখানে নির্বাচন করুন।</string>
     <string name="welcome_plugins_discover">প্লাগইন খুঁজুন</string>
     <string name="welcome_plugins_sources">আপনার সোর্স</string>
@@ -409,27 +407,11 @@
     <string name="welcome_lets_go">চলুন শুরু করি</string>
 
     <!-- Page 2: donations -->
-    <string name="welcome_donate_eyebrow">সমর্থকরাই আমাদের এগিয়ে নেন</string>
-    <string name="welcome_donate_title">ভালোবাসায় তৈরি। আপনার কারণেই টিকে আছে।</string>
-    <string name="welcome_donate_message">Spotube ১০০% ফ্রি, লিব্রে ও ওপেন সোর্স — কোনো বিজ্ঞাপন, সাবস্ক্রিপশন বা ট্র্যাকিং নেই। প্রতিটি ফিচার আছে কারণ আপনার মতো মানুষ কোড চালু রাখতে সাহায্য করেছেন।</string>
-    <string name="welcome_donate_patreon_title">Patreon</string>
-    <string name="welcome_donate_patreon_tag">মাসিক স্পনসর</string>
-    <string name="welcome_donate_patreon_subtitle">নিয়মিত ডেভেলপমেন্ট ও ইনফ্রাস্ট্রাকচারে সাপোর্ট করুন</string>
-    <string name="welcome_donate_bmac_title">Buy Me a Coffee</string>
-    <string name="welcome_donate_bmac_tag">এককালীন কফি</string>
-    <string name="welcome_donate_bmac_subtitle">একটি ছোট্ট টিপ দিয়ে রাত জাগা কোডিং সেশনে শক্তি জোগান</string>
-    <string name="welcome_donate_opencollective_title">Open Collective</string>
-    <string name="welcome_donate_opencollective_tag">কমিউনিটি ফান্ড</string>
-    <string name="welcome_donate_opencollective_subtitle">স্বচ্ছ, কমিউনিটি-পরিচালিত আর্থিক সহায়তা</string>
-    <string name="welcome_donate_thanks">ওপেন মিউজিকে বিশ্বাস রাখার জন্য অন্তরের অন্তস্তল থেকে ধন্যবাদ।</string>
-    <string name="welcome_donate_optional">সাপোর্ট করা সম্পূর্ণ ঐচ্ছিক — যেকোনো অবস্থাতেই Spotube ফ্রি থাকবে।</string>
-    <string name="welcome_donate_action">স্পনসর করুন</string>
-    <string name="welcome_donate_open_content_description">%1$s খুলুন</string>
 
     <!-- Support / donations -->
-    <string name="support_button_label">Spotube-কে সাপোর্ট করুন</string>
-    <string name="support_dialog_title">Spotube-কে সাপোর্ট করুন</string>
-    <string name="support_dialog_message">Spotube ফ্রি, লিব্রে ও ওপেন সোর্স — কোনো বিজ্ঞাপন, সাবস্ক্রিপশন বা ট্র্যাকিং নেই। এটি যদি আপনাকে আনন্দ দেয়, তাহলে প্রজেক্টটিকে সাপোর্ট করার কথা ভাবুন।</string>
+    <string name="support_button_label">NOVA-কে সাপোর্ট করুন</string>
+    <string name="support_dialog_title">NOVA-কে সাপোর্ট করুন</string>
+    <string name="support_dialog_message">NOVA ফ্রি, লিব্রে ও ওপেন সোর্স — কোনো বিজ্ঞাপন, সাবস্ক্রিপশন বা ট্র্যাকিং নেই। এটি যদি আপনাকে আনন্দ দেয়, তাহলে প্রজেক্টটিকে সাপোর্ট করার কথা ভাবুন।</string>
     <string name="support_dialog_reminder_hint">এই রিমাইন্ডারগুলো সেটিংস → সাপোর্ট থেকে বন্ধ করতে পারেন।</string>
     <string name="support_dialog_dismiss">পরে দেখব</string>
     <string name="settings_support_reminders_title">সাপোর্ট রিমাইন্ডার</string>

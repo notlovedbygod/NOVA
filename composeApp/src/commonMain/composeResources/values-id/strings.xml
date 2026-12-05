@@ -370,8 +370,6 @@
     <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">Musik, tanpa ikatan.</string>
     <string name="welcome_brand_quiet_description">Pemutar open source untuk dunia musik.\nBebas kamu jelajahi. Bebas kamu jadikan milikmu.</string>
-    <string name="welcome_donate_quiet_title">Bantu proyek ini tetap hidup.</string>
-    <string name="welcome_donate_letter">Spotube dibuat oleh orang-orang, bukan bisnis langganan. Jika Spotube menjadi bagian dari keseharianmu, sedikit dukungan membantu kami merawatnya sebagaimana mestinya.\n\nTerima kasih telah memberi ruang bagi perangkat lunak independen.</string>
     <string name="welcome_plugins_setup_guide">Mulailah dengan plugin katalog untuk menemukan lagu dan playlist. Pilih plugin audio untuk memutarnya. Lirik dan riwayat dengar bersifat opsional. Temukan plugin di bawah, tinjau izinnya, pasang, lalu pilih di sini.</string>
     <string name="welcome_plugins_discover">Temukan plugin</string>
     <string name="welcome_plugins_sources">Sumbermu</string>
@@ -405,27 +403,11 @@
     <string name="welcome_lets_go">Ayo Mulai</string>
 
     <!-- Page 2: donations -->
-    <string name="welcome_donate_eyebrow">Pendukung membuat kami terus berjalan</string>
-    <string name="welcome_donate_title">Dibuat dengan semangat. Dihidupkan olehmu.</string>
-    <string name="welcome_donate_message">Spotube 100% gratis, bebas, dan open source — tanpa iklan, tanpa langganan, tanpa pelacakan. Setiap fitur ada karena orang sepertimu memilih untuk membantu kode terus berkembang.</string>
-    <string name="welcome_donate_patreon_title">Patreon</string>
-    <string name="welcome_donate_patreon_tag">Sponsor Bulanan</string>
-    <string name="welcome_donate_patreon_subtitle">Dukung pengembangan dan infrastruktur secara rutin</string>
-    <string name="welcome_donate_bmac_title">Buy Me a Coffee</string>
-    <string name="welcome_donate_bmac_tag">Kopi Sekali Saja</string>
-    <string name="welcome_donate_bmac_subtitle">Beri semangat sesi ngoding larut malam dengan tip singkat</string>
-    <string name="welcome_donate_opencollective_title">Open Collective</string>
-    <string name="welcome_donate_opencollective_tag">Dana Komunitas</string>
-    <string name="welcome_donate_opencollective_subtitle">Dukungan finansial yang transparan dan dikelola komunitas</string>
-    <string name="welcome_donate_thanks">Terima kasih dari lubuk hati kami karena telah percaya pada musik terbuka.</string>
-    <string name="welcome_donate_optional">Dukungan sepenuhnya opsional — Spotube tetap gratis apa pun pilihanmu.</string>
-    <string name="welcome_donate_action">Sponsori</string>
-    <string name="welcome_donate_open_content_description">Buka %1$s</string>
 
     <!-- Support / donations -->
-    <string name="support_button_label">Dukung Spotube</string>
-    <string name="support_dialog_title">Dukung Spotube</string>
-    <string name="support_dialog_message">Spotube gratis, bebas, dan open source — tanpa iklan, tanpa langganan, tanpa pelacakan. Jika Spotube membuatmu senang, pertimbangkan untuk mendukung proyek ini.</string>
+    <string name="support_button_label">Dukung NOVA</string>
+    <string name="support_dialog_title">Dukung NOVA</string>
+    <string name="support_dialog_message">NOVA gratis, bebas, dan open source — tanpa iklan, tanpa langganan, tanpa pelacakan. Jika NOVA membuatmu senang, pertimbangkan untuk mendukung proyek ini.</string>
     <string name="support_dialog_reminder_hint">Kamu bisa mematikan pengingat ini di Pengaturan → Dukungan.</string>
     <string name="support_dialog_dismiss">Nanti saja</string>
     <string name="settings_support_reminders_title">Pengingat dukungan</string>

@@ -12,6 +12,9 @@ First release of NOVA, a redesigned fork of Spotube 6.1.0 (`29cf840c`).
 * Home header greets by time of day; sidebar wordmark.
 * Short first-run start: two steps (NOVA welcome → sign in to Spotify), skippable; replaces upstream's five-step
   welcome with donation and manual plugin pages.
+* Two Android home-screen widgets in the NOVA style: **Now playing** (4×2: cover, track, previous / play-pause /
+  next) and **Mini player** (4×1). They update only when the track or play state changes (no polling).
+* Support buttons point to NOVA's own donation page (DonationAlerts) instead of the upstream Spotube links.
 * Own identity: name, icons, application id `io.github.notlovedbygod.nova`, desktop data directory `NOVA` — installs
   next to Spotube without sharing data. In-app update checks follow this repository's releases.
 
