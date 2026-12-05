@@ -57,7 +57,9 @@ class ThemeRuntimeTest {
 
     @Test
     fun selectingATheme_compilesOnce_andUnrelatedSettingsDoNotRecompile() = runBlocking {
-        val settings = FakeSettings(UserSettings())
+        // No selection means NOVA (the default built-in); Millennium is the explicit stock look.
+        assertEquals("NOVA", runtime(FakeSettings(UserSettings())).precompiled.value.loaded?.name)
+        val settings = FakeSettings(UserSettings(selectedThemeId = BuiltInThemes.MILLENNIUM_ID))
         val rt = runtime(settings)
         val stock = rt.precompiled.value
         assertEquals(null, stock.loaded)

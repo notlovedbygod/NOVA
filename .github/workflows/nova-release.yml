@@ -57,6 +57,17 @@ jobs:
           chmod +x gradlew
           ./gradlew :webview-compose:publishToMavenLocal -x :webview-compose:buildNativeLinux -x :webview-compose:verifyPublicationCoordinates
 
+      # AudioPlayerTest plays real files through vlcj: it needs libVLC and five audio files, which upstream
+      # doesn't ship. Short generated tones are enough.
+      - name: Audio test fixtures
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libvlc5 vlc-plugin-base ffmpeg
+          for i in 1 2 3 4 5; do
+            ffmpeg -loglevel error -y -f lavfi -i "sine=frequency=$((220*i)):duration=20" -ac 2 -ar 44100 \
+              "composeApp/src/jvmTest/resources/test-audio/tone$i.wav"
+          done
+
       - name: Unit tests (JVM)
         run: ./gradlew :composeApp:jvmTest --continue
 
