@@ -32,24 +32,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ${{ env.COMPOSE_WEBVIEW_REPO }}
           ref: ${{ env.COMPOSE_WEBVIEW_COMMIT }}
           path: compose-webview
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      # ubuntu-latest ships the Android SDK (upstream's Android job relies on it too).
+      - uses: dtolnay/rust-toolchain@1.99.1
 
-      - uses: dtolnay/rust-toolchain@stable
-
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       # Android and the JVM tests don't load the desktop WebView natives; the iOS modules are only built on macOS.
       - name: Publish compose-webview to mavenLocal
@@ -91,13 +90,13 @@ jobs:
           find composeApp/build/outputs/bundle/stableRelease -name '*.aab' -exec cp {} out/NOVA-android-release.aab \;
           (cd out && sha256sum * > SHA256SUMS-android.txt && cat SHA256SUMS-android.txt)
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nova-android
           path: out/
           retention-days: 14
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: nova-android-test-reports
@@ -109,22 +108,22 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ${{ env.COMPOSE_WEBVIEW_REPO }}
           ref: ${{ env.COMPOSE_WEBVIEW_COMMIT }}
           path: compose-webview
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.99.1
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       # native-image and the WebView2 backend link with MSVC
       - uses: ilammy/msvc-dev-cmd@v1
@@ -139,7 +138,7 @@ jobs:
         shell: bash
         run: ./gradlew :webview-compose:publishToMavenLocal -x :webview-compose:verifyPublicationCoordinates
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.gradle/nucleus/graalvm
           key: graalvm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml', 'composeApp/build.gradle.kts') }}
@@ -162,7 +161,7 @@ jobs:
             Set-Content out/SHA256SUMS-windows.txt
           Get-Content out/SHA256SUMS-windows.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nova-windows
           path: out/
@@ -176,8 +175,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
