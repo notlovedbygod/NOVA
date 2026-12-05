@@ -49,6 +49,12 @@ can be installed over each other.
 The `.smplug` is committed. To rebuild it from the pinned source: `tools/nova/build-spotify-plugin.sh`
 (see PLUGIN_INTEGRATION.md).
 
+## iOS (macOS only)
+Needs Xcode, CocoaPods, JDK 21 and Rust. Publish compose-webview to mavenLocal (as in the CI `ios` job), run
+`pod install --project-directory=iosApp`, then open `iosApp/iosApp.xcworkspace` (not the `.xcodeproj`) and run, or
+build the unsigned IPA exactly as `.github/workflows/nova-release.yml` (`ios` job) does. To sign with your own team,
+set `TEAM_ID` in `iosApp/Configuration/Config.xcconfig` (the bundle id becomes `io.github.notlovedbygod.nova<TEAM_ID>`).
+
 ## Tests
 ```bash
 ./gradlew :composeApp:jvmTest

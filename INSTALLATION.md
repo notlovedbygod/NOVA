@@ -16,7 +16,22 @@ An unsigned release APK (built without the signing secrets) can't be installed; 
 2. The installer is not code-signed: in SmartScreen choose **More info → Run anyway**.
 3. Run the installer; NOVA appears in the Start menu.
 
+## iPhone / iPad (iOS, sideloading)
+NOVA isn't on the App Store. CI builds an **unsigned** `NOVA-ios-unsigned.ipa` (manual workflow runs only; not
+tested on a device). Install it with a sideloading tool that signs it with your own Apple ID:
+1. On a Windows PC or Mac install **AltStore** (altstore.io) or **Sideloadly**, or **SideStore** on the iPhone
+   itself (sidestore.io; needs a one-time setup from a computer). Follow the tool's own setup guide.
+2. Open `NOVA-ios-unsigned.ipa` with the tool and sign in with your Apple ID when asked.
+3. On the iPhone: Settings → General → VPN & Device Management → trust your Apple ID; on iOS 16+ also turn on
+   Settings → Privacy & Security → **Developer Mode**.
+4. With a free Apple ID the app expires after **7 days** (AltStore/SideStore refresh it automatically when the
+   phone sees the computer / runs the refresh); a free ID allows 3 sideloaded apps. A paid Apple Developer account
+   ($99/year) lasts a year.
+
+There are no home-screen widgets on iOS yet (Android only).
+
 ## First launch
+* A short start: the NOVA welcome screen, then **Sign in to Spotify** (skippable).
 * NOVA starts with its own dark/light theme (Settings → Appearance lets you change accent, corner radius and density,
   or switch back to the Millennium or Modern looks).
 * The **Spotify** metadata plugin is already installed and selected. Open **Settings → Plugins → Spotify → Sign in**

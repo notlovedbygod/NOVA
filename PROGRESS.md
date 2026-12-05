@@ -30,3 +30,4 @@
 * 2026-12-05 — Support links switched to the owner's DonationAlerts page. Two Android widgets added (Now playing,
   Mini player); debug APK builds and lists them; not run on a device (no emulator here).
 * 2026-12-05 — Owner report: artist page failed (`biography.text` null). Plugin patch 0002, plugin 1.1.1; NOVA 1.0.1.
+* 2026-12-05 — iOS: NOVA branding (name, bundle id, icons, launch screen), unsigned IPA job on manual dispatch.

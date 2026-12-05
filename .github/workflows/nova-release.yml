@@ -1,4 +1,4 @@
-# NOVA: builds and tests the Android app and the Windows installer.
+# NOVA: builds and tests the Android app and the Windows installer (and, on manual dispatch, an unsigned iOS IPA).
 # Runs on pushes/PRs (build + tests, artifacts kept 14 days) and on demand (workflow_dispatch) to draft a release.
 # Upstream's spotube-*.yml workflows are kept untouched for merges but only run on manual dispatch.
 name: NOVA build
@@ -215,10 +215,97 @@ jobs:
           path: out/
           retention-days: 14
 
+  ios:
+    name: iOS (unsigned IPA)
+    # macOS minutes cost 10x on private repositories: only built on manual dispatch (releases).
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: macos-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.COMPOSE_WEBVIEW_REPO }}
+          ref: ${{ env.COMPOSE_WEBVIEW_COMMIT }}
+          path: compose-webview
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: dtolnay/rust-toolchain@1.99.1
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Fit the build into a small runner
+        run: |
+          mkdir -p ~/.gradle
+          printf 'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g\nkotlin.compiler.execution.strategy=in-process\n' >> ~/.gradle/gradle.properties
+
+      # compose-webview is a common dependency, so its iOS klibs must be in mavenLocal. The desktop natives aren't needed.
+      - name: Publish compose-webview to mavenLocal
+        working-directory: compose-webview
+        run: |
+          chmod +x gradlew
+          ./gradlew :webview-compose:publishToMavenLocal -x :webview-compose:buildNativeMacos -x :webview-compose:verifyPublicationCoordinates
+
+      - uses: actions/cache@v6
+        with:
+          path: iosApp/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('iosApp/Podfile.lock') }}
+
+      # MobileVLCKit (audio) comes from CocoaPods. Not --deployment: it fails whenever the runner's CocoaPods differs
+      # from the one that wrote Podfile.lock; a plain install still uses the pinned versions.
+      - name: Install CocoaPods dependencies
+        run: pod install --project-directory=iosApp
+
+      - name: Read version
+        id: v
+        run: |
+          echo "version=$(sed -n 's/^val version = "\(.*\)"/\1/p' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+          echo "build=$(sed -n 's/^val buildNumber = \([0-9]*\)/\1/p' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+
+      # Unsigned: no Apple developer account. AltStore / SideStore / Sideloadly re-sign it with the user's Apple ID.
+      # The Xcode build phase runs Gradle (:composeApp:embedAndSignAppleFrameworkForXcode).
+      - name: Build unsigned app
+        run: >
+          xcodebuild
+          -workspace iosApp/iosApp.xcworkspace
+          -scheme iosApp
+          -configuration Release
+          -sdk iphoneos
+          -destination 'generic/platform=iOS'
+          -derivedDataPath build/ios
+          MARKETING_VERSION=${{ steps.v.outputs.version }}
+          CURRENT_PROJECT_VERSION=${{ steps.v.outputs.build }}
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          CODE_SIGN_IDENTITY=""
+          DEVELOPMENT_TEAM=""
+          build
+
+      - name: Package IPA
+        run: |
+          APP=$(find build/ios/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" -type d | head -1)
+          [ -n "$APP" ] || { echo "no .app produced" >&2; exit 1; }
+          mkdir -p Payload out
+          cp -R "$APP" Payload/
+          zip -qry out/NOVA-ios-unsigned.ipa Payload
+          (cd out && shasum -a 256 NOVA-ios-unsigned.ipa > SHA256SUMS-ios.txt && cat SHA256SUMS-ios.txt)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nova-ios
+          path: out/
+          retention-days: 14
+
   release:
     name: Draft release
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.draft_release }}
-    needs: [android, windows]
+    # iOS is best effort: a failed iOS build doesn't hold back the Android and Windows release.
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.draft_release && needs.android.result == 'success' && needs.windows.result == 'success' }}
+    needs: [android, windows, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write

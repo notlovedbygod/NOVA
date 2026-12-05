@@ -127,6 +127,23 @@ def main():
         print("wrote", os.path.relpath(os.path.join(icons, "icon.icns"), ROOT))
     save(master.resize((512, 512), Image.LANCZOS), APP, "src", "commonMain", "composeResources", "drawable", "spotube_logo.png")
     save(master.resize((512, 512), Image.LANCZOS), ROOT, "assets", "nova", "nova-logo.png")
+    ios_icons()
+
+
+def ios_icons():
+    """iOS app icon (one 1024 px image per appearance; the system applies the corner mask)."""
+    out = os.path.join(ROOT, "iosApp", "iosApp", "Assets.xcassets", "AppIcon.appiconset")
+    # Default: opaque full-bleed square (App Store icons must not have an alpha channel).
+    save(app_icon(1024, rounded=False).convert("RGB"), out, "app-icon-1024.png")
+    # Dark: the mark on a transparent background; iOS draws its own dark backdrop.
+    save(colored_mark(1024, 0.92), out, "app-icon-1024-dark.png")
+    # Tinted: grayscale; iOS recolours it with the user's tint.
+    tinted = Image.new("RGB", (1024, 1024), (0, 0, 0))
+    tinted.paste(Image.new("RGB", (1024, 1024), (255, 255, 255)), (0, 0), mark_mask(1024, 0.92))
+    save(tinted, out, "app-icon-1024-tinted.png")
+    # Launch screen logo: 120 pt, shipped at 3x (iOS downsamples on 2x screens).
+    launch = os.path.join(ROOT, "iosApp", "iosApp", "Assets.xcassets", "LaunchLogo.imageset")
+    save(colored_mark(360, 0.92), launch, "launch-logo.png")
 
 
 if __name__ == "__main__":
