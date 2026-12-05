@@ -10,6 +10,8 @@ First release of NOVA, a redesigned fork of Spotube 6.1.0 (`29cf840c`).
   to stop logging session cookies). Sign in with your Spotify account; audio comes from the YouTube (NewPipe)
   plugin. Removing the plugin is respected: it is never reinstalled.
 * Home header greets by time of day; sidebar wordmark.
+* Short first-run start: two steps (NOVA welcome → sign in to Spotify), skippable; replaces upstream's five-step
+  welcome with donation and manual plugin pages.
 * Own identity: name, icons, application id `io.github.notlovedbygod.nova`, desktop data directory `NOVA` — installs
   next to Spotube without sharing data. In-app update checks follow this repository's releases.
 

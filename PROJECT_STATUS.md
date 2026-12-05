@@ -24,7 +24,7 @@ JVM tests in that run: 430 / 430 passed.
 | Spotify plugin bundled, available on first run, default metadata provider | ✅ in the APK, install/selection logic unit-tested · ⚠️ live sign-in/catalog untested (no account) |
 | Complete redesign with design system | ✅ as the default theme for all screens (DESIGN_SYSTEM.md, gallery renders) · ⚠️ seen only in renders, not on devices |
 | Branding | ✅ name, icons, ids, data dirs |
-| Tests | ✅ 430/430 JVM tests (upstream 417/417) · ⚠️ manual checklist (TEST_PLAN.md §3) not run |
+| Tests | ✅ 431/431 JVM tests locally (430/430 in the CI run above) (upstream 417/417) · ⚠️ manual checklist (TEST_PLAN.md §3) not run |
 | Security review | ✅ static (SECURITY_AUDIT.md); credential logging removed from the plugin |
 | Performance | ⚠️ measured off-device only (PERFORMANCE_REPORT.md) |
 | CI/CD | ✅ `nova-release.yml`; draft release on manual dispatch |

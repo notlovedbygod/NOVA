@@ -5,14 +5,15 @@ Environment: Linux x86_64 container (4 cores, 15 GB), OpenJDK 21, 2026-12-05. On
 ## Automated — `./gradlew :composeApp:jvmTest --rerun-tasks`
 | | Upstream 6.1.0 (`29cf840c`) | NOVA (branch HEAD) |
 |---|---|---|
-| Test classes | 58 | 60 |
-| Tests | 417 | 430 |
+| Test classes | 58 | 61 |
+| Tests | 417 | 431 |
 | Failures / errors | 0 / 0 | 0 / 0 |
 | Wall time | 1 min 12 s | — (rerun with `--rerun-tasks`, not timed) |
 
 New / changed NOVA tests, all passing: `NovaThemeTest` (5), `BundledPluginActionTest` (7), `ThemeSelectionTest`
 (4, one added), `ThemeRuntimeTest` (6, one adjusted: the default selection is now NOVA), `ThemeGalleryTest`
-(renders NOVA dark/light plus two parameter combinations).
+(renders NOVA dark/light plus two parameter combinations), `WelcomePagesGalleryTest` (renders the onboarding
+pages: welcome, sign-in preparing/login/connected, dark and light; inspected by eye).
 
 Notes, so the numbers are read correctly:
 * `AudioPlayerTest` (26 tests) needs libVLC and five audio files that upstream doesn't ship; without them all 26

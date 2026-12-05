@@ -37,7 +37,7 @@ engine; **Rework**: layout/code changed by NOVA.
 | Deep links | `C/core/deeplink/*` | Android | Keep — **upstream gap**: no VIEW intent filter, nothing consumes the URI |
 | App / plugin / theme update checks | `C/modules/update/*` | both | App update check repointed to the fork's releases |
 | Tray, window state, keyboard shortcuts | `J/core/systemtray/*`, `J/core/window/*`, `C/core/shortcuts/AppShortcuts.kt` | desktop | Keep |
-| Welcome / onboarding | `C/modules/welcome/*` | both | Restyle (branding page) |
+| Welcome / onboarding | `C/modules/welcome/*` | both | Replaced: 2 steps (welcome, Spotify sign-in) |
 | Blacklist | `C/modules/blacklist/*` | both | Restyle |
 
 ## Keyboard shortcuts (desktop, `C/core/shortcuts/AppShortcuts.kt`)

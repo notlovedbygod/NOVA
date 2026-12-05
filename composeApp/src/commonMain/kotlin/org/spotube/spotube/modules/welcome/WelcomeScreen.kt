@@ -50,10 +50,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.spotube.spotube.core.ui.component.ApplicationMainBar
+import org.koin.compose.viewmodel.koinViewModel
+import org.spotube.spotube.modules.plugin.MetadataAuthUiState
+import org.spotube.spotube.modules.plugin.MetadataAuthViewModel
 import org.spotube.spotube.modules.welcome.pages.BrandingPage
-import org.spotube.spotube.modules.welcome.pages.DonationPage
-import org.spotube.spotube.modules.welcome.pages.HowItWorksPage
-import org.spotube.spotube.modules.welcome.pages.PluginsPage
+import org.spotube.spotube.modules.welcome.pages.SignInPage
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxCheckCircle
 import org.spotube.spotube.resources.iconsax.IconsaxNext
@@ -73,17 +74,17 @@ import spotube.composeapp.generated.resources.welcome_skip
 private val WelcomeCompactWidth = 480.dp
 
 @Composable
-fun WelcomeScreen(viewModel: WelcomeViewModel) {
+fun WelcomeScreen(
+    viewModel: WelcomeViewModel,
+    authViewModel: MetadataAuthViewModel = koinViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val authState by authViewModel.uiState.collectAsStateWithLifecycle()
     WelcomeTheme {
         Box(Modifier.fillMaxSize()) {
             WelcomeBackground()
             Column(modifier = Modifier.fillMaxSize()) {
                 ApplicationMainBar(
-                    title = {
-                        WelcomeWordmark(
-                            fontSize = AppTheme.typography.titleLarge.fontSize)
-                    },
+                    title = { WelcomeWordmark() },
                     backButton = false,
                     transparent = true,
                     actions = {
@@ -103,7 +104,7 @@ fun WelcomeScreen(viewModel: WelcomeViewModel) {
                         .weight(1f)
                         .fillMaxWidth(),
                     contentAlignment = Alignment.Center) {
-                    // Phones get tighter margins so the four step tabs keep whole words.
+                    // Phones get tighter margins so the step tabs keep whole words.
                     val compact = maxWidth < WelcomeCompactWidth
                     val outerPadding = if (compact) 8.dp else 16.dp
                     MillenniumCard(
@@ -120,6 +121,8 @@ fun WelcomeScreen(viewModel: WelcomeViewModel) {
                                     .fillMaxWidth()
                                     .padding(if (compact) 8.dp else 12.dp),
                                 state = state,
+                                authState = authState,
+                                onLogin = authViewModel::login,
                                 compact = compact,
                                 viewModel = viewModel)
                             MillenniumSeparator()
@@ -137,6 +140,8 @@ fun WelcomeScreen(viewModel: WelcomeViewModel) {
 @Composable
 private fun WelcomeStepSwitcher(
     state: WelcomeUiState,
+    authState: MetadataAuthUiState,
+    onLogin: () -> Unit,
     compact: Boolean,
     viewModel: WelcomeViewModel,
     modifier: Modifier = Modifier) {
@@ -153,15 +158,7 @@ private fun WelcomeStepSwitcher(
         tabLabel = { labels[it] }) { index ->
         when (index) {
             0 -> BrandingPage(contentPadding = pagePadding)
-
-            1 -> DonationPage(
-                donations = state.donations,
-                onDonate = viewModel::openDonation,
-                contentPadding = pagePadding)
-
-            2 -> PluginsPage()
-
-            else -> HowItWorksPage(contentPadding = pagePadding)
+            else -> SignInPage(authState = authState, onLogin = onLogin, contentPadding = pagePadding)
         }
     }
 }

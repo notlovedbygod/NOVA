@@ -25,3 +25,5 @@
 * 2026-12-05 — CI fixed for small private runners (memory, disk); flaky upstream audio test made deterministic.
   Signing secrets added by the owner; run 47514636114 green: signed APK/AAB verified with apksigner, Windows NSIS
   installer built.
+* 2026-12-05 — Owner feedback: first-run onboarding replaced by a short NOVA start (welcome → Spotify sign-in);
+  donation and manual plugin pages removed. 431/431 JVM tests; pages checked in renders.

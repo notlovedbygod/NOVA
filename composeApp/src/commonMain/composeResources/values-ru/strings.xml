@@ -392,6 +392,10 @@
     <string name="welcome_plugins_discovery_empty">Новых плагинов не найдено. Плагин также можно установить по ссылке или из файла .smplug выше.</string>
     <string name="welcome_plugins_discovery_error">Каталог плагинов сейчас недоступен. Повторите попытку или установите плагин по ссылке или из файла.</string>
     <string name="welcome_step_welcome">Добро пожаловать</string>
+    <string name="welcome_step_signin">Вход</string>
+    <string name="welcome_signin_preparing">Подготавливаем Spotify…</string>
+    <string name="welcome_signin_connected">Вы вошли в %1$s</string>
+    <string name="welcome_signin_connected_hint">Всё готово. Нажмите «Начать», чтобы открыть свою музыку.</string>
     <string name="welcome_step_support">Поддержка</string>
     <string name="welcome_step_plugins">Плагины</string>
     <string name="welcome_step_guide">Руководство</string>

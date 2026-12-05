@@ -2,9 +2,9 @@
 
 ## Automated comparison
 Same machine, same fixtures, `:composeApp:jvmTest`:
-* Upstream: 417 tests, 0 failures. NOVA: 430 tests, 0 failures.
+* Upstream: 417 tests, 0 failures. NOVA: 431 tests, 0 failures.
 * Every upstream test still exists in NOVA and passes (417 + 5 `NovaThemeTest` + 7 `BundledPluginActionTest` + 1 new
-  `ThemeSelectionTest` case = 430).
+  `ThemeSelectionTest` case + 1 `WelcomePagesGalleryTest` = 431).
 * One upstream assertion changed on purpose: `ThemeRuntimeTest` expected "no theme" as the default; NOVA's default is
   the NOVA theme. The test keeps checking the stock look through an explicit Millennium selection.
 
@@ -18,6 +18,7 @@ Same machine, same fixtures, `:composeApp:jvmTest`:
 | Desktop data/cache directory | `Spotube` (AppDirs) | `NOVA` | Same as above |
 | Update check | team-spotube releases | this repository's releases | — |
 | Home title | static | time-of-day greeting | — |
+| First-run welcome | 5 steps incl. donation and manual plugin pages | 2 steps: welcome, Spotify sign-in (skippable) | New installs only |
 
 ## Risk areas reviewed (by reading the diff)
 * **Theme selection**: `normalizeSelectedThemeId` keeps unknown ids → Millennium as before; null → NOVA; removing the

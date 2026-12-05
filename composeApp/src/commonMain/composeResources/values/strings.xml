@@ -743,6 +743,10 @@
     <string name="welcome_plugins_discovery_empty">No new plugins found. You can also install one from a link or a .smplug file above.</string>
     <string name="welcome_plugins_discovery_error">Plugin discovery is unavailable right now. Try again, or install from a link or file.</string>
     <string name="welcome_step_welcome">Welcome</string>
+    <string name="welcome_step_signin">Sign in</string>
+    <string name="welcome_signin_preparing">Getting Spotify ready…</string>
+    <string name="welcome_signin_connected">Signed in to %1$s</string>
+    <string name="welcome_signin_connected_hint">You’re all set. Press Get started to open your music.</string>
     <string name="welcome_step_support">Support</string>
     <string name="welcome_step_plugins">Plugins</string>
     <string name="welcome_step_guide">Guide</string>
