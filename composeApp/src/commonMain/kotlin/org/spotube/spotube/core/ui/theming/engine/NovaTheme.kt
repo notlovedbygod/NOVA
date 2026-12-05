@@ -125,7 +125,7 @@ internal const val NOVA_OVERRIDES_JSON = """
     "ring":   { "type": "color", "value": ["alpha", "{vars.primary}", 0.7] },
     "wash":   { "type": "color", "value": { "light": "#0000000A", "dark": "#FFFFFF0F" } },
     "shadow": { "type": "color", "value": { "light": "#0000001F", "dark": "#00000099" } },
-    "glowTop": { "type": "color", "value": { "light": ["alpha", "{vars.primary}", 0.07], "dark": ["alpha", "{vars.primary}", 0.10] } }
+    "glowTop": { "type": "color", "value": { "light": ["mix", "{vars.bg}", "{vars.primary}", 0.07], "dark": ["mix", "{vars.bg}", "{vars.primary}", 0.12] } }
   },
 
   "tokens": {
