@@ -4,8 +4,8 @@
 a Windows machine or with a Spotify account.
 
 ## Latest green CI run
-[NOVA build #47514636114](https://github.com/notlovedbygod/NOVA/actions/runs/47514636114) (commit `ad0cbba4`),
-both jobs passed. Artifacts (kept 14 days):
+[NOVA build #47514636114](https://github.com/notlovedbygod/NOVA/actions/runs/47514636114) (same code as the
+current branch; commit ids changed when authorship was rewritten), both jobs passed. Artifacts (kept 14 days):
 
 | File | Size | SHA-256 | Checked here |
 |---|---|---|---|
@@ -34,9 +34,8 @@ JVM tests in that run: 430 / 430 passed.
 1. Run TEST_PLAN.md §3 on an Android phone and a Windows PC with a Spotify account; report issues.
 2. Optional: code-sign the Windows installer (SmartScreen warns until then).
 3. Optional: publish a release (Actions → NOVA build → Run workflow → `draft_release`).
-4. Repository has only this branch, so no pull request exists; create a base branch if PR review is wanted.
-5. The first five commits on the branch are authored as "Claude"; rewriting them needs a force-push (blocked here).
-6. Not implemented: features upstream doesn't have (e.g. listening history), on-device performance tuning.
+4. Review and merge the pull request into `main` (`main` = the upstream base commit).
+5. Not implemented: features upstream doesn't have (e.g. listening history), on-device performance tuning.
 
 ## CI notes (why the workflow looks the way it does)
 Private-repository runners are small (2 cores, ~7–8 GB RAM, limited disk). The workflow therefore uses a 3–4 GB
