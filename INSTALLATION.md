@@ -4,7 +4,8 @@ Downloads: the GitHub Releases page of this repository, or the artifacts of a gr
 workflow (Actions tab). Verify files against the `SHA256SUMS-*.txt` next to them.
 
 ## Android (9.0+, API 28)
-1. Download `NOVA-android-release.apk` (signed releases) or `NOVA-android-debug.apk` (CI builds).
+1. Download `NOVA-android-release.apk` (signed with the project key). CI runs without the signing key produce
+   `NOVA-android-debug.apk` instead.
 2. Open it and allow "Install unknown apps" for your browser/file manager when Android asks.
 3. NOVA installs next to Spotube (different application id); it does not replace it.
 
