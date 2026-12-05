@@ -28,7 +28,19 @@ tested on a device). Install it with a sideloading tool that signs it with your 
    phone sees the computer / runs the refresh); a free ID allows 3 sideloaded apps. A paid Apple Developer account
    ($99/year) lasts a year.
 
+**Updates through AltStore / SideStore:** add the NOVA source once (AltStore: Browse → Sources → +; SideStore:
+Sources → +) with
+`https://github.com/notlovedbygod/NOVA/releases/latest/download/altstore-source.json`. NOVA then appears in that
+source and new releases show up under Updates. The same source can install NOVA in the first place, instead of step 2.
+
 There are no home-screen widgets on iOS yet (Android only).
+
+## Updates
+From 1.0.1 on, NOVA checks this repository's releases on start (Settings → turn off automatic update checks if you
+don't want that). On Android and Windows **Update** downloads the new version, verifies its SHA-256 and starts the
+installer (Android asks for confirmation and, the first time, for "Install unknown apps" permission for NOVA; Windows
+closes NOVA and runs the setup). On iOS use the AltStore / SideStore source above. Android can only update in place
+when the new APK is signed with the same key as the installed one.
 
 ## First launch
 * A short start: the NOVA welcome screen, then **Sign in to Spotify** (skippable).

@@ -371,6 +371,13 @@
     <string name="update_action_update">Обновить</string>
     <string name="app_update_dialog_title">Доступен NOVA %1$s</string>
     <string name="app_update_dialog_no_notes">Узнайте, что нового в этой версии, на странице загрузок NOVA.</string>
+    <string name="app_update_downloading">Загрузка обновления…</string>
+    <string name="app_update_downloading_percent">Загрузка обновления… %1$s</string>
+    <string name="app_update_installing">Установка… Подтвердите её, если система спросит. NOVA может закрыться, чтобы завершить обновление.</string>
+    <string name="app_update_action_open_page">Открыть страницу загрузки</string>
+    <string name="app_update_error_download">Не удалось скачать обновление. Проверьте подключение и попробуйте снова.</string>
+    <string name="app_update_error_checksum">Скачанное обновление не совпало с контрольной суммой и было удалено.</string>
+    <string name="app_update_error_install">Не удалось запустить установщик. Обновление можно скачать со страницы релиза.</string>
     <string name="plugin_update_dialog_title">Доступен %1$s %2$s</string>
     <string name="plugin_update_dialog_current_version">Установлена версия: %1$s</string>
     <string name="plugin_update_dialog_no_notes">Узнайте, что нового в этом обновлении, на странице плагина.</string>

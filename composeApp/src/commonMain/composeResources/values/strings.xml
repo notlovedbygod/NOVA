@@ -719,6 +719,13 @@
     <string name="update_action_update">Update</string>
     <string name="app_update_dialog_title">NOVA %1$s is available</string>
     <string name="app_update_dialog_no_notes">See what’s new in this release on the NOVA downloads page.</string>
+    <string name="app_update_downloading">Downloading the update…</string>
+    <string name="app_update_downloading_percent">Downloading the update… %1$s</string>
+    <string name="app_update_installing">Installing… Confirm the installation if the system asks. NOVA may close to finish the update.</string>
+    <string name="app_update_action_open_page">Open download page</string>
+    <string name="app_update_error_download">Couldn’t download the update. Check your connection and try again.</string>
+    <string name="app_update_error_checksum">The downloaded update didn’t match its checksum and was deleted.</string>
+    <string name="app_update_error_install">Couldn’t start the installer. You can download the update from the release page.</string>
     <string name="theme_update_dialog_title">%1$s %2$s is available</string>
     <string name="theme_update_dialog_current_version">Currently installed: %1$s</string>
     <string name="theme_update_dialog_no_notes">See what’s new on the theme’s GitHub page.</string>

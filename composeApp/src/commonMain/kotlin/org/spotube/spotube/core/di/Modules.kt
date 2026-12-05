@@ -199,7 +199,7 @@ val sharedModules = module {
     viewModelOf(::WelcomeViewModel)
 
     // Updates
-    single { AppUpdateService(get(), get()) } withOptions { createdAtStart() }
+    single { AppUpdateService(get(), get(), get(), get()) } withOptions { createdAtStart() }
     single { PluginUpdateService(get(), get()) } withOptions { createdAtStart() }
     // The one GitHub API client (persistent cache + rate-limit tracking) and the repositories built on it.
     single {

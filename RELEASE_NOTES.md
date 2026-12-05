@@ -18,6 +18,11 @@ that have no biography (`JsonDecodingException … biography.text`), found in 1.
 * iOS: unsigned IPA for sideloading (AltStore / SideStore / Sideloadly), NOVA name, icon and launch screen;
   built on manual release runs. Not tested on a device.
 * Discord Rich Presence (desktop) shows "Listening to NOVA" (NOVA's own Discord application).
+* **In-app updates.** When a newer release is out, "Update" downloads it inside NOVA, checks it against the
+  release's `SHA256SUMS-*.txt` and starts the installer: Android shows its install confirmation (allow
+  "Install unknown apps" for NOVA the first time); Windows runs the setup and closes NOVA. iOS installs through an
+  AltStore / SideStore source (see INSTALLATION.md); other platforms open the release page. Works from 1.0.1 on:
+  1.0.0 has to be updated by hand once. Not yet tested end to end (it needs a newer published release).
 * Support buttons point to NOVA's own donation page (DonationAlerts) instead of the upstream Spotube links.
 * Own identity: name, icons, application id `io.github.notlovedbygod.nova`, desktop data directory `NOVA` — installs
   next to Spotube without sharing data. In-app update checks follow this repository's releases.

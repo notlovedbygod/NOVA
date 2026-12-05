@@ -43,5 +43,10 @@ their variable is set, as upstream.
 13. Support: sidebar/home "Support NOVA", Settings → Support and the weekly reminder open
     https://dalink.to/notlovedbygod.
 
+14. In-app update (needs a published release newer than the installed one): the update dialog appears on start;
+    "Update" shows download progress; Android asks to install and updates in place (data kept); Windows starts the
+    setup and NOVA closes; a corrupted download is rejected ("didn't match its checksum"); no network → error with
+    "Retry" / "Open download page"; iOS: AltStore/SideStore with the NOVA source offers the update.
+
 Items 3–6 need a Spotify account; 9–10 and 12 need a device / Windows machine. Neither was available in the environment
 that produced this fork (see TEST_RESULTS.md).

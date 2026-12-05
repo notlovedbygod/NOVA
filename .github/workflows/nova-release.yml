@@ -325,7 +325,12 @@ jobs:
           merge-multiple: true
       - name: Read version
         id: v
-        run: echo "version=$(grep -oP '^val version = "\K[^"]+' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "version=$(grep -oP '^val version = "\K[^"]+' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+          echo "build=$(grep -oP '^val buildNumber = \K[0-9]+' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+      - name: AltStore / SideStore source
+        if: ${{ hashFiles('dist/NOVA-ios-unsigned.ipa') != '' }}
+        run: python3 tools/nova/altstore_source.py dist/NOVA-ios-unsigned.ipa "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" "${{ github.repository }}" dist/altstore-source.json
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.v.outputs.version }}
