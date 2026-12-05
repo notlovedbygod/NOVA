@@ -50,6 +50,15 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # Private-repo runners are small (2 cores, ~7-8 GB). Gradle (6 GB) + Kotlin daemon (3 GB) from gradle.properties
+      # don't fit: the runner gets killed. Smaller Gradle heap, in-process Kotlin, extra swap.
+      - name: Fit the build into a small runner
+        run: |
+          sudo fallocate -l 8G /swapfile-nova && sudo chmod 600 /swapfile-nova
+          sudo mkswap /swapfile-nova && sudo swapon /swapfile-nova
+          mkdir -p ~/.gradle
+          printf 'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g\nkotlin.compiler.execution.strategy=in-process\n' >> ~/.gradle/gradle.properties
+
       # Android and the JVM tests don't load the desktop WebView natives; the iOS modules are only built on macOS.
       - name: Publish compose-webview to mavenLocal
         working-directory: compose-webview
@@ -136,6 +145,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # Private-repo runners have 2 cores / ~8 GB; native-image alone wants more. Grow the pagefile and leave the RAM
+      # to native-image (small single-use Gradle, in-process Kotlin), as upstream does on its small macOS runner.
+      - uses: al-cheb/configure-pagefile-action@v1.4
+        with:
+          minimum-size: 16GB
+          maximum-size: 24GB
+          disk-root: "C:"
+
       # native-image and the WebView2 backend link with MSVC
       - uses: ilammy/msvc-dev-cmd@v1
 
@@ -159,7 +176,13 @@ jobs:
         env:
           # Nucleus lists GraalVM CE releases through the GitHub API; unauthenticated calls hit 60/hour.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :composeApp:packageGraalvmExe
+        # bash: PowerShell mangles -Dname.with.dots=value arguments
+        shell: bash
+        run: >
+          ./gradlew :composeApp:packageGraalvmExe
+          --no-daemon
+          -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+          -Pkotlin.compiler.execution.strategy=in-process
 
       - name: Collect Windows artifacts
         shell: pwsh
