@@ -40,6 +40,7 @@ import okio.HashingSink
 import okio.Path
 import okio.Path.Companion.toPath
 import okio.buffer
+import okio.use
 import org.koin.core.component.KoinComponent
 import org.spotube.spotube.AppBuildInfo
 import org.spotube.spotube.core.i18n.getString
