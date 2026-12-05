@@ -1,0 +1,193 @@
+# NOVA: builds and tests the Android app and the Windows installer.
+# Runs on pushes/PRs (build + tests, artifacts kept 14 days) and on demand (workflow_dispatch) to draft a release.
+# Upstream's spotube-*.yml workflows are kept untouched for merges but only run on manual dispatch.
+name: NOVA build
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      draft_release:
+        description: "Create a draft GitHub release with the artifacts"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Same pin as upstream's release workflow: dev.nucleusframework:composewebview 0.1.0-SNAPSHOT is not published.
+  COMPOSE_WEBVIEW_REPO: KRTirtho/ComposeNativeWebview
+  COMPOSE_WEBVIEW_COMMIT: b11ac748de1219f9432338c067a2c5dafef3072a
+
+jobs:
+  android:
+    name: Android (tests, APK, AAB)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.COMPOSE_WEBVIEW_REPO }}
+          ref: ${{ env.COMPOSE_WEBVIEW_COMMIT }}
+          path: compose-webview
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Android and the JVM tests don't load the desktop WebView natives; the iOS modules are only built on macOS.
+      - name: Publish compose-webview to mavenLocal
+        working-directory: compose-webview
+        run: |
+          chmod +x gradlew
+          ./gradlew :webview-compose:publishToMavenLocal -x :webview-compose:buildNativeLinux -x :webview-compose:verifyPublicationCoordinates
+
+      - name: Unit tests (JVM)
+        run: ./gradlew :composeApp:jvmTest --continue
+
+      - name: Configure release signing (only when secrets exist)
+        env:
+          KEYSTORE: ${{ secrets.NOVA_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.NOVA_KEYSTORE_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.NOVA_KEYSTORE_KEY_ALIAS }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.NOVA_KEYSTORE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::notice::No NOVA_KEYSTORE secret: the release APK/AAB are built unsigned (not installable as-is)."
+            exit 0
+          fi
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/nova-release.jks"
+          {
+            echo "release.signing.storeFile=$RUNNER_TEMP/nova-release.jks"
+            echo "release.signing.storePassword=$KEYSTORE_PASSWORD"
+            echo "release.signing.keyAlias=$KEYSTORE_KEY_ALIAS"
+            echo "release.signing.keyPassword=$KEYSTORE_KEY_PASSWORD"
+          } >> composeApp/local.properties
+
+      - name: Build debug APK, release APK and AAB
+        run: ./gradlew :composeApp:assembleStableDebug :composeApp:assembleStableRelease :composeApp:bundleStableRelease
+
+      - name: Collect Android artifacts
+        run: |
+          mkdir -p out
+          find composeApp/build/outputs/apk/stable/debug -name '*.apk' -exec cp {} out/NOVA-android-debug.apk \;
+          find composeApp/build/outputs/apk/stable/release -name '*.apk' -exec cp {} out/NOVA-android-release.apk \;
+          find composeApp/build/outputs/bundle/stableRelease -name '*.aab' -exec cp {} out/NOVA-android-release.aab \;
+          (cd out && sha256sum * > SHA256SUMS-android.txt && cat SHA256SUMS-android.txt)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nova-android
+          path: out/
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nova-android-test-reports
+          path: composeApp/build/reports/tests/
+          retention-days: 14
+
+  windows:
+    name: Windows (installer)
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.COMPOSE_WEBVIEW_REPO }}
+          ref: ${{ env.COMPOSE_WEBVIEW_COMMIT }}
+          path: compose-webview
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # native-image and the WebView2 backend link with MSVC
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build WebView native library (Windows)
+        working-directory: compose-webview
+        shell: cmd
+        run: webview-compose\src\jvmMain\native\windows\build.bat
+
+      - name: Publish compose-webview to mavenLocal
+        working-directory: compose-webview
+        shell: bash
+        run: ./gradlew :webview-compose:publishToMavenLocal -x :webview-compose:verifyPublicationCoordinates
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle/nucleus/graalvm
+          key: graalvm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml', 'composeApp/build.gradle.kts') }}
+          restore-keys: graalvm-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Package installer (GraalVM native image, EXE)
+        env:
+          # Nucleus lists GraalVM CE releases through the GitHub API; unauthenticated calls hit 60/hour.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :composeApp:packageGraalvmExe
+
+      - name: Collect Windows artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          $exe = Get-ChildItem composeApp/build/compose/binaries/main/graalvm-exe -Filter *.exe |
+            Where-Object { $_.Name -notlike '__*' } | Select-Object -First 1
+          Copy-Item $exe.FullName out/NOVA-windows-x86_64-setup.exe
+          Get-FileHash out/* -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
+            Set-Content out/SHA256SUMS-windows.txt
+          Get-Content out/SHA256SUMS-windows.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nova-windows
+          path: out/
+          retention-days: 14
+
+  release:
+    name: Draft release
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.draft_release }}
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Read version
+        id: v
+        run: echo "version=$(grep -oP '^val version = "\K[^"]+' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          name: NOVA ${{ steps.v.outputs.version }}
+          draft: true
+          body_path: RELEASE_NOTES.md
+          files: dist/*
