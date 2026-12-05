@@ -86,7 +86,7 @@ fun NucleusApplicationScope.SystemTray(
 
     Tray(
         icon = Iconsax.IconsaxMusic,
-        tooltip = "Spotube",
+        tooltip = org.spotube.spotube.core.branding.AppIdentity.NAME,
         primaryAction = onToggleWindowVisibility) {
         Item(label = if (isWindowVisible) hideWindowLabel else showWindowLabel) {
             onToggleWindowVisibility()

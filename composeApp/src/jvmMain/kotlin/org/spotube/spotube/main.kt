@@ -229,7 +229,7 @@ fun main() {
                     exitApplication()
                 }
             },
-            title = "Spotube",
+            title = org.spotube.spotube.core.branding.AppIdentity.NAME,
             icon = painterResource(Res.drawable.spotube_logo),
             visible = isWindowVisible
         ) {

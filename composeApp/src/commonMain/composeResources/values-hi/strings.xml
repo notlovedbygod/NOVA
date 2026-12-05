@@ -121,7 +121,7 @@
     <string name="settings_option_name_and_code">%1$s (%2$s)</string>
 
     <string name="settings_theme_title">थीम</string>
-    <string name="settings_theme_subtitle_current">चुनें कि Spotube आपके सिस्टम की दिखावट से कैसे मेल खाए। मौजूदा: %1$s</string>
+    <string name="settings_theme_subtitle_current">चुनें कि NOVA आपके सिस्टम की दिखावट से कैसे मेल खाए। मौजूदा: %1$s</string>
     <string name="settings_theme_light">लाइट</string>
     <string name="settings_theme_dark">डार्क</string>
     <string name="settings_theme_system">सिस्टम</string>
@@ -171,7 +171,7 @@
     <string name="settings_download_folder_title">डाउनलोड फ़ोल्डर बदलें</string>
     <string name="settings_download_folder_current">मौजूदा फ़ोल्डर: %1$s</string>
     <string name="settings_download_folder_description">डिफ़ॉल्ट म्यूज़िक फ़ोल्डर इस्तेमाल करने के लिए इसे खाली छोड़ें।</string>
-    <string name="settings_download_folder_placeholder">C:\Music\Spotube</string>
+    <string name="settings_download_folder_placeholder">C:\Music\NOVA</string>
     <string name="settings_local_media_folders_title">लोकल मीडिया फ़ोल्डर</string>
     <string name="settings_local_media_folders_subtitle_current">डेस्कटॉप पर स्कैन करने के लिए कस्टम फ़ोल्डर। जोड़े गए: %1$d</string>
     <string name="settings_local_media_folders_subtitle_empty">अभी तक कोई कस्टम फ़ोल्डर नहीं जोड़ा गया</string>
@@ -216,8 +216,8 @@
     <string name="settings_allow_remote_control_subtitle">एक ही नेटवर्क के दूसरे डिवाइस कनेक्ट होने पर प्लेबैक कंट्रोल कर सकें।</string>
     <string name="settings_remote_device_name_title">रिमोट कंट्रोल डिवाइस का नाम</string>
     <string name="settings_remote_device_name_subtitle">यह नाम दूसरे डिवाइस को इस डिवाइस को खोजते समय दिखता है। मौजूदा: %1$s</string>
-    <string name="settings_remote_device_name_description">एक आसान नाम चुनें, जो आपके नेटवर्क के दूसरे डिवाइस को यह Spotube खोजते समय दिखे।</string>
-    <string name="settings_remote_device_name_placeholder">जैसे लिविंग रूम Spotube</string>
+    <string name="settings_remote_device_name_description">एक आसान नाम चुनें, जो आपके नेटवर्क के दूसरे डिवाइस को यह NOVA खोजते समय दिखे।</string>
+    <string name="settings_remote_device_name_placeholder">जैसे लिविंग रूम NOVA</string>
     <string name="settings_remote_device_name_default">डिवाइस होस्टनेम</string>
     <string name="settings_playback_port_subtitle_current">प्लेबैक प्रॉक्सी सर्वर का पोर्ट। मौजूदा: %1$d</string>
     <string name="settings_playback_port_description">1 से 65535 के बीच कोई पोर्ट चुनें।</string>
@@ -229,12 +229,12 @@
     <string name="settings_blacklist_subtitle">ब्लैकलिस्ट किए गए ट्रैक और कलाकार मैनेज करें</string>
 
     <string name="settings_desktop_minimize_title">ट्रे में छोटा करें</string>
-    <string name="settings_desktop_minimize_subtitle">विंडो छोटी करने पर Spotube को सिस्टम ट्रे में चलता रहने दें।</string>
+    <string name="settings_desktop_minimize_subtitle">विंडो छोटी करने पर NOVA को सिस्टम ट्रे में चलता रहने दें।</string>
     <string name="settings_desktop_discord_title">Discord रिच प्रेज़ेंस</string>
     <string name="settings_desktop_discord_subtitle">डेस्कटॉप पर Discord में आपका मौजूदा प्लेबैक स्टेटस दिखाएं।</string>
 
     <string name="settings_updates_auto_check_title">अपडेट अपने-आप जांचें</string>
-    <string name="settings_updates_auto_check_subtitle">बैकग्राउंड में Spotube के नए रिलीज़ देखें।</string>
+    <string name="settings_updates_auto_check_subtitle">बैकग्राउंड में NOVA के नए रिलीज़ देखें।</string>
 
     <string name="settings_plugins_manage_title">प्लगइन मैनेज करें</string>
     <string name="settings_plugins_manage_subtitle">अपने प्लगइन मैनेज करें</string>
@@ -326,7 +326,7 @@
     <string name="jam_error_create">जैम सेशन नहीं बन सका</string>
     <string name="jam_error_join">जैम सेशन से नहीं जुड़ सके</string>
     <string name="jam_error_invalid_code">अक्षरों और अंकों वाला छह अक्षर का रूम कोड डालें।</string>
-    <string name="jam_share_message">मेरे Spotube जैम से जुड़ें, कोड: %1$s</string>
+    <string name="jam_share_message">मेरे NOVA जैम से जुड़ें, कोड: %1$s</string>
     <string name="settings_jam_server_title">रूम सर्वर</string>
     <string name="settings_jam_server_url">सर्वर URL</string>
     <string name="settings_jam_server_url_invalid">https:// से शुरू होने वाला URL डालें</string>
@@ -360,8 +360,8 @@
 
     <string name="update_action_ignore">अनदेखा करें</string>
     <string name="update_action_update">अपडेट करें</string>
-    <string name="app_update_dialog_title">Spotube %1$s उपलब्ध है</string>
-    <string name="app_update_dialog_no_notes">इस रिलीज़ में क्या नया है, यह Spotube डाउनलोड पेज पर देखें।</string>
+    <string name="app_update_dialog_title">NOVA %1$s उपलब्ध है</string>
+    <string name="app_update_dialog_no_notes">इस रिलीज़ में क्या नया है, यह NOVA डाउनलोड पेज पर देखें।</string>
     <string name="plugin_update_dialog_title">%1$s %2$s उपलब्ध है</string>
     <string name="plugin_update_dialog_current_version">अभी इंस्टॉल है: %1$s</string>
     <string name="plugin_update_dialog_no_notes">इस अपडेट में क्या नया है, यह प्लगइन के पेज पर देखें।</string>
@@ -370,7 +370,7 @@
     <string name="welcome_next">आगे</string>
     <string name="welcome_back">पीछे</string>
     <string name="welcome_get_started">शुरू करें</string>
-    <string name="welcome_app_name">Spotube</string>
+    <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">संगीत, बिना किसी बंधन के।</string>
     <string name="welcome_brand_quiet_description">संगीत की दुनिया के लिए एक ओपन-सोर्स प्लेयर।\nखोजिए अपने तरीके से। बनाइए इसे अपना।</string>
     <string name="welcome_donate_quiet_title">इस प्रोजेक्ट को चलते रहने दें।</string>
@@ -387,7 +387,7 @@
     <string name="welcome_step_plugins">प्लगइन</string>
     <string name="welcome_step_guide">गाइड</string>
 
-    <string name="welcome_guide_title">Spotube कैसे इस्तेमाल करें</string>
+    <string name="welcome_guide_title">NOVA कैसे इस्तेमाल करें</string>
     <string name="welcome_guide_subtitle">चार आसान स्टेप और आप सुनना शुरू कर सकते हैं।</string>
     <string name="welcome_guide_signin_title">साइन इन करें</string>
     <string name="welcome_guide_signin_desc">अपना अकाउंट कनेक्ट करें, या अपना कैटलॉग प्लगइन चुनें।</string>
@@ -437,7 +437,7 @@
     <!-- Page 3: plugins -->
     <string name="welcome_plugins_eyebrow">मॉड्यूलर आर्किटेक्चर</string>
     <string name="welcome_plugins_title">चुनें कि आपका संगीत कहां से आए।</string>
-    <string name="welcome_plugins_subtitle">Spotube कैटलॉग खोज, ऑडियो स्ट्रीमिंग और सिंक्ड लिरिक्स को अलग रखता है। नीचे अपने इंजन सेट करें या उन्हें कभी भी बदलें।</string>
+    <string name="welcome_plugins_subtitle">NOVA कैटलॉग खोज, ऑडियो स्ट्रीमिंग और सिंक्ड लिरिक्स को अलग रखता है। नीचे अपने इंजन सेट करें या उन्हें कभी भी बदलें।</string>
     <string name="welcome_plugins_metadata_title">मेटाडेटा इंजन</string>
     <string name="welcome_plugins_metadata_description">म्यूज़िक खोज, सर्च, ट्रैक लिस्टिंग और प्लेलिस्ट को चलाता है।</string>
     <string name="welcome_plugins_audio_title">ऑडियो इंजन</string>
@@ -459,13 +459,13 @@
     <!-- Page 4: how it works -->
     <string name="welcome_how_eyebrow">रेट्रो-मॉडर्न आर्किटेक्चर</string>
     <string name="welcome_how_title">शुद्ध Hi-Fi, कोई बिचौलिया नहीं</string>
-    <string name="welcome_how_subtitle">देखिए Spotube कैसे आपकी मशीन पर सीधे डीसेंट्रलाइज़्ड प्लेबैक चलाता है।</string>
+    <string name="welcome_how_subtitle">देखिए NOVA कैसे आपकी मशीन पर सीधे डीसेंट्रलाइज़्ड प्लेबैक चलाता है।</string>
     <string name="welcome_how_status_badge">सीधा पीयर-टू-पीयर • 256 KBPS OPUS</string>
     <string name="welcome_how_mockup_title">ब्लू आवर</string>
-    <string name="welcome_how_mockup_artist">Spotube · प्लेयर डेमो</string>
+    <string name="welcome_how_mockup_artist">NOVA · प्लेयर डेमो</string>
     <string name="welcome_how_mockup_lyric">बीच के पलों के लिए थोड़ा सा संगीत।</string>
     <string name="welcome_how_step_search_title">1. डीसेंट्रलाइज़्ड खोज</string>
-    <string name="welcome_how_step_search_desc">सर्च सीधे आपके चुने हुए कैटलॉग प्लगइन तक जाती है। Spotube कभी आपकी पसंद की प्रोफ़ाइल नहीं बनाता।</string>
+    <string name="welcome_how_step_search_desc">सर्च सीधे आपके चुने हुए कैटलॉग प्लगइन तक जाती है। NOVA कभी आपकी पसंद की प्रोफ़ाइल नहीं बनाता।</string>
     <string name="welcome_how_step_stream_title">2. सीधा स्ट्रीम रिज़ॉल्यूशन</string>
     <string name="welcome_how_step_stream_desc">ऑडियो सीधे कंटेंट सर्वर से आपकी मशीन तक स्ट्रीम होता है। न कोई प्रॉक्सी, न रिमोट डेटा संग्रह।</string>
     <string name="welcome_how_step_playback_title">3. लोकल DSP और प्लेबैक</string>
@@ -838,8 +838,8 @@
     <string name="plugin_error_builtin_add">बिल्ट-इन प्लगइन पहले से शामिल हैं और दोबारा नहीं जोड़े जा सकते।</string>
     <string name="plugin_error_builtin_remove">बिल्ट-इन प्लगइन हटाए नहीं जा सकते।</string>
     <string name="plugin_error_api_version_invalid">%1$s ने अमान्य apiVersion (%2$s) बताया है। %3$s के साथ संगत सिमैंटिक वर्शनिंग अपेक्षित है।</string>
-    <string name="plugin_error_app_api_version_invalid">Spotube प्लगइन API वर्शन %1$s अमान्य है।</string>
-    <string name="plugin_error_api_incompatible">%1$s प्लगइन API %2$s के लिए बना है, लेकिन Spotube ब्रेकिंग प्लगइन API %3$s सपोर्ट करता है। उसी ब्रेकिंग API वर्शन के लिए बना प्लगइन इंस्टॉल करें।</string>
+    <string name="plugin_error_app_api_version_invalid">NOVA प्लगइन API वर्शन %1$s अमान्य है।</string>
+    <string name="plugin_error_api_incompatible">%1$s प्लगइन API %2$s के लिए बना है, लेकिन NOVA ब्रेकिंग प्लगइन API %3$s सपोर्ट करता है। उसी ब्रेकिंग API वर्शन के लिए बना प्लगइन इंस्टॉल करें।</string>
 
     <!-- Plugin install prompts -->
     <string name="plugin_prompt_incompatible_title">प्लगइन API संगत नहीं है</string>

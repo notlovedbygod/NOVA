@@ -120,7 +120,7 @@
     <string name="settings_option_name_and_code">%1$s (%2$s)</string>
 
     <string name="settings_theme_title">Chủ đề</string>
-    <string name="settings_theme_subtitle_current">Chọn cách Spotube khớp với giao diện hệ thống. Hiện tại: %1$s</string>
+    <string name="settings_theme_subtitle_current">Chọn cách NOVA khớp với giao diện hệ thống. Hiện tại: %1$s</string>
     <string name="settings_theme_light">Sáng</string>
     <string name="settings_theme_dark">Tối</string>
     <string name="settings_theme_system">Theo hệ thống</string>
@@ -170,7 +170,7 @@
     <string name="settings_download_folder_title">Thư mục tải xuống tùy chỉnh</string>
     <string name="settings_download_folder_current">Thư mục hiện tại: %1$s</string>
     <string name="settings_download_folder_description">Để trống để dùng thư mục nhạc mặc định.</string>
-    <string name="settings_download_folder_placeholder">C:\Music\Spotube</string>
+    <string name="settings_download_folder_placeholder">C:\Music\NOVA</string>
     <string name="settings_local_media_folders_title">Thư mục nhạc trên máy</string>
     <string name="settings_local_media_folders_subtitle_current">Thư mục tùy chỉnh để quét trên máy tính. Đã thêm: %1$d</string>
     <string name="settings_local_media_folders_subtitle_empty">Chưa thêm thư mục tùy chỉnh nào</string>
@@ -214,8 +214,8 @@
     <string name="settings_allow_remote_control_subtitle">Cho phép các thiết bị khác trong cùng mạng điều khiển phát lại khi kết nối.</string>
     <string name="settings_remote_device_name_title">Tên thiết bị điều khiển từ xa</string>
     <string name="settings_remote_device_name_subtitle">Tên mà các thiết bị khác thấy khi tìm thấy thiết bị này. Hiện tại: %1$s</string>
-    <string name="settings_remote_device_name_description">Chọn một tên dễ nhận biết để hiển thị cho các thiết bị khác trong mạng khi chúng tìm thấy Spotube này.</string>
-    <string name="settings_remote_device_name_placeholder">VD: Spotube phòng khách</string>
+    <string name="settings_remote_device_name_description">Chọn một tên dễ nhận biết để hiển thị cho các thiết bị khác trong mạng khi chúng tìm thấy NOVA này.</string>
+    <string name="settings_remote_device_name_placeholder">VD: NOVA phòng khách</string>
     <string name="settings_remote_device_name_default">tên máy chủ của thiết bị</string>
     <string name="settings_playback_port_subtitle_current">Cổng được máy chủ proxy phát lại sử dụng. Hiện tại: %1$d</string>
     <string name="settings_playback_port_description">Chọn một cổng từ 1 đến 65535.</string>
@@ -227,12 +227,12 @@
     <string name="settings_blacklist_subtitle">Quản lý bài hát và nghệ sĩ bị chặn</string>
 
     <string name="settings_desktop_minimize_title">Thu nhỏ xuống khay hệ thống</string>
-    <string name="settings_desktop_minimize_subtitle">Giữ Spotube chạy trong khay hệ thống khi thu nhỏ cửa sổ.</string>
+    <string name="settings_desktop_minimize_subtitle">Giữ NOVA chạy trong khay hệ thống khi thu nhỏ cửa sổ.</string>
     <string name="settings_desktop_discord_title">Discord Rich Presence</string>
     <string name="settings_desktop_discord_subtitle">Hiển thị trạng thái đang phát trên Discord trên máy tính.</string>
 
     <string name="settings_updates_auto_check_title">Tự động kiểm tra cập nhật</string>
-    <string name="settings_updates_auto_check_subtitle">Tìm các phiên bản Spotube mới trong nền.</string>
+    <string name="settings_updates_auto_check_subtitle">Tìm các phiên bản NOVA mới trong nền.</string>
 
     <string name="settings_plugins_manage_title">Quản lý plugin</string>
     <string name="settings_plugins_manage_subtitle">Quản lý các plugin của bạn</string>
@@ -323,7 +323,7 @@
     <string name="jam_error_create">Không thể tạo phiên Jam</string>
     <string name="jam_error_join">Không thể tham gia phiên Jam</string>
     <string name="jam_error_invalid_code">Nhập mã phòng gồm sáu ký tự chữ và số.</string>
-    <string name="jam_share_message">Tham gia Jam Spotube của mình với mã: %1$s</string>
+    <string name="jam_share_message">Tham gia Jam NOVA của mình với mã: %1$s</string>
     <string name="settings_jam_server_title">Máy chủ phòng</string>
     <string name="settings_jam_server_url">URL máy chủ</string>
     <string name="settings_jam_server_url_invalid">Nhập URL bắt đầu bằng https://</string>
@@ -357,8 +357,8 @@
 
     <string name="update_action_ignore">Bỏ qua</string>
     <string name="update_action_update">Cập nhật</string>
-    <string name="app_update_dialog_title">Đã có Spotube %1$s</string>
-    <string name="app_update_dialog_no_notes">Xem có gì mới trong bản phát hành này trên trang tải xuống Spotube.</string>
+    <string name="app_update_dialog_title">Đã có NOVA %1$s</string>
+    <string name="app_update_dialog_no_notes">Xem có gì mới trong bản phát hành này trên trang tải xuống NOVA.</string>
     <string name="plugin_update_dialog_title">Đã có %1$s %2$s</string>
     <string name="plugin_update_dialog_current_version">Đang cài đặt: %1$s</string>
     <string name="plugin_update_dialog_no_notes">Xem có gì mới trong bản cập nhật này trên trang của plugin.</string>
@@ -367,7 +367,7 @@
     <string name="welcome_next">Tiếp</string>
     <string name="welcome_back">Quay lại</string>
     <string name="welcome_get_started">Bắt đầu</string>
-    <string name="welcome_app_name">Spotube</string>
+    <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">Âm nhạc, không ràng buộc.</string>
     <string name="welcome_brand_quiet_description">Trình phát mã nguồn mở cho cả thế giới âm nhạc.\nTùy bạn khám phá. Tùy bạn biến nó thành của riêng mình.</string>
     <string name="welcome_donate_quiet_title">Giúp dự án này tiếp tục sống.</string>
@@ -384,7 +384,7 @@
     <string name="welcome_step_plugins">Plugin</string>
     <string name="welcome_step_guide">Hướng dẫn</string>
 
-    <string name="welcome_guide_title">Cách dùng Spotube</string>
+    <string name="welcome_guide_title">Cách dùng NOVA</string>
     <string name="welcome_guide_subtitle">Bốn bước nhanh là bạn đã có thể nghe nhạc.</string>
     <string name="welcome_guide_signin_title">Đăng nhập</string>
     <string name="welcome_guide_signin_desc">Kết nối tài khoản hoặc chọn plugin danh mục của riêng bạn.</string>
@@ -434,7 +434,7 @@
     <!-- Page 3: plugins -->
     <string name="welcome_plugins_eyebrow">Kiến trúc mô-đun</string>
     <string name="welcome_plugins_title">Chọn nơi lấy nhạc của bạn.</string>
-    <string name="welcome_plugins_subtitle">Spotube tách riêng việc khám phá danh mục, phát âm thanh trực tuyến và lời bài hát đồng bộ. Cấu hình các engine bên dưới hoặc chuyển đổi bất cứ lúc nào.</string>
+    <string name="welcome_plugins_subtitle">NOVA tách riêng việc khám phá danh mục, phát âm thanh trực tuyến và lời bài hát đồng bộ. Cấu hình các engine bên dưới hoặc chuyển đổi bất cứ lúc nào.</string>
     <string name="welcome_plugins_metadata_title">Engine siêu dữ liệu</string>
     <string name="welcome_plugins_metadata_description">Cung cấp khám phá nhạc, tìm kiếm, danh sách bài hát và danh sách phát.</string>
     <string name="welcome_plugins_audio_title">Engine âm thanh</string>
@@ -456,13 +456,13 @@
     <!-- Page 4: how it works -->
     <string name="welcome_how_eyebrow">Kiến trúc cổ điển hiện đại</string>
     <string name="welcome_how_title">Hi-Fi thuần túy, không trung gian</string>
-    <string name="welcome_how_subtitle">Đây là cách Spotube điều phối việc phát nhạc phi tập trung ngay trên máy của bạn.</string>
+    <string name="welcome_how_subtitle">Đây là cách NOVA điều phối việc phát nhạc phi tập trung ngay trên máy của bạn.</string>
     <string name="welcome_how_status_badge">NGANG HÀNG TRỰC TIẾP • 256 KBPS OPUS</string>
     <string name="welcome_how_mockup_title">Giờ xanh</string>
-    <string name="welcome_how_mockup_artist">Spotube · minh họa trình phát</string>
+    <string name="welcome_how_mockup_artist">NOVA · minh họa trình phát</string>
     <string name="welcome_how_mockup_lyric">Một chút âm nhạc cho những khoảnh khắc xen giữa.</string>
     <string name="welcome_how_step_search_title">1. Khám phá phi tập trung</string>
-    <string name="welcome_how_step_search_desc">Truy vấn được gửi thẳng tới plugin danh mục bạn chọn. Spotube không bao giờ lập hồ sơ sở thích của bạn.</string>
+    <string name="welcome_how_step_search_desc">Truy vấn được gửi thẳng tới plugin danh mục bạn chọn. NOVA không bao giờ lập hồ sơ sở thích của bạn.</string>
     <string name="welcome_how_step_stream_title">2. Phân giải luồng trực tiếp</string>
     <string name="welcome_how_step_stream_desc">Âm thanh được truyền trực tiếp từ máy chủ nội dung tới máy của bạn. Không qua proxy, không thu thập dữ liệu từ xa.</string>
     <string name="welcome_how_step_playback_title">3. DSP &amp; phát lại cục bộ</string>
@@ -833,8 +833,8 @@
     <string name="plugin_error_builtin_add">Plugin tích hợp sẵn đã có trong ứng dụng và không thể thêm lại.</string>
     <string name="plugin_error_builtin_remove">Không thể gỡ plugin tích hợp sẵn.</string>
     <string name="plugin_error_api_version_invalid">%1$s khai báo apiVersion không hợp lệ (%2$s). Cần phiên bản theo chuẩn semantic versioning tương thích với %3$s.</string>
-    <string name="plugin_error_app_api_version_invalid">Phiên bản API plugin Spotube %1$s không hợp lệ.</string>
-    <string name="plugin_error_api_incompatible">%1$s nhắm tới API plugin %2$s, nhưng Spotube hỗ trợ API plugin %3$s có thay đổi không tương thích. Hãy cài đặt plugin được xây dựng cho cùng phiên bản API chính.</string>
+    <string name="plugin_error_app_api_version_invalid">Phiên bản API plugin NOVA %1$s không hợp lệ.</string>
+    <string name="plugin_error_api_incompatible">%1$s nhắm tới API plugin %2$s, nhưng NOVA hỗ trợ API plugin %3$s có thay đổi không tương thích. Hãy cài đặt plugin được xây dựng cho cùng phiên bản API chính.</string>
 
     <!-- Plugin install prompts -->
     <string name="plugin_prompt_incompatible_title">API plugin không tương thích</string>

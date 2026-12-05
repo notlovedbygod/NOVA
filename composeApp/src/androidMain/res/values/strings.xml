@@ -16,7 +16,7 @@
   -->
 
 <resources>
-    <string name="app_name">Spotube</string>
+    <string name="app_name">NOVA</string>
     <string name="now_playing">Now Playing</string>
     <string name="car_connect_hint">Play music from your phone to start listening in the car</string>
 </resources>

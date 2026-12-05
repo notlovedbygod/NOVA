@@ -83,6 +83,15 @@ class HomeScreenViewModel(
     private val state = MutableStateFlow<HomeScreenState>(HomeScreenState.Loading)
     val uiState = state.asStateFlow()
 
+    private val greetingState = MutableStateFlow(HomeGreeting.now())
+
+    /** Time-of-day heading; refreshed whenever Home is shown again ([refreshGreeting]). */
+    val greeting: StateFlow<HomeGreeting> = greetingState.asStateFlow()
+
+    fun refreshGreeting() {
+        greetingState.value = HomeGreeting.now()
+    }
+
     init {
         viewModelScope.launch {
             pluginManager.selectedMetadataPlugin
