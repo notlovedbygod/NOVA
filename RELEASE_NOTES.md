@@ -17,6 +17,7 @@ that have no biography (`JsonDecodingException … biography.text`), found in 1.
   next) and **Mini player** (4×1). They update only when the track or play state changes (no polling).
 * iOS: unsigned IPA for sideloading (AltStore / SideStore / Sideloadly), NOVA name, icon and launch screen;
   built on manual release runs. Not tested on a device.
+* Discord Rich Presence (desktop) shows "Listening to NOVA" (NOVA's own Discord application).
 * Support buttons point to NOVA's own donation page (DonationAlerts) instead of the upstream Spotube links.
 * Own identity: name, icons, application id `io.github.notlovedbygod.nova`, desktop data directory `NOVA` — installs
   next to Spotube without sharing data. In-app update checks follow this repository's releases.

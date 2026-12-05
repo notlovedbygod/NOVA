@@ -19,6 +19,7 @@ Same machine, same fixtures, `:composeApp:jvmTest`:
 | Update check | team-spotube releases | this repository's releases | — |
 | Home title | static | time-of-day greeting | — |
 | Support / donation links | Spotube (Patreon, Buy Me a Coffee, Open Collective) | NOVA (DonationAlerts) | All |
+| Discord Rich Presence | "Listening to Spotube" (Spotube's Discord app) | "Listening to NOVA" (own app id) | Desktop users with Discord |
 | Android widgets | none | Now playing (4×2), Mini player (4×1) | Opt-in (added from the launcher) |
 | First-run welcome | 5 steps incl. donation and manual plugin pages | 2 steps: welcome, Spotify sign-in (skippable) | New installs only |
 

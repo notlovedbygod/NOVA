@@ -41,7 +41,8 @@ class DiscordRpcService(
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private var observerJob: Job? = null
 
-    private val clientId = "1176718791388975124"
+    // NOVA's own Discord application: Discord shows its name ("Listening to NOVA").
+    private val clientId = "1578877877477318747"
     private var rpcClient: DiscordRpcClient? = null
     private var lastConnectionAttempt: Long = 0
     private var connectionFailed: Boolean = false
