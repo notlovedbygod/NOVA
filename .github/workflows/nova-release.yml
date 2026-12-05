@@ -245,10 +245,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # Linking the release iOS framework (Kotlin/Native, in the Gradle JVM) ran out of a 4 GB heap. The macOS runner
+      # has ~7 GB RAM and grows swap on demand: give Gradle 6 GB and run one heavy task at a time.
       - name: Fit the build into a small runner
         run: |
           mkdir -p ~/.gradle
-          printf 'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g\nkotlin.compiler.execution.strategy=in-process\n' >> ~/.gradle/gradle.properties
+          printf 'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g\nkotlin.compiler.execution.strategy=in-process\norg.gradle.workers.max=1\n' >> ~/.gradle/gradle.properties
 
       # compose-webview is a common dependency, so its iOS klibs must be in mavenLocal. The desktop natives aren't needed.
       - name: Publish compose-webview to mavenLocal
