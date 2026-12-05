@@ -13,6 +13,10 @@ on:
         description: "Create a draft GitHub release with the artifacts"
         type: boolean
         default: false
+      ios_only:
+        description: "Build only the iOS IPA (to iterate on iOS without spending Android/Windows minutes)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,6 +33,7 @@ env:
 jobs:
   android:
     name: Android (tests, APK, AAB)
+    if: ${{ !inputs.ios_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -139,6 +144,7 @@ jobs:
 
   windows:
     name: Windows (installer)
+    if: ${{ !inputs.ios_only }}
     runs-on: windows-latest
     timeout-minutes: 150
     steps:
