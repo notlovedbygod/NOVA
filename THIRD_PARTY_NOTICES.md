@@ -8,7 +8,7 @@ repository at the build's commit.
 | Component | Copyright / authors | License | Source |
 |---|---|---|---|
 | Spotube 6.1.0 (base `29cf840cb8f68a7c31e4dcb34aa0b55ddc0a65fd`) | Kingkor Roy Tirtho and Spotube contributors | AGPL-3.0 | https://github.com/team-spotube/spotube |
-| Spotify metadata plugin 1.1.0 (`3d1e83b74dce0ba8495f81c083d51d447d09c729`), bundled as `spotify.smplug` with NOVA's patch `tools/nova/spotify-plugin-patches/0001-no-credential-logging.patch` | Sonic Liberation | AGPL-3.0-or-later | https://github.com/sonic-liberation/spotube-plugin-spotify |
+| Spotify metadata plugin 1.1.0 (`3d1e83b74dce0ba8495f81c083d51d447d09c729`), bundled as `spotify.smplug` with NOVA's patches in `tools/nova/spotify-plugin-patches/` (0001 no credential logging, 0002 null artist biography) | Sonic Liberation | AGPL-3.0-or-later | https://github.com/sonic-liberation/spotube-plugin-spotify |
 | ComposeNativeWebview (`b11ac748…`) | kdroidFilter, KRTirtho and contributors | see its repository | https://github.com/KRTirtho/ComposeNativeWebview |
 
 All other libraries (Compose Multiplatform, Millennium, Koin, Ktor, Coil, Media3, vlcj, Zipline, NewPipe Extractor,

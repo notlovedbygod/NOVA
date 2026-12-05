@@ -11,7 +11,7 @@ player with a modern dark-first design and a bundled Spotify **metadata** plugin
 - **New design system**, applied to every screen through Spotube's theme engine: dark-first, AA-contrast light
   mode, five accents, adjustable corner radius and density (DESIGN_SYSTEM.md).
 - **Spotify metadata plugin bundled** ([sonic-liberation/spotube-plugin-spotify](https://github.com/sonic-liberation/spotube-plugin-spotify) 1.1.0,
-  patched to stop logging session cookies), installed and selected on first launch; sign in with your Spotify
+  patched to stop logging session cookies and to open artists without a biography), installed and selected on first launch; sign in with your Spotify
   account. Audio still comes from the YouTube (NewPipe) plugin; no Spotify audio or DRM is touched
   (PLUGIN_INTEGRATION.md).
 - Own name, icons, application id and data directory, so it installs next to Spotube.
