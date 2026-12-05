@@ -47,6 +47,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -411,7 +412,7 @@ class PluginManager(
     }
 
     /** Reads plugin.json straight from a plugin archive, without extracting anything else. */
-    private suspend fun readPluginEntry(bytes: ByteArray): PluginEntry {
+    internal suspend fun readPluginEntry(bytes: ByteArray): PluginEntry {
         val pluginJson = try {
             readZipEntryCapped(bytes, "plugin.json", MAX_PLUGIN_JSON_BYTES)?.decodeToString()
         } catch (e: UnsafeZipException) {
@@ -658,6 +659,19 @@ class PluginManager(
 
             updatePluginsState(newState)
         }
+    }
+
+    /**
+     * Selects the installed plugin [pluginId] for [ability], waiting for the plugin state to contain it (an install
+     * only reaches [state] once the settings store has emitted). Used by the bundled-plugin installer on first run.
+     */
+    internal suspend fun selectInstalledPlugin(ability: PluginAbility, pluginId: String) {
+        val current = state
+            .filterIsInstance<PluginManagerStates.Data>()
+            .first { data -> data.plugins.any { it.id == pluginId } }
+        val plugin = current.plugins.first { it.id == pluginId }
+        if (ability !in plugin.abilities) return
+        updatePluginsState(current.copy(selectedPlugins = current.selectedPlugins + (ability to plugin)))
     }
 
     fun setSelectedPlugin(ability: PluginAbility, plugin: PluginEntry?) {
