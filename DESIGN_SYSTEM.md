@@ -14,7 +14,8 @@ Source: `composeApp/src/commonMain/kotlin/org/spotube/spotube/core/ui/theming/en
   operation in Millennium, so the flat look is also the performance choice. Depth comes from surface steps and
   1 px borders.
 * **One gradient.** The accent runs from `primary` to `primary2` (primary buttons, slider and progress fills) and a
-  very low-alpha radial accent glow sits at the top-left of the app background. Nothing else is gradient.
+  faint, opaque radial accent tint (background mixed with 7–12 % accent; opaque so nothing behind the window
+  shows through) sits at the top-left of the app background. Nothing else is gradient.
 
 ## Color tokens
 | Token | Dark | Light | Use |
