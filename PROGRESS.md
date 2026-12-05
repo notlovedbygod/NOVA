@@ -13,7 +13,7 @@
 | 9 Tests | Done for what the environment allows: 430/430 JVM tests | TEST_PLAN.md, TEST_RESULTS.md, REGRESSION_REPORT.md |
 | 10 Security | Done (static review) | SECURITY_AUDIT.md |
 | 11 Branding | Done: name, icons, ids, data dirs, strings | `tools/nova/gen_icons.py`, `core/branding/` |
-| 12 CI/CD | Workflow written and running on GitHub | `.github/workflows/nova-release.yml`, PROJECT_STATUS.md |
+| 12 CI/CD | Done: Android (signed APK/AAB) and Windows installer green in CI | `.github/workflows/nova-release.yml`, PROJECT_STATUS.md |
 | 13 Docs + release | Done; release is drafted only on manual dispatch | README.md, RELEASE_NOTES.md, BUILD_*.md, INSTALLATION.md |
 
 ## Log
@@ -22,3 +22,6 @@
 * 2026-12-05 — Spotify plugin built (needed placeholder properties in a second module; script fixed). NOVA APK built;
   JVM tests 430/430 after updating one upstream test to the new default theme and providing audio fixtures.
   Gallery render found a dark-mode background defect; fixed. CI fixed (runner Android SDK, upstream action versions).
+* 2026-12-05 — CI fixed for small private runners (memory, disk); flaky upstream audio test made deterministic.
+  Signing secrets added by the owner; run 47514636114 green: signed APK/AAB verified with apksigner, Windows NSIS
+  installer built.

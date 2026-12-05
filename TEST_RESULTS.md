@@ -38,7 +38,11 @@ was semi-transparent and let the white base layer through. Fixed (opaque tint); 
 | Android release APK/AAB, Windows installer | CI only — see "CI" below |
 
 ## CI (`.github/workflows/nova-release.yml`)
-See PROJECT_STATUS.md for the latest run's outcome (updated after each run).
+Run [47514636114](https://github.com/notlovedbygod/NOVA/actions/runs/47514636114): Android job (430/430 JVM tests,
+signed release APK + AAB) and Windows job (installer) passed. Earlier runs failed for runner reasons, fixed in the
+workflow: `setup-android@v3` error, out of memory (Linux runner killed; native-image OOM on Windows), out of disk.
+One upstream test, `AudioPlayerTest.load with autoPlay false stays paused`, failed once on CI because it waited a
+fixed 200 ms; it now waits for the PAUSED state (up to 4 s). Artifacts and checksums: PROJECT_STATUS.md.
 
 ## Not tested (no means in this environment)
 * Live Spotify: sign-in, search, browse, library (no account).
