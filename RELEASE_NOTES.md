@@ -9,7 +9,9 @@ ru: Кнопка воспроизведения у играющего плейл
 ru: У альбомов и плейлистов появилось меню «…»: «Удалить из медиатеки», «Играть следующим», «Добавить в очередь»
 -->
 
-## New in 1.0.5
+<details>
+<summary><b>NOVA 1.0.5</b></summary>
+
 * **Android widget you can set up.** Four widgets in the picker (4×1 Mini player, 2×2 Square, 4×2 Now playing,
   4×4 Cover); any of them adapts its layout when resized. Long-press → reconfigure (Android 12+; on older versions
   the settings open when the widget is added) sets, per widget: background (dark, light, like the system, glass,
@@ -22,11 +24,11 @@ ru: У альбомов и плейлистов появилось меню «�
   is already playing no longer marks that collection as the one playing.
 * **"…" menu on album and playlist cards:** Play next, Add to queue and, for saved ones, Remove from library.
 
----
+</details>
 
-## NOVA 1.0.4
+<details>
+<summary><b>NOVA 1.0.4</b></summary>
 
-### New in 1.0.4
 * **The bundled Spotify plugin is updated only with NOVA.** Its own update check pointed at the original plugin's
   releases, which would have replaced NOVA's patched build (and brought back cookie logging and the artist-page
   error). A Spotify plugin you installed yourself from elsewhere still updates as before.
@@ -34,23 +36,22 @@ ru: У альбомов и плейлистов появилось меню «�
   If you had chosen one of them, NOVA follows the system language (English unless it is Russian); your other
   settings are kept.
 
----
+</details>
 
-## NOVA 1.0.3
+<details>
+<summary><b>NOVA 1.0.3</b></summary>
 
-
-### New in 1.0.3
 * **Update window redesigned:** the NOVA logo, the new and the installed version and a few lines on what's new
   instead of the full release notes (those are one tap away: "All changes on GitHub"). The text is readable in the
   dark theme again.
 * Release notes can carry a short summary per language for this window (an HTML comment, invisible on GitHub; see
   `AppReleaseNotes.kt`).
 
----
+</details>
 
-## NOVA 1.0.2
+<details>
+<summary><b>NOVA 1.0.2</b></summary>
 
-### New in 1.0.2
 * **Settings → About** shows the installed version (with build number and platform) and has a **Check for updates**
   button. It asks GitHub right away (past the daily cache), also offers a release you once chose to ignore, and works
   with automatic checks turned off.
@@ -60,9 +61,10 @@ ru: У альбомов и плейлистов появилось меню «�
 If you have 1.0.1, NOVA offers this update by itself on start (Android and Windows install it from the app; iOS
 through the AltStore / SideStore source).
 
----
+</details>
 
-## NOVA 1.0.1
+<details>
+<summary><b>NOVA 1.0.1</b></summary>
 
 First public release of NOVA, a redesigned fork of Spotube 6.1.0 (`29cf840c`). 1.0.1 fixes opening Spotify artists
 that have no biography (`JsonDecodingException … biography.text`), found in 1.0.0 testing.
@@ -111,3 +113,5 @@ Release binaries ship with `SHA256SUMS-android.txt` and `SHA256SUMS-windows.txt`
 ### Credits
 Based on Spotube by Kingkor Roy Tirtho and contributors (AGPL-3.0). Spotify plugin by Sonic Liberation
 (AGPL-3.0-or-later). See THIRD_PARTY_NOTICES.md.
+
+</details>
