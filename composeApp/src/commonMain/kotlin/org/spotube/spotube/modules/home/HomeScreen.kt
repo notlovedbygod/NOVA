@@ -55,7 +55,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -93,14 +92,16 @@ import org.koin.compose.koinInject
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.support_button_label
 import spotube.composeapp.generated.resources.devices_title
-import spotube.composeapp.generated.resources.home_title_browse
+import spotube.composeapp.generated.resources.home_greeting_afternoon
+import spotube.composeapp.generated.resources.home_greeting_evening
+import spotube.composeapp.generated.resources.home_greeting_morning
+import spotube.composeapp.generated.resources.home_greeting_night
 import spotube.composeapp.generated.resources.jam_screen_title
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.Font
 import org.spotube.millennium.adaptive.WindowBreakpoints
 import org.spotube.spotube.resources.iconsax.IconsaxMirrorScreenRegular
-import spotube.composeapp.generated.resources.cookie_regular
 
 @Composable
 fun HomeScreen(viewModel: HomeScreenViewModel) {
@@ -114,6 +115,8 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
         is HomeScreenState.Data -> s.selectedGenreId
         else -> null
     }
+
+    LaunchedEffect(Unit) { viewModel.refreshGreeting() }
 
     LaunchedEffect(selectedGenreId) {
         listState.scrollToItem(0)
@@ -146,20 +149,20 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
         ApplicationMainBar(
             backButton = false,
             title = {
-                if (isSmallScreen) {
-                    Text(
-                        "Spotube",
-                        style = AppTheme.typography.headlineLarge.copy(
-                            fontFamily = FontFamily(
-                                listOf(Font(Res.font.cookie_regular, weight = FontWeight.Normal))
-                            )
-                        ),
-                        color = AppTheme.colors.onSurface
-                    )
-                } else {
-                    Text(stringResource(Res.string.home_title_browse))
-                }
-
+                val greeting by viewModel.greeting.collectAsStateWithLifecycle()
+                Text(
+                    stringResource(
+                        when (greeting) {
+                            HomeGreeting.Morning -> Res.string.home_greeting_morning
+                            HomeGreeting.Afternoon -> Res.string.home_greeting_afternoon
+                            HomeGreeting.Evening -> Res.string.home_greeting_evening
+                            HomeGreeting.Night -> Res.string.home_greeting_night
+                        }
+                    ),
+                    style = if (isSmallScreen) AppTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold)
+                    else AppTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                    color = AppTheme.colors.onSurface
+                )
             },
             actions = {
                 if (isSmallScreen) {

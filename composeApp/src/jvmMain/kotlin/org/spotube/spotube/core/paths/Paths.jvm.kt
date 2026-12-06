@@ -18,22 +18,23 @@
 package org.spotube.spotube.core.paths
 
 import net.harawata.appdirs.AppDirsFactory
+import org.spotube.spotube.core.branding.AppIdentity
 
 @Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
 actual class Paths {
     actual fun getApplicationCacheDirPath(): String {
-        return AppDirsFactory.getInstance().getUserCacheDir("Spotube", null, "Spotube")
+        return AppDirsFactory.getInstance().getUserCacheDir(AppIdentity.DIRECTORY_NAME, null, AppIdentity.DIRECTORY_NAME)
     }
 
     actual fun getApplicationDataDirPath(): String {
-        return AppDirsFactory.getInstance().getUserDataDir("Spotube", null, "Spotube")
+        return AppDirsFactory.getInstance().getUserDataDir(AppIdentity.DIRECTORY_NAME, null, AppIdentity.DIRECTORY_NAME)
     }
 
     actual fun getUserDownloadsDirPath(): String {
-        return AppDirsFactory.getInstance().getUserDownloadsDir("Spotube", null, null)
+        return AppDirsFactory.getInstance().getUserDownloadsDir(AppIdentity.DIRECTORY_NAME, null, null)
     }
 
     actual fun getMusicCacheDirPath(): String {
-        return AppDirsFactory.getInstance().getUserCacheDir("Spotube", null, "Spotube") + "/music_cache"
+        return AppDirsFactory.getInstance().getUserCacheDir(AppIdentity.DIRECTORY_NAME, null, AppIdentity.DIRECTORY_NAME) + "/music_cache"
     }
 }

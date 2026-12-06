@@ -130,7 +130,7 @@
     <string name="settings_option_name_and_code">%1$s (%2$s)</string>
 
     <string name="settings_theme_title">السمة</string>
-    <string name="settings_theme_subtitle_current">اختر كيف يتوافق Spotube مع مظهر نظامك. الحالية: %1$s</string>
+    <string name="settings_theme_subtitle_current">اختر كيف يتوافق NOVA مع مظهر نظامك. الحالية: %1$s</string>
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_dark">داكن</string>
     <string name="settings_theme_system">النظام</string>
@@ -180,7 +180,7 @@
     <string name="settings_download_folder_title">تخصيص مجلد التنزيل</string>
     <string name="settings_download_folder_current">المجلد الحالي: %1$s</string>
     <string name="settings_download_folder_description">اتركه فارغًا لاستخدام مجلد الموسيقى الافتراضي.</string>
-    <string name="settings_download_folder_placeholder">C:\Music\Spotube</string>
+    <string name="settings_download_folder_placeholder">C:\Music\NOVA</string>
     <string name="settings_local_media_folders_title">مجلدات الوسائط المحلية</string>
     <string name="settings_local_media_folders_subtitle_current">مجلدات مخصصة للفحص على سطح المكتب. المضافة: %1$d</string>
     <string name="settings_local_media_folders_subtitle_empty">لم تتم إضافة أي مجلد مخصص بعد</string>
@@ -229,8 +229,8 @@
     <string name="settings_allow_remote_control_subtitle">اسمح للأجهزة الأخرى على الشبكة نفسها بالتحكم في التشغيل عند اتصالها.</string>
     <string name="settings_remote_device_name_title">اسم الجهاز للتحكم عن بُعد</string>
     <string name="settings_remote_device_name_subtitle">الاسم الذي تراه الأجهزة الأخرى عند اكتشاف هذا الجهاز. الحالي: %1$s</string>
-    <string name="settings_remote_device_name_description">اختر اسمًا مألوفًا يظهر للأجهزة الأخرى على شبكتك عند اكتشافها لنسخة Spotube هذه.</string>
-    <string name="settings_remote_device_name_placeholder">مثال: Spotube غرفة المعيشة</string>
+    <string name="settings_remote_device_name_description">اختر اسمًا مألوفًا يظهر للأجهزة الأخرى على شبكتك عند اكتشافها لنسخة NOVA هذه.</string>
+    <string name="settings_remote_device_name_placeholder">مثال: NOVA غرفة المعيشة</string>
     <string name="settings_remote_device_name_default">اسم مضيف الجهاز</string>
     <string name="settings_playback_port_subtitle_current">المنفذ الذي يستخدمه خادم وكيل التشغيل. الحالي: %1$d</string>
     <string name="settings_playback_port_description">اختر منفذًا بين 1 و65535.</string>
@@ -242,12 +242,12 @@
     <string name="settings_blacklist_subtitle">إدارة المقاطع والفنانين المحظورين</string>
 
     <string name="settings_desktop_minimize_title">التصغير إلى شريط النظام</string>
-    <string name="settings_desktop_minimize_subtitle">إبقاء Spotube قيد التشغيل في شريط النظام عند تصغير النافذة.</string>
+    <string name="settings_desktop_minimize_subtitle">إبقاء NOVA قيد التشغيل في شريط النظام عند تصغير النافذة.</string>
     <string name="settings_desktop_discord_title">حالة Discord التفاعلية</string>
     <string name="settings_desktop_discord_subtitle">اعرض حالة التشغيل الحالية في Discord على سطح المكتب.</string>
 
     <string name="settings_updates_auto_check_title">التحقق من التحديثات تلقائيًا</string>
-    <string name="settings_updates_auto_check_subtitle">البحث عن إصدارات Spotube الجديدة في الخلفية.</string>
+    <string name="settings_updates_auto_check_subtitle">البحث عن إصدارات NOVA الجديدة في الخلفية.</string>
 
     <string name="settings_plugins_manage_title">إدارة الإضافات</string>
     <string name="settings_plugins_manage_subtitle">أدِر إضافاتك</string>
@@ -343,7 +343,7 @@
     <string name="jam_error_create">تعذّر إنشاء جلسة الجام</string>
     <string name="jam_error_join">تعذّر الانضمام إلى جلسة الجام</string>
     <string name="jam_error_invalid_code">أدخل رمز غرفة مكوّنًا من ستة أحرف وأرقام.</string>
-    <string name="jam_share_message">انضم إلى جام Spotube الخاص بي باستخدام الرمز: %1$s</string>
+    <string name="jam_share_message">انضم إلى جام NOVA الخاص بي باستخدام الرمز: %1$s</string>
     <string name="settings_jam_server_title">خادم الغرف</string>
     <string name="settings_jam_server_url">رابط الخادم</string>
     <string name="settings_jam_server_url_invalid">أدخل رابطًا يبدأ بـ https://</string>
@@ -377,8 +377,8 @@
 
     <string name="update_action_ignore">تجاهل</string>
     <string name="update_action_update">تحديث</string>
-    <string name="app_update_dialog_title">يتوفر Spotube %1$s</string>
-    <string name="app_update_dialog_no_notes">اطّلع على الجديد في هذا الإصدار في صفحة تنزيلات Spotube.</string>
+    <string name="app_update_dialog_title">يتوفر NOVA %1$s</string>
+    <string name="app_update_dialog_no_notes">اطّلع على الجديد في هذا الإصدار في صفحة تنزيلات NOVA.</string>
     <string name="plugin_update_dialog_title">يتوفر %1$s %2$s</string>
     <string name="plugin_update_dialog_current_version">المثبت حاليًا: %1$s</string>
     <string name="plugin_update_dialog_no_notes">اطّلع على الجديد في هذا التحديث في صفحة الإضافة.</string>
@@ -387,11 +387,9 @@
     <string name="welcome_next">التالي</string>
     <string name="welcome_back">رجوع</string>
     <string name="welcome_get_started">البدء</string>
-    <string name="welcome_app_name">Spotube</string>
+    <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">موسيقى بلا قيود.</string>
     <string name="welcome_brand_quiet_description">مشغّل مفتوح المصدر لعالم من الموسيقى.\nلك أن تستكشفه. ولك أن تجعله على طريقتك.</string>
-    <string name="welcome_donate_quiet_title">ساعد في استمرار هذا المشروع.</string>
-    <string name="welcome_donate_letter">يبني Spotube أناسٌ حقيقيون، لا شركة اشتراكات. إن أصبح جزءًا من حياتك اليومية، فإن القليل من الدعم يساعدنا على منحه الرعاية التي يستحقها.\n\nشكرًا لإفساحك المجال للبرمجيات المستقلة.</string>
     <string name="welcome_plugins_setup_guide">ابدأ بإضافة كتالوج للعثور على الأغاني وقوائم التشغيل. اختر إضافة صوت لتشغيلها. كلمات الأغاني وسجل الاستماع اختياريان. اكتشف إضافة أدناه، وراجع أذوناتها، وثبّتها، ثم حدّدها هنا.</string>
     <string name="welcome_plugins_discover">اكتشاف الإضافات</string>
     <string name="welcome_plugins_sources">مصادرك</string>
@@ -404,7 +402,7 @@
     <string name="welcome_step_plugins">الإضافات</string>
     <string name="welcome_step_guide">الدليل</string>
 
-    <string name="welcome_guide_title">كيفية استخدام Spotube</string>
+    <string name="welcome_guide_title">كيفية استخدام NOVA</string>
     <string name="welcome_guide_subtitle">أربع خطوات سريعة وتبدأ الاستماع.</string>
     <string name="welcome_guide_signin_title">تسجيل الدخول</string>
     <string name="welcome_guide_signin_desc">اربط حسابك، أو اختر إضافة الكتالوج الخاصة بك.</string>
@@ -425,27 +423,11 @@
     <string name="welcome_lets_go">هيا بنا</string>
 
     <!-- Page 2: donations -->
-    <string name="welcome_donate_eyebrow">الداعمون يبقوننا مستمرين</string>
-    <string name="welcome_donate_title">صُنع بشغف. ويستمر بفضلك.</string>
-    <string name="welcome_donate_message">Spotube مجاني 100%، وحر، ومفتوح المصدر — بلا إعلانات، وبلا اشتراكات، وبلا تتبع. كل ميزة موجودة لأن أشخاصًا مثلك اختاروا المساعدة في استمرار تدفق الشيفرة.</string>
-    <string name="welcome_donate_patreon_title">Patreon</string>
-    <string name="welcome_donate_patreon_tag">راعٍ شهري</string>
-    <string name="welcome_donate_patreon_subtitle">ادعم التطوير والبنية التحتية بشكل مستمر</string>
-    <string name="welcome_donate_bmac_title">Buy Me a Coffee</string>
-    <string name="welcome_donate_bmac_tag">قهوة لمرة واحدة</string>
-    <string name="welcome_donate_bmac_subtitle">موّل جلسة برمجة ليلية بإكرامية سريعة</string>
-    <string name="welcome_donate_opencollective_title">Open Collective</string>
-    <string name="welcome_donate_opencollective_tag">صندوق المجتمع</string>
-    <string name="welcome_donate_opencollective_subtitle">دعم مالي شفاف يديره المجتمع</string>
-    <string name="welcome_donate_thanks">نشكرك من أعماق قلوبنا لإيمانك بالموسيقى المفتوحة.</string>
-    <string name="welcome_donate_optional">الدعم اختياري تمامًا — يبقى Spotube مجانيًا في كل الأحوال.</string>
-    <string name="welcome_donate_action">ادعم</string>
-    <string name="welcome_donate_open_content_description">فتح %1$s</string>
 
     <!-- Support / donations -->
-    <string name="support_button_label">ادعم Spotube</string>
-    <string name="support_dialog_title">ادعم Spotube</string>
-    <string name="support_dialog_message">Spotube مجاني وحر ومفتوح المصدر — بلا إعلانات، وبلا اشتراكات، وبلا تتبع. إن كان يُسعدك، ففكّر في دعم المشروع.</string>
+    <string name="support_button_label">ادعم NOVA</string>
+    <string name="support_dialog_title">ادعم NOVA</string>
+    <string name="support_dialog_message">NOVA مجاني وحر ومفتوح المصدر — بلا إعلانات، وبلا اشتراكات، وبلا تتبع. إن كان يُسعدك، ففكّر في دعم المشروع.</string>
     <string name="support_dialog_reminder_hint">يمكنك إيقاف هذه التذكيرات من الإعدادات ← الدعم.</string>
     <string name="support_dialog_dismiss">ربما لاحقًا</string>
     <string name="settings_support_reminders_title">تذكيرات الدعم</string>
@@ -454,7 +436,7 @@
     <!-- Page 3: plugins -->
     <string name="welcome_plugins_eyebrow">بنية معيارية</string>
     <string name="welcome_plugins_title">اختر مصدر موسيقاك.</string>
-    <string name="welcome_plugins_subtitle">يفصل Spotube بين اكتشاف الكتالوج وبث الصوت وكلمات الأغاني المتزامنة. اضبط محركاتك أدناه أو بدّلها في أي وقت.</string>
+    <string name="welcome_plugins_subtitle">يفصل NOVA بين اكتشاف الكتالوج وبث الصوت وكلمات الأغاني المتزامنة. اضبط محركاتك أدناه أو بدّلها في أي وقت.</string>
     <string name="welcome_plugins_metadata_title">محرك البيانات الوصفية</string>
     <string name="welcome_plugins_metadata_description">يشغّل اكتشاف الموسيقى والبحث وقوائم المقاطع وقوائم التشغيل.</string>
     <string name="welcome_plugins_audio_title">محرك الصوت</string>
@@ -476,13 +458,13 @@
     <!-- Page 4: how it works -->
     <string name="welcome_how_eyebrow">بنية عصرية بروح كلاسيكية</string>
     <string name="welcome_how_title">صوت Hi-Fi نقي، بلا وسطاء</string>
-    <string name="welcome_how_subtitle">إليك كيف ينسّق Spotube التشغيل اللامركزي مباشرةً على جهازك.</string>
+    <string name="welcome_how_subtitle">إليك كيف ينسّق NOVA التشغيل اللامركزي مباشرةً على جهازك.</string>
     <string name="welcome_how_status_badge">اتصال مباشر من نظير إلى نظير • 256 kbps Opus</string>
     <string name="welcome_how_mockup_title">الساعة الزرقاء</string>
-    <string name="welcome_how_mockup_artist">Spotube · عرض توضيحي للمشغّل</string>
+    <string name="welcome_how_mockup_artist">NOVA · عرض توضيحي للمشغّل</string>
     <string name="welcome_how_mockup_lyric">قليل من الموسيقى للحظات العابرة.</string>
     <string name="welcome_how_step_search_title">1. اكتشاف لامركزي</string>
-    <string name="welcome_how_step_search_desc">تذهب الاستعلامات مباشرةً إلى إضافة الكتالوج التي اخترتها. لا ينشئ Spotube أبدًا ملفًا تعريفيًا لذوقك.</string>
+    <string name="welcome_how_step_search_desc">تذهب الاستعلامات مباشرةً إلى إضافة الكتالوج التي اخترتها. لا ينشئ NOVA أبدًا ملفًا تعريفيًا لذوقك.</string>
     <string name="welcome_how_step_stream_title">2. تحديد البث المباشر</string>
     <string name="welcome_how_step_stream_desc">يُبث الصوت مباشرةً من خوادم المحتوى إلى جهازك. بلا قفزات عبر وكلاء ولا جمع للبيانات عن بُعد.</string>
     <string name="welcome_how_step_playback_title">3. معالجة صوتية وتشغيل محليان</string>
@@ -863,8 +845,8 @@
     <string name="plugin_error_builtin_add">الإضافات المدمجة مضمّنة بالفعل ولا يمكن إضافتها مرة أخرى.</string>
     <string name="plugin_error_builtin_remove">لا يمكن إزالة الإضافات المدمجة.</string>
     <string name="plugin_error_api_version_invalid">تعلن %1$s عن قيمة apiVersion غير صالحة (%2$s). المتوقع إصدار دلالي متوافق مع %3$s.</string>
-    <string name="plugin_error_app_api_version_invalid">إصدار API الإضافات في Spotube %1$s غير صالح.</string>
-    <string name="plugin_error_api_incompatible">تستهدف %1$s إصدار API الإضافات %2$s، لكن Spotube يدعم إصدار API الإضافات الرئيسي %3$s. ثبّت إضافة مبنية لنفس الإصدار الرئيسي من API.</string>
+    <string name="plugin_error_app_api_version_invalid">إصدار API الإضافات في NOVA %1$s غير صالح.</string>
+    <string name="plugin_error_api_incompatible">تستهدف %1$s إصدار API الإضافات %2$s، لكن NOVA يدعم إصدار API الإضافات الرئيسي %3$s. ثبّت إضافة مبنية لنفس الإصدار الرئيسي من API.</string>
 
     <!-- Plugin install prompts -->
     <string name="plugin_prompt_incompatible_title">API الإضافة غير متوافق</string>

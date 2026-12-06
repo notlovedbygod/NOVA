@@ -18,6 +18,7 @@
 package org.spotube.spotube.core.paths
 
 import kotlinx.cinterop.ExperimentalForeignApi
+import org.spotube.spotube.core.branding.AppIdentity
 import platform.Foundation.NSCachesDirectory
 import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSDownloadsDirectory
@@ -60,7 +61,7 @@ actual class Paths {
             create = false,
             error = null)
 
-        return (downloadsDirectory?.path ?: getApplicationDataDirPath()) + "/Spotube"
+        return (downloadsDirectory?.path ?: getApplicationDataDirPath()) + "/" + AppIdentity.DIRECTORY_NAME
     }
 
     actual fun getMusicCacheDirPath(): String {

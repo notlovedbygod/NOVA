@@ -17,51 +17,169 @@
 
 package org.spotube.spotube.modules.update
 
-import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.composeunstyled.Text
-import com.mikepenz.markdown.m3.Markdown
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.spotube.millennium.composables.MillenniumAlertDialog
 import org.spotube.millennium.composables.MillenniumButton
 import org.spotube.millennium.composables.MillenniumButtonStyle
+import org.spotube.millennium.composables.MillenniumProgress
+import org.spotube.spotube.core.ui.theming.AppTheme
 import spotube.composeapp.generated.resources.Res
+import spotube.composeapp.generated.resources.app_update_action_open_page
+import spotube.composeapp.generated.resources.app_update_dialog_full_notes
 import spotube.composeapp.generated.resources.app_update_dialog_no_notes
-import spotube.composeapp.generated.resources.app_update_dialog_title
+import spotube.composeapp.generated.resources.app_update_dialog_subtitle
+import spotube.composeapp.generated.resources.app_update_dialog_version
+import spotube.composeapp.generated.resources.app_update_dialog_whats_new
+import spotube.composeapp.generated.resources.app_update_downloading
+import spotube.composeapp.generated.resources.app_update_downloading_percent
+import spotube.composeapp.generated.resources.app_update_installing
+import spotube.composeapp.generated.resources.common_cancel
+import spotube.composeapp.generated.resources.common_close
+import spotube.composeapp.generated.resources.common_retry
+import spotube.composeapp.generated.resources.spotube_logo
 import spotube.composeapp.generated.resources.update_action_ignore
 import spotube.composeapp.generated.resources.update_action_update
 
 /**
- * Prompts the user that a newer Spotube release is available on GitHub. [onUpdate]
- * should take the user to the downloads page; [onIgnore] persistently silences this
- * specific release tag so the check moves on to the next newer one.
+ * Prompts the user that a newer NOVA release is available: logo, versions and a few highlights (the full notes are a
+ * link away), then the in-app download/install progress ([installState]). [onUpdate] downloads and installs where the
+ * platform can (Android, Windows), otherwise opens the release page; [onOpenPage] is the manual fallback;
+ * [onShowNotes] opens the full notes; [onIgnore] persistently silences this release tag.
  */
 @Composable
 fun AppUpdateDialog(
     update: AvailableAppUpdate,
+    installState: AppUpdateInstallState,
     onDismiss: () -> Unit,
     onIgnore: () -> Unit,
-    onUpdate: () -> Unit) {
+    onUpdate: () -> Unit,
+    onOpenPage: () -> Unit,
+    onShowNotes: () -> Unit) {
     MillenniumAlertDialog(
         visible = true,
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.app_update_dialog_title, update.tag)) },
+        modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
+        title = { UpdateHeader(update) },
         content = {
-            if (update.releaseNotesMarkdown.isNotBlank()) {
-                SelectionContainer {
-                    Markdown(content = update.releaseNotesMarkdown)
+            when (installState) {
+                AppUpdateInstallState.Idle -> Highlights(update, onShowNotes)
+                is AppUpdateInstallState.Downloading -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val fraction = installState.fraction
+                    BodyText(
+                        if (fraction == null) stringResource(Res.string.app_update_downloading)
+                        else stringResource(Res.string.app_update_downloading_percent, "${(fraction * 100).toInt()}%"))
+                    if (fraction != null) {
+                        MillenniumProgress(progress = fraction, modifier = Modifier.fillMaxWidth())
+                    }
                 }
-            } else {
-                Text(stringResource(Res.string.app_update_dialog_no_notes))
+                AppUpdateInstallState.Installing -> BodyText(stringResource(Res.string.app_update_installing))
+                is AppUpdateInstallState.Failed -> BodyText(installState.message)
             }
         }) {
-        MillenniumButton(
-            onClick = onIgnore,
-            style = MillenniumButtonStyle.Secondary) {
-            Text(stringResource(Res.string.update_action_ignore))
-        }
-        MillenniumButton(onClick = onUpdate) {
-            Text(stringResource(Res.string.update_action_update))
+        when (installState) {
+            AppUpdateInstallState.Idle -> {
+                MillenniumButton(onClick = onIgnore, style = MillenniumButtonStyle.Secondary) {
+                    Text(stringResource(Res.string.update_action_ignore))
+                }
+                MillenniumButton(onClick = onUpdate) {
+                    Text(stringResource(
+                        if (update.installsInApp) Res.string.update_action_update else Res.string.app_update_action_open_page))
+                }
+            }
+            is AppUpdateInstallState.Downloading -> {
+                MillenniumButton(onClick = onDismiss, style = MillenniumButtonStyle.Secondary) {
+                    Text(stringResource(Res.string.common_cancel))
+                }
+            }
+            AppUpdateInstallState.Installing -> {
+                MillenniumButton(onClick = onDismiss, style = MillenniumButtonStyle.Secondary) {
+                    Text(stringResource(Res.string.common_close))
+                }
+            }
+            is AppUpdateInstallState.Failed -> {
+                MillenniumButton(onClick = onOpenPage, style = MillenniumButtonStyle.Secondary) {
+                    Text(stringResource(Res.string.app_update_action_open_page))
+                }
+                MillenniumButton(onClick = onUpdate) {
+                    Text(stringResource(Res.string.common_retry))
+                }
+            }
         }
     }
+}
+
+@Composable
+private fun UpdateHeader(update: AvailableAppUpdate) {
+    Row(
+        modifier = Modifier.padding(top = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Image(
+            painter = painterResource(Res.drawable.spotube_logo),
+            contentDescription = null, // decorative: the name is the text next to it
+            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)))
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                stringResource(Res.string.app_update_dialog_version, update.version),
+                style = AppTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                color = AppTheme.colors.onSurface)
+            Text(
+                stringResource(Res.string.app_update_dialog_subtitle, update.currentVersion),
+                style = AppTheme.typography.bodySmall,
+                color = AppTheme.colors.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun Highlights(update: AvailableAppUpdate, onShowNotes: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (update.highlights.isEmpty()) {
+            BodyText(stringResource(Res.string.app_update_dialog_no_notes))
+        } else {
+            Text(
+                stringResource(Res.string.app_update_dialog_whats_new),
+                style = AppTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = AppTheme.colors.primary)
+            update.highlights.forEach { line ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BodyText("•")
+                    BodyText(line)
+                }
+            }
+        }
+        Text(
+            stringResource(Res.string.app_update_dialog_full_notes),
+            style = AppTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+            color = AppTheme.colors.primary,
+            modifier = Modifier
+                .clip(RoundedCornerShape(6.dp))
+                .clickable(onClick = onShowNotes)
+                .padding(vertical = 4.dp))
+    }
+}
+
+@Composable
+private fun BodyText(text: String) {
+    Text(text, style = AppTheme.typography.bodyMedium, color = AppTheme.colors.onSurface)
 }

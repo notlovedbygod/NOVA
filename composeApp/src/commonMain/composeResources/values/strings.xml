@@ -100,7 +100,7 @@
     <string name="library_browser_size">Size</string>
     <string name="library_browser_size_bytes">%1$d bytes</string>
     <string name="library_browser_modified">Last modified</string>
-    <string name="library_browser_access">Spotube’s file access</string>
+    <string name="library_browser_access">NOVA’s file access</string>
     <string name="library_browser_access_summary">Read: %1$s • Write: %2$s • Delete: %3$s</string>
     <string name="library_browser_access_allowed">Allowed</string>
     <string name="library_browser_access_denied">Denied</string>
@@ -143,7 +143,7 @@
     <string name="library_browser_folder_name">Folder name</string>
     <string name="library_browser_create_folder">Create folder</string>
     <string name="library_browser_folder_name_invalid">Enter a valid folder name without slashes or other reserved characters.</string>
-    <string name="library_browser_create_folder_failed">Could not create the folder. Check that Spotube can write here.</string>
+    <string name="library_browser_create_folder_failed">Could not create the folder. Check that NOVA can write here.</string>
     <string name="library_browser_folder_exists">An item with that name already exists here.</string>
     <string name="library_browser_folder_created">Folder created.</string>
     <string name="library_browser_folder_created_hidden">Folder created. Empty folders are only shown when choosing a copy or move destination.</string>
@@ -154,18 +154,18 @@
     <string name="library_browser_paste">Paste here</string>
     <string name="library_browser_open_failed">Could not open this folder.</string>
     <string name="library_browser_edit_failed">Could not read this track’s metadata.</string>
-    <string name="library_browser_add_failed">Could not add this folder. Check that Spotube has access.</string>
+    <string name="library_browser_add_failed">Could not add this folder. Check that NOVA has access.</string>
     <string name="library_browser_already_available">This folder is already available in the browser.</string>
     <string name="library_browser_folder_added">Folder added.</string>
     <string name="library_browser_transfer_failed">Could not finish the transfer. Check folder access and available space.</string>
     <string name="library_browser_file_exists">A file with that name already exists here. Nothing was overwritten.</string>
     <string name="library_browser_moved">Track moved.</string>
     <string name="library_browser_copied">Track copied.</string>
-    <string name="library_browser_delete_failed">Could not delete the track. Check that Spotube has write access.</string>
+    <string name="library_browser_delete_failed">Could not delete the track. Check that NOVA has write access.</string>
     <string name="library_browser_deleted">Track deleted.</string>
     <string name="library_browser_invalid_tags">Enter a title. Track and disc numbers must be positive whole numbers or blank.</string>
     <string name="library_browser_save_failed">Could not save metadata to this file. Your edits are still here.</string>
-    <string name="library_browser_unsupported_embedded_tags">Spotube can play this file, but can’t write metadata into this format. The file was not changed.</string>
+    <string name="library_browser_unsupported_embedded_tags">NOVA can play this file, but can’t write metadata into this format. The file was not changed.</string>
     <string name="library_browser_write_access_not_granted">Write access wasn’t granted. Your edits are still here; tap Save to try again.</string>
     <string name="library_browser_wrong_write_file">Select the same track to grant write access. No files were changed.</string>
     <string name="library_browser_tags_saved">Metadata saved.</string>
@@ -239,7 +239,7 @@
     <string name="settings_option_name_and_code">%1$s (%2$s)</string>
 
     <string name="settings_theme_title">Theme</string>
-    <string name="settings_theme_subtitle_current">Choose how Spotube matches your system appearance. Current: %1$s</string>
+    <string name="settings_theme_subtitle_current">Choose how NOVA matches your system appearance. Current: %1$s</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_system">System</string>
@@ -294,6 +294,8 @@
     <string name="settings_theme_millennium_name">Millennium</string>
     <string name="settings_theme_accent_label">Accent color</string>
     <string name="settings_theme_builtin_description">The built-in Millennium look: glossy gel buttons and pearl surfaces.</string>
+    <string name="settings_theme_nova_name">NOVA</string>
+    <string name="settings_theme_nova_description">The default NOVA look: dark-first charcoal surfaces, one calm accent and flat, fast components. Pick an accent, corner radius and density under Customize.</string>
     <string name="settings_theme_modern_name">Modern</string>
     <string name="settings_theme_modern_description">A neutral, flat and minimal look inspired by shadcn/ui: solid surfaces, hairline borders and no gloss.</string>
     <string name="settings_theme_customize">Customize</string>
@@ -360,7 +362,7 @@
     <string name="settings_download_folder_current">Current folder: %1$s</string>
     <string name="settings_download_folder_default_path">Current folder: %1$s (default)</string>
     <string name="settings_download_folder_description">Choose app-private storage to keep downloads out of shared folders. App cache may be cleared by Android.</string>
-    <string name="settings_download_folder_placeholder">C:\Music\Spotube</string>
+    <string name="settings_download_folder_placeholder">C:\Music\NOVA</string>
     <string name="settings_download_folder_private_path">Current folder: %1$s (private app storage)</string>
     <string name="settings_download_storage_title">Download location</string>
     <string name="settings_download_storage_public">Public</string>
@@ -413,8 +415,8 @@
     <string name="settings_allow_remote_control_subtitle">Let other devices on the same network control playback when they connect.</string>
     <string name="settings_remote_device_name_title">Remote control device name</string>
     <string name="settings_remote_device_name_subtitle">The name other devices see when discovering this one. Current: %1$s</string>
-    <string name="settings_remote_device_name_description">Choose a friendly name to show to other devices on your network when they discover this Spotube instance.</string>
-    <string name="settings_remote_device_name_placeholder">e.g. Living Room Spotube</string>
+    <string name="settings_remote_device_name_description">Choose a friendly name to show to other devices on your network when they discover this NOVA instance.</string>
+    <string name="settings_remote_device_name_placeholder">e.g. Living Room NOVA</string>
     <string name="settings_remote_device_name_default">device hostname</string>
     <string name="settings_playback_port_subtitle_current">Port used by the playback proxy server. Current: %1$d</string>
     <string name="settings_playback_port_description">Choose a port between 1 and 65535.</string>
@@ -426,12 +428,20 @@
     <string name="settings_blacklist_subtitle">Manage blacklisted tracks and artists</string>
 
     <string name="settings_desktop_minimize_title">Minimize to tray</string>
-    <string name="settings_desktop_minimize_subtitle">Keep Spotube running in the system tray when the window is minimized.</string>
+    <string name="settings_desktop_minimize_subtitle">Keep NOVA running in the system tray when the window is minimized.</string>
     <string name="settings_desktop_discord_title">Discord rich presence</string>
     <string name="settings_desktop_discord_subtitle">Show your current playback status in Discord on desktop.</string>
 
     <string name="settings_updates_auto_check_title">Automatically check for updates</string>
-    <string name="settings_updates_auto_check_subtitle">Look for new Spotube releases in the background.</string>
+    <string name="settings_updates_auto_check_subtitle">Look for new NOVA releases in the background.</string>
+    <string name="settings_about_version_title">Version</string>
+    <string name="settings_about_version_subtitle">%1$s (build %2$s) · %3$s</string>
+    <string name="settings_about_check_title">Check for updates</string>
+    <string name="settings_about_check_idle">Look for a newer NOVA release now.</string>
+    <string name="settings_about_check_checking">Checking…</string>
+    <string name="settings_about_check_up_to_date">You have the latest version.</string>
+    <string name="settings_about_check_available">NOVA %1$s is available.</string>
+    <string name="settings_about_check_failed">Couldn’t check for updates. Try again later.</string>
 
     <string name="settings_plugins_manage_title">Manage Plugins</string>
     <string name="settings_plugins_manage_subtitle">Manage your plugins</string>
@@ -467,7 +477,7 @@
     <string name="plugin_empty_title">No plugins installed yet</string>
     <string name="plugin_empty_subtitle">Paste a download URL or pick a file above.</string>
     <string name="no_metadata_plugin_title">No metadata plugin selected</string>
-    <string name="no_metadata_plugin_description_install">Spotube needs a metadata plugin to browse, search and show your music. Install one to get started.</string>
+    <string name="no_metadata_plugin_description_install">NOVA needs a metadata plugin to browse, search and show your music. Install one to get started.</string>
     <string name="no_metadata_plugin_description_select">You already have plugins installed, but none is set as your metadata source. Pick one to start browsing.</string>
     <string name="no_metadata_plugin_step_discover">Discover a metadata plugin</string>
     <string name="no_metadata_plugin_step_install">Review its permissions and install it</string>
@@ -564,7 +574,7 @@
     <string name="jam_error_create">Failed to create jam session</string>
     <string name="jam_error_join">Failed to join jam session</string>
     <string name="jam_error_invalid_code">Enter a six-character room code using letters and digits.</string>
-    <string name="jam_share_message">Join my Spotube Jam with code: %1$s</string>
+    <string name="jam_share_message">Join my NOVA Jam with code: %1$s</string>
     <string name="jam_name_title">Your name</string>
     <string name="jam_name_subtitle">Others in the jam see you as %1$s</string>
     <string name="jam_name_description">Shown to everyone in the jam. Leave it empty to use %1$s. A new name applies the next time you start or join a room.</string>
@@ -715,8 +725,21 @@
 
     <string name="update_action_ignore">Ignore</string>
     <string name="update_action_update">Update</string>
-    <string name="app_update_dialog_title">Spotube %1$s is available</string>
-    <string name="app_update_dialog_no_notes">See what’s new in this release on the Spotube downloads page.</string>
+    <string name="app_update_dialog_title">NOVA %1$s is available</string>
+    <string name="app_update_dialog_no_notes">See what’s new in this release on the NOVA downloads page.</string>
+    <!-- Language code of the release-notes summary the update dialog shows (falls back to en). -->
+    <string name="app_update_summary_lang">en</string>
+    <string name="app_update_dialog_version">NOVA %1$s</string>
+    <string name="app_update_dialog_subtitle">New version · you have %1$s</string>
+    <string name="app_update_dialog_whats_new">What’s new</string>
+    <string name="app_update_dialog_full_notes">All changes on GitHub</string>
+    <string name="app_update_downloading">Downloading the update…</string>
+    <string name="app_update_downloading_percent">Downloading the update… %1$s</string>
+    <string name="app_update_installing">Installing… Confirm the installation if the system asks. NOVA may close to finish the update.</string>
+    <string name="app_update_action_open_page">Open download page</string>
+    <string name="app_update_error_download">Couldn’t download the update. Check your connection and try again.</string>
+    <string name="app_update_error_checksum">The downloaded update didn’t match its checksum and was deleted.</string>
+    <string name="app_update_error_install">Couldn’t start the installer. You can download the update from the release page.</string>
     <string name="theme_update_dialog_title">%1$s %2$s is available</string>
     <string name="theme_update_dialog_current_version">Currently installed: %1$s</string>
     <string name="theme_update_dialog_no_notes">See what’s new on the theme’s GitHub page.</string>
@@ -728,11 +751,9 @@
     <string name="welcome_next">Next</string>
     <string name="welcome_back">Back</string>
     <string name="welcome_get_started">Get Started</string>
-    <string name="welcome_app_name">Spotube</string>
+    <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">Music, without the strings.</string>
     <string name="welcome_brand_quiet_description">An open-source player for a world of music.\nYours to explore. Yours to make your own.</string>
-    <string name="welcome_donate_quiet_title">Keep this project alive.</string>
-    <string name="welcome_donate_letter">Spotube is built by people, not a subscription business. If it becomes part of your everyday life, a little support helps us give it the care it deserves.\n\nThank you for making room for independent software.</string>
     <string name="welcome_plugins_setup_guide">Start with a catalog plugin to find songs and playlists. Choose an audio plugin to play them. Lyrics and listening history are optional. Discover a plugin below, review its permissions, install it, then select it here.</string>
     <string name="welcome_plugins_discover">Discover plugins</string>
     <string name="welcome_plugins_sources">Your sources</string>
@@ -741,11 +762,15 @@
     <string name="welcome_plugins_discovery_empty">No new plugins found. You can also install one from a link or a .smplug file above.</string>
     <string name="welcome_plugins_discovery_error">Plugin discovery is unavailable right now. Try again, or install from a link or file.</string>
     <string name="welcome_step_welcome">Welcome</string>
+    <string name="welcome_step_signin">Sign in</string>
+    <string name="welcome_signin_preparing">Getting Spotify ready…</string>
+    <string name="welcome_signin_connected">Signed in to %1$s</string>
+    <string name="welcome_signin_connected_hint">You’re all set. Press Get started to open your music.</string>
     <string name="welcome_step_support">Support</string>
     <string name="welcome_step_plugins">Plugins</string>
     <string name="welcome_step_guide">Guide</string>
 
-    <string name="welcome_guide_title">How to use Spotube</string>
+    <string name="welcome_guide_title">How to use NOVA</string>
     <string name="welcome_guide_subtitle">Four quick steps and you’re listening.</string>
     <string name="welcome_guide_signin_title">Sign in</string>
     <string name="welcome_guide_signin_desc">Connect your account, or pick your own catalog plugin.</string>
@@ -766,28 +791,14 @@
     <string name="welcome_lets_go">Let’s Go</string>
 
     <!-- Page 2: donations -->
-    <string name="welcome_donate_eyebrow">Supporters keep us going</string>
-    <string name="welcome_donate_title">Built with passion. Kept alive by you.</string>
-    <string name="welcome_donate_message">Spotube is 100% free, libre, and open source — no ads, no subscriptions, no tracking. Every feature exists because people like you chose to help keep the code flowing.</string>
-    <string name="welcome_donate_patreon_title">Patreon</string>
-    <string name="welcome_donate_patreon_tag">Monthly Sponsor</string>
-    <string name="welcome_donate_patreon_subtitle">Support recurring development and infrastructure</string>
-    <string name="welcome_donate_bmac_title">Buy Me a Coffee</string>
-    <string name="welcome_donate_bmac_tag">One-Time Coffee</string>
-    <string name="welcome_donate_bmac_subtitle">Fuel a late-night coding session with a quick tip</string>
-    <string name="welcome_donate_opencollective_title">Open Collective</string>
-    <string name="welcome_donate_opencollective_tag">Community Fund</string>
-    <string name="welcome_donate_opencollective_subtitle">Transparent, community-governed financial backing</string>
-    <string name="welcome_donate_thanks">Thank you from the bottom of our hearts for believing in open music.</string>
-    <string name="welcome_donate_optional">Supporting is completely optional — Spotube stays free either way.</string>
-    <string name="welcome_donate_action">Sponsor</string>
-    <string name="welcome_donate_open_content_description">Open %1$s</string>
 
     <!-- Support / donations -->
-    <string name="support_button_label">Support Spotube</string>
-    <string name="support_dialog_title">Support Spotube</string>
-    <string name="support_dialog_message">Spotube is free, libre and open source — no ads, no subscriptions, no tracking. If it brings you joy, consider supporting the project.</string>
+    <string name="support_button_label">Support NOVA</string>
+    <string name="support_dialog_title">Support NOVA</string>
+    <string name="support_dialog_message">NOVA is free and open source — no ads, no subscriptions, no tracking. If you enjoy it, you can support the developer.</string>
     <string name="support_dialog_reminder_hint">You can turn these reminders off in Settings → Support.</string>
+    <string name="support_donationalerts_title">DonationAlerts</string>
+    <string name="support_donationalerts_subtitle">One-time tip to the NOVA developer</string>
     <string name="support_dialog_dismiss">Maybe later</string>
     <string name="settings_support_reminders_title">Support reminders</string>
     <string name="settings_support_reminders_subtitle">Show a gentle reminder to support the project every 7 days.</string>
@@ -795,7 +806,7 @@
     <!-- Page 3: plugins -->
     <string name="welcome_plugins_eyebrow">Modular Architecture</string>
     <string name="welcome_plugins_title">Choose where your music comes from.</string>
-    <string name="welcome_plugins_subtitle">Spotube separates catalog discovery, audio streaming, and synced lyrics. Configure your engines below or switch them anytime.</string>
+    <string name="welcome_plugins_subtitle">NOVA separates catalog discovery, audio streaming, and synced lyrics. Configure your engines below or switch them anytime.</string>
     <string name="welcome_plugins_metadata_title">Metadata Engine</string>
     <string name="welcome_plugins_metadata_description">Powers music discovery, search, track listings, and playlists.</string>
     <string name="welcome_plugins_audio_title">Audio Engine</string>
@@ -817,13 +828,13 @@
     <!-- Page 4: how it works -->
     <string name="welcome_how_eyebrow">Retro-Modern Architecture</string>
     <string name="welcome_how_title">Pure Hi-Fi, zero middlemen</string>
-    <string name="welcome_how_subtitle">Here’s how Spotube orchestrates decentralized playback directly on your machine.</string>
+    <string name="welcome_how_subtitle">Here’s how NOVA orchestrates decentralized playback directly on your machine.</string>
     <string name="welcome_how_status_badge">DIRECT PEER-TO-PEER • 256 KBPS OPUS</string>
     <string name="welcome_how_mockup_title">Blue hour</string>
-    <string name="welcome_how_mockup_artist">Spotube · player demonstration</string>
+    <string name="welcome_how_mockup_artist">NOVA · player demonstration</string>
     <string name="welcome_how_mockup_lyric">A little music for the moments in between.</string>
     <string name="welcome_how_step_search_title">1. Decentralized Discovery</string>
-    <string name="welcome_how_step_search_desc">Queries go straight to your chosen catalog plugin. Spotube never profiles your taste.</string>
+    <string name="welcome_how_step_search_desc">Queries go straight to your chosen catalog plugin. NOVA never profiles your taste.</string>
     <string name="welcome_how_step_stream_title">2. Direct Stream Resolution</string>
     <string name="welcome_how_step_stream_desc">Audio streams directly from content servers to your machine. No proxy hops or remote data harvesting.</string>
     <string name="welcome_how_step_playback_title">3. Local DSP &amp; Playback</string>
@@ -880,7 +891,7 @@
     <string name="devices_remote_remove_from_queue">Remove from queue</string>
     <string name="devices_remote_more_options">More options</string>
     <string name="devices_remote_playing_on">Playing on %1$s</string>
-    <string name="devices_remote_connecting_hint">If asked, allow this device on the other Spotube first.</string>
+    <string name="devices_remote_connecting_hint">If asked, allow this device on the other NOVA first.</string>
     <string name="devices_remote_disconnected_hint">You're no longer controlling the other device. Pick it again to reconnect.</string>
     <string name="devices_remote_back_to_devices">Back to devices</string>
     <string name="devices_remote_nothing_playing">Nothing playing</string>
@@ -957,6 +968,10 @@
 
     <!-- Home -->
     <string name="home_title_browse">Browse</string>
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <string name="home_greeting_evening">Good evening</string>
+    <string name="home_greeting_night">Good night</string>
 
     <!-- Lyrics -->
     <string name="lyrics_mode_synced">Synced</string>
@@ -984,7 +999,7 @@
 
     <!-- Login required -->
     <string name="login_required_title">Sign in to continue</string>
-    <string name="login_required_description">This part of Spotube needs you to be signed in with your music provider. Sign in once and everything will show up here.</string>
+    <string name="login_required_description">This part of NOVA needs you to be signed in with your music provider. Sign in once and everything will show up here.</string>
     <string name="login_required_description_plugin">%1$s needs you to sign in before it can show this. Sign in once and everything will show up here.</string>
     <string name="login_required_action">Sign in</string>
 
@@ -1237,12 +1252,12 @@
     <string name="plugin_error_builtin_add">Built-in plugins are already included and can't be added again.</string>
     <string name="plugin_error_builtin_remove">Built-in plugins can't be removed.</string>
     <string name="plugin_error_api_version_invalid">%1$s declares an invalid apiVersion (%2$s). Expected semantic versioning compatible with %3$s.</string>
-    <string name="plugin_error_app_api_version_invalid">Spotube plugin API version %1$s is invalid.</string>
-    <string name="plugin_error_api_incompatible">%1$s targets plugin API %2$s, but Spotube supports plugin API %3$s, which isn't compatible. Install a plugin built for the same major API version.</string>
-    <string name="plugin_error_api_too_new">%1$s needs plugin API %2$s, but this version of Spotube only supports %3$s. Update Spotube to use this plugin.</string>
+    <string name="plugin_error_app_api_version_invalid">NOVA plugin API version %1$s is invalid.</string>
+    <string name="plugin_error_api_incompatible">%1$s targets plugin API %2$s, but NOVA supports plugin API %3$s, which isn't compatible. Install a plugin built for the same major API version.</string>
+    <string name="plugin_error_api_too_new">%1$s needs plugin API %2$s, but this version of NOVA only supports %3$s. Update NOVA to use this plugin.</string>
     <string name="plugin_error_api_webview_outdated">%1$s targets plugin API %2$s, from before WebView plugins had to declare which sites they read cookies from. Install a version built for plugin API 0.1 or newer.</string>
     <string name="plugin_error_invalid_cookie_domains">%1$s declares invalid cookieDomains in plugin.json: %2$s. Use a host like example.com, or *.example.com for its subdomains. Shared suffixes such as *.co.uk or *.github.io aren't allowed.</string>
-    <string name="plugin_error_suffix_list_unavailable">%1$s asks for cookies from every subdomain of %2$s. Spotube checks these against the public suffix list from publicsuffix.org, which hasn't been downloaded yet. Connect to the internet and try again.</string>
+    <string name="plugin_error_suffix_list_unavailable">%1$s asks for cookies from every subdomain of %2$s. NOVA checks these against the public suffix list from publicsuffix.org, which hasn't been downloaded yet. Connect to the internet and try again.</string>
     <string name="plugin_update_install_failed">Couldn't install the update: %1$s</string>
 
     <!-- Plugin install prompts -->

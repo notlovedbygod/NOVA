@@ -107,6 +107,8 @@ data class ThemeCardUi(
     val swatchColor: String? = null,
     /** True for the bundled Modern theme, whose name and description come from string resources. */
     val isModern: Boolean = false,
+    /** True for NOVA, the bundled default theme of this fork. */
+    val isNova: Boolean = false,
     val selected: Boolean,
     val repository: String?,
     val bugs: String?,
@@ -126,7 +128,7 @@ data class ThemeCardUi(
     /** A newer version found by the last update check. */
     val updateVersion: String? = null,
 ) {
-    val isBuiltin: Boolean get() = isMillennium || isModern
+    val isBuiltin: Boolean get() = isMillennium || isModern || isNova
 }
 
 /** A freshly validated theme awaiting the user's confirmation. */
@@ -195,11 +197,17 @@ data class ThemeStoreUiState(
 private const val MILLENNIUM_ID = BuiltInThemes.MILLENNIUM_ID
 private const val MILLENNIUM_REPO = "https://github.com/team-spotube/millennium"
 private const val SPOTUBE_REPO = "https://github.com/team-spotube/spotube"
+private const val NOVA_REPO = "https://github.com/notlovedbygod/NOVA"
 
 
 /** The theme id to treat as selected: unknown, removed and older `builtin:blue/orange/lime` ids all mean Millennium. */
-internal fun normalizeSelectedThemeId(selected: String?, installedIds: List<String>): String =
-    selected?.takeIf { it == MILLENNIUM_ID || it == BuiltInThemes.MODERN_ID || it in installedIds } ?: MILLENNIUM_ID
+internal fun normalizeSelectedThemeId(selected: String?, installedIds: List<String>): String = when {
+    // Nothing picked yet: the default look (NOVA).
+    selected == null -> BuiltInThemes.DEFAULT_ID
+    selected == MILLENNIUM_ID || BuiltInThemes.isBuiltIn(selected) || selected in installedIds -> selected
+    // Legacy builtin:<palette> ids and themes that are gone mean the plain Millennium look, as upstream.
+    else -> MILLENNIUM_ID
+}
 
 /** The accent swatch of [palette] (its light-mode accent), as `#RRGGBB`. */
 internal fun MillenniumPalette.accentHex(): String {
@@ -228,7 +236,8 @@ class ThemeStoreViewModel(
         val overrides = pendingParams ?: userSettings.themeParameters
         // Unknown ids and the older builtin:blue/orange/lime values all mean the Millennium look.
         val selectedId = normalizeSelectedThemeId(userSettings.selectedThemeId, installed.map { it.id })
-        val cards = listOf(millenniumCard(selectedId, userSettings.palette)) +
+        val cards = listOf(novaCard(selectedId, overrides)) +
+            millenniumCard(selectedId, userSettings.palette) +
             modernCard(selectedId, overrides) +
             installed.map { it.toCard(selectedId, overrides) }
         ThemeStoreUiState(
@@ -300,7 +309,7 @@ class ThemeStoreViewModel(
     }
 
     private fun themeDocFor(id: String) =
-        (if (BuiltInThemes.isBuiltIn(id)) themes.modern else themes.installed.value.firstOrNull { it.id == id })?.doc
+        (themes.builtIn(id) ?: themes.installed.value.firstOrNull { it.id == id })?.doc
 
     fun select(id: String) {
         viewModelScope.launch {
@@ -316,7 +325,7 @@ class ThemeStoreViewModel(
             val current = settings.getCurrentSettings()
             themes.remove(id)
             if (current.selectedThemeId == id) {
-                settings.updateSettings(current.copy(selectedThemeId = MILLENNIUM_ID))
+                settings.updateSettings(current.copy(selectedThemeId = BuiltInThemes.DEFAULT_ID))
             }
         }
     }
@@ -516,6 +525,15 @@ class ThemeStoreViewModel(
             ),
         ),
         hasCustomParameters = palette != MillenniumPalette.Blue,
+    )
+
+    private fun novaCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(
+        id = BuiltInThemes.NOVA_ID, name = "", version = null, author = "NOVA contributors", description = null, logo = null,
+        isNova = true, selected = BuiltInThemes.NOVA_ID == selectedId,
+        repository = NOVA_REPO, bugs = "$NOVA_REPO/issues", homepage = null, contact = null,
+        license = "AGPL-3.0", licenseText = null, fontFiles = 0, icons = 0, problems = themes.nova.problems.toList(),
+        parameters = parameterUis(BuiltInThemes.NOVA_ID, themes.nova.doc, overrides),
+        hasCustomParameters = overrides.keys.any { it.startsWith("${BuiltInThemes.NOVA_ID}.") },
     )
 
     private fun modernCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(

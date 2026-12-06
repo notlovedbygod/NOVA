@@ -173,6 +173,7 @@ fun App(
     val themeUpdateService: ThemeUpdateService = koinInject()
     val availableThemeUpdate by themeUpdateService.prompt.collectAsStateWithLifecycle()
     val availableAppUpdate by appUpdateService.availableUpdate.collectAsStateWithLifecycle()
+    val appUpdateInstallState by appUpdateService.installState.collectAsStateWithLifecycle()
     val availablePluginUpdate by pluginUpdateService.availableUpdate.collectAsStateWithLifecycle()
     val pluginPermissionReview by pluginUpdateService.permissionReview.collectAsStateWithLifecycle()
 
@@ -264,12 +265,12 @@ fun App(
                 availableAppUpdate?.let { update ->
                     AppUpdateDialog(
                         update = update,
+                        installState = appUpdateInstallState,
                         onDismiss = appUpdateService::dismissUpdate,
                         onIgnore = appUpdateService::ignoreUpdate,
-                        onUpdate = {
-                            runCatching { openUrlInBrowser("https://spotube.org/downloads/") }
-                            appUpdateService.dismissUpdate()
-                        })
+                        onUpdate = appUpdateService::update,
+                        onOpenPage = appUpdateService::openReleasePage,
+                        onShowNotes = appUpdateService::openReleaseNotes)
                 }
                 availablePluginUpdate?.let { update ->
                     PluginUpdateDialog(

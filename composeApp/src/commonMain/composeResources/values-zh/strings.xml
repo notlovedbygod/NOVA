@@ -120,7 +120,7 @@
     <string name="settings_option_name_and_code">%1$s (%2$s)</string>
 
     <string name="settings_theme_title">主题</string>
-    <string name="settings_theme_subtitle_current">选择 Spotube 如何匹配系统外观。当前：%1$s</string>
+    <string name="settings_theme_subtitle_current">选择 NOVA 如何匹配系统外观。当前：%1$s</string>
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_dark">深色</string>
     <string name="settings_theme_system">跟随系统</string>
@@ -170,7 +170,7 @@
     <string name="settings_download_folder_title">自定义下载文件夹</string>
     <string name="settings_download_folder_current">当前文件夹：%1$s</string>
     <string name="settings_download_folder_description">留空则使用默认音乐文件夹。</string>
-    <string name="settings_download_folder_placeholder">C:\Music\Spotube</string>
+    <string name="settings_download_folder_placeholder">C:\Music\NOVA</string>
     <string name="settings_local_media_folders_title">本地媒体文件夹</string>
     <string name="settings_local_media_folders_subtitle_current">桌面端要扫描的自定义文件夹。已添加：%1$d</string>
     <string name="settings_local_media_folders_subtitle_empty">尚未添加自定义文件夹</string>
@@ -214,8 +214,8 @@
     <string name="settings_allow_remote_control_subtitle">允许同一网络中的其他设备在连接后控制播放。</string>
     <string name="settings_remote_device_name_title">远程控制设备名称</string>
     <string name="settings_remote_device_name_subtitle">其他设备发现本设备时看到的名称。当前：%1$s</string>
-    <string name="settings_remote_device_name_description">设置一个易于识别的名称，网络中的其他设备发现此 Spotube 实例时会显示该名称。</string>
-    <string name="settings_remote_device_name_placeholder">例如：客厅的 Spotube</string>
+    <string name="settings_remote_device_name_description">设置一个易于识别的名称，网络中的其他设备发现此 NOVA 实例时会显示该名称。</string>
+    <string name="settings_remote_device_name_placeholder">例如：客厅的 NOVA</string>
     <string name="settings_remote_device_name_default">设备主机名</string>
     <string name="settings_playback_port_subtitle_current">播放代理服务器使用的端口。当前：%1$d</string>
     <string name="settings_playback_port_description">请选择 1 到 65535 之间的端口。</string>
@@ -227,12 +227,12 @@
     <string name="settings_blacklist_subtitle">管理已拉黑的歌曲和艺人</string>
 
     <string name="settings_desktop_minimize_title">最小化到托盘</string>
-    <string name="settings_desktop_minimize_subtitle">窗口最小化时，让 Spotube 在系统托盘中继续运行。</string>
+    <string name="settings_desktop_minimize_subtitle">窗口最小化时，让 NOVA 在系统托盘中继续运行。</string>
     <string name="settings_desktop_discord_title">Discord 动态状态</string>
     <string name="settings_desktop_discord_subtitle">在桌面端的 Discord 中显示当前播放状态。</string>
 
     <string name="settings_updates_auto_check_title">自动检查更新</string>
-    <string name="settings_updates_auto_check_subtitle">在后台检查 Spotube 新版本。</string>
+    <string name="settings_updates_auto_check_subtitle">在后台检查 NOVA 新版本。</string>
 
     <string name="settings_plugins_manage_title">管理插件</string>
     <string name="settings_plugins_manage_subtitle">管理你的插件</string>
@@ -323,7 +323,7 @@
     <string name="jam_error_create">创建一起听会话失败</string>
     <string name="jam_error_join">加入一起听会话失败</string>
     <string name="jam_error_invalid_code">请输入由字母和数字组成的六位房间码。</string>
-    <string name="jam_share_message">用房间码加入我的 Spotube 一起听：%1$s</string>
+    <string name="jam_share_message">用房间码加入我的 NOVA 一起听：%1$s</string>
     <string name="settings_jam_server_title">房间服务器</string>
     <string name="settings_jam_server_url">服务器网址</string>
     <string name="settings_jam_server_url_invalid">请输入以 https:// 开头的网址</string>
@@ -357,8 +357,8 @@
 
     <string name="update_action_ignore">忽略</string>
     <string name="update_action_update">更新</string>
-    <string name="app_update_dialog_title">Spotube %1$s 现已推出</string>
-    <string name="app_update_dialog_no_notes">前往 Spotube 下载页面查看此版本的新功能。</string>
+    <string name="app_update_dialog_title">NOVA %1$s 现已推出</string>
+    <string name="app_update_dialog_no_notes">前往 NOVA 下载页面查看此版本的新功能。</string>
     <string name="plugin_update_dialog_title">%1$s %2$s 现已推出</string>
     <string name="plugin_update_dialog_current_version">当前已安装：%1$s</string>
     <string name="plugin_update_dialog_no_notes">前往插件页面查看此更新的新功能。</string>
@@ -367,11 +367,9 @@
     <string name="welcome_next">下一步</string>
     <string name="welcome_back">返回</string>
     <string name="welcome_get_started">开始使用</string>
-    <string name="welcome_app_name">Spotube</string>
+    <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">音乐，无拘无束。</string>
     <string name="welcome_brand_quiet_description">一款开源播放器，带你探索音乐世界。\n由你探索，由你定义。</string>
-    <string name="welcome_donate_quiet_title">让这个项目延续下去。</string>
-    <string name="welcome_donate_letter">Spotube 由一群热爱它的人打造，而不是一门订阅生意。如果它已成为你日常生活的一部分，一点点支持就能帮助我们给予它应有的用心呵护。\n\n感谢你为独立软件留出一席之地。</string>
     <string name="welcome_plugins_setup_guide">先安装一个曲库插件来查找歌曲和歌单，再选择一个音频插件来播放它们。歌词和听歌记录是可选的。在下方发现插件，查看其权限并安装，然后在此处选择它。</string>
     <string name="welcome_plugins_discover">发现插件</string>
     <string name="welcome_plugins_sources">你的音源</string>
@@ -384,7 +382,7 @@
     <string name="welcome_step_plugins">插件</string>
     <string name="welcome_step_guide">指南</string>
 
-    <string name="welcome_guide_title">如何使用 Spotube</string>
+    <string name="welcome_guide_title">如何使用 NOVA</string>
     <string name="welcome_guide_subtitle">只需四个简单步骤，即可开始聆听。</string>
     <string name="welcome_guide_signin_title">登录</string>
     <string name="welcome_guide_signin_desc">连接你的帐号，或选择你自己的曲库插件。</string>
@@ -405,27 +403,11 @@
     <string name="welcome_lets_go">出发吧</string>
 
     <!-- Page 2: donations -->
-    <string name="welcome_donate_eyebrow">支持者让我们走得更远</string>
-    <string name="welcome_donate_title">用热情打造，因你而延续。</string>
-    <string name="welcome_donate_message">Spotube 100% 免费、自由且开源 — 无广告、无订阅、无追踪。每一项功能的存在，都是因为像你这样的人选择帮助代码持续前行。</string>
-    <string name="welcome_donate_patreon_title">Patreon</string>
-    <string name="welcome_donate_patreon_tag">每月赞助</string>
-    <string name="welcome_donate_patreon_subtitle">支持持续的开发和基础设施</string>
-    <string name="welcome_donate_bmac_title">Buy Me a Coffee</string>
-    <string name="welcome_donate_bmac_tag">请杯咖啡</string>
-    <string name="welcome_donate_bmac_subtitle">用一笔小额打赏，为深夜编码加油</string>
-    <string name="welcome_donate_opencollective_title">Open Collective</string>
-    <string name="welcome_donate_opencollective_tag">社区基金</string>
-    <string name="welcome_donate_opencollective_subtitle">透明、由社区管理的资金支持</string>
-    <string name="welcome_donate_thanks">衷心感谢你对开放音乐的信任。</string>
-    <string name="welcome_donate_optional">支持完全自愿 — 无论如何 Spotube 都将保持免费。</string>
-    <string name="welcome_donate_action">赞助</string>
-    <string name="welcome_donate_open_content_description">打开 %1$s</string>
 
     <!-- Support / donations -->
-    <string name="support_button_label">支持 Spotube</string>
-    <string name="support_dialog_title">支持 Spotube</string>
-    <string name="support_dialog_message">Spotube 免费、自由且开源 — 无广告、无订阅、无追踪。如果它为你带来了快乐，请考虑支持这个项目。</string>
+    <string name="support_button_label">支持 NOVA</string>
+    <string name="support_dialog_title">支持 NOVA</string>
+    <string name="support_dialog_message">NOVA 免费、自由且开源 — 无广告、无订阅、无追踪。如果它为你带来了快乐，请考虑支持这个项目。</string>
     <string name="support_dialog_reminder_hint">你可以在“设置 → 支持”中关闭这些提醒。</string>
     <string name="support_dialog_dismiss">以后再说</string>
     <string name="settings_support_reminders_title">支持提醒</string>
@@ -434,7 +416,7 @@
     <!-- Page 3: plugins -->
     <string name="welcome_plugins_eyebrow">模块化架构</string>
     <string name="welcome_plugins_title">选择你的音乐来源。</string>
-    <string name="welcome_plugins_subtitle">Spotube 将曲库发现、音频流和同步歌词分开处理。在下方配置各个引擎，或随时切换。</string>
+    <string name="welcome_plugins_subtitle">NOVA 将曲库发现、音频流和同步歌词分开处理。在下方配置各个引擎，或随时切换。</string>
     <string name="welcome_plugins_metadata_title">元数据引擎</string>
     <string name="welcome_plugins_metadata_description">为音乐发现、搜索、歌曲列表和歌单提供支持。</string>
     <string name="welcome_plugins_audio_title">音频引擎</string>
@@ -456,13 +438,13 @@
     <!-- Page 4: how it works -->
     <string name="welcome_how_eyebrow">复古与现代融合的架构</string>
     <string name="welcome_how_title">纯粹高保真，零中间商</string>
-    <string name="welcome_how_subtitle">看看 Spotube 如何直接在你的设备上协调去中心化播放。</string>
+    <string name="welcome_how_subtitle">看看 NOVA 如何直接在你的设备上协调去中心化播放。</string>
     <string name="welcome_how_status_badge">直接点对点 • 256 KBPS OPUS</string>
     <string name="welcome_how_mockup_title">蓝调时刻</string>
-    <string name="welcome_how_mockup_artist">Spotube · 播放器演示</string>
+    <string name="welcome_how_mockup_artist">NOVA · 播放器演示</string>
     <string name="welcome_how_mockup_lyric">一点音乐，献给那些间隙时光。</string>
     <string name="welcome_how_step_search_title">1. 去中心化发现</string>
-    <string name="welcome_how_step_search_desc">查询直接发送到你选择的曲库插件。Spotube 绝不分析你的喜好。</string>
+    <string name="welcome_how_step_search_desc">查询直接发送到你选择的曲库插件。NOVA 绝不分析你的喜好。</string>
     <string name="welcome_how_step_stream_title">2. 直接解析音频流</string>
     <string name="welcome_how_step_stream_desc">音频直接从内容服务器传输到你的设备。没有代理中转，也没有远程数据收集。</string>
     <string name="welcome_how_step_playback_title">3. 本地 DSP 与播放</string>
@@ -833,8 +815,8 @@
     <string name="plugin_error_builtin_add">内置插件已包含在应用中，无法再次添加。</string>
     <string name="plugin_error_builtin_remove">内置插件无法移除。</string>
     <string name="plugin_error_api_version_invalid">%1$s 声明了无效的 apiVersion（%2$s）。应为与 %3$s 兼容的语义化版本。</string>
-    <string name="plugin_error_app_api_version_invalid">Spotube 插件 API 版本 %1$s 无效。</string>
-    <string name="plugin_error_api_incompatible">%1$s 面向插件 API %2$s，但 Spotube 支持的是存在破坏性变更的插件 API %3$s。请安装针对相同主版本 API 构建的插件。</string>
+    <string name="plugin_error_app_api_version_invalid">NOVA 插件 API 版本 %1$s 无效。</string>
+    <string name="plugin_error_api_incompatible">%1$s 面向插件 API %2$s，但 NOVA 支持的是存在破坏性变更的插件 API %3$s。请安装针对相同主版本 API 构建的插件。</string>
 
     <!-- Plugin install prompts -->
     <string name="plugin_prompt_incompatible_title">插件 API 不兼容</string>

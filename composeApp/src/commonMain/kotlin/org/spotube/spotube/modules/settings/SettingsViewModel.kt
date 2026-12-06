@@ -23,7 +23,12 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import org.spotube.spotube.AppBuildInfo
+import org.spotube.spotube.PlatformType
 import org.spotube.spotube.core.paths.Paths
+import org.spotube.spotube.getPlatform
+import org.spotube.spotube.modules.update.AppUpdateCheckState
+import org.spotube.spotube.modules.update.AppUpdateService
 
 interface SettingsProvider {
     val settingsState: StateFlow<UserSettings?>
@@ -31,9 +36,28 @@ interface SettingsProvider {
 
 class SettingsViewModel(
     private val repository: SettingsRepository,
-    private val paths: Paths
+    private val paths: Paths,
+    private val appUpdateService: AppUpdateService
 ) : ViewModel(), SettingsProvider {
     override val settingsState = repository.userSettings
+
+    /** What Settings → About shows: version, build number and platform. */
+    val appVersion = AppVersionInfo(
+        version = AppBuildInfo.VERSION,
+        build = AppBuildInfo.BUILD_NUMBER.toString(),
+        platform = when (getPlatform().type) {
+            PlatformType.Android -> "Android"
+            PlatformType.IOS -> "iOS"
+            PlatformType.Windows -> "Windows"
+            PlatformType.Linux -> "Linux"
+            PlatformType.MacOS -> "macOS"
+            PlatformType.Unknown -> "—"
+        })
+
+    val appUpdateCheck: StateFlow<AppUpdateCheckState> = appUpdateService.checkState
+
+    /** Manual check; a newer release opens the app-wide update dialog. */
+    fun checkForAppUpdates() = appUpdateService.checkNow()
 
     fun downloadFolderPath(settings: UserSettings): String = settings.downloadFolderPath(paths)
 
@@ -46,3 +70,5 @@ class SettingsViewModel(
         }
     }
 }
+
+data class AppVersionInfo(val version: String, val build: String, val platform: String)

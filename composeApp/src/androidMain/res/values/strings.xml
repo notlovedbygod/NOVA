@@ -16,7 +16,18 @@
   -->
 
 <resources>
-    <string name="app_name">Spotube</string>
+    <string name="app_name">NOVA</string>
     <string name="now_playing">Now Playing</string>
     <string name="car_connect_hint">Play music from your phone to start listening in the car</string>
+    <string name="widget_now_playing_label">NOVA · Now playing</string>
+    <string name="widget_now_playing_description">Cover, track and playback controls</string>
+    <string name="widget_mini_player_label">NOVA · Mini player</string>
+    <string name="widget_mini_player_description">Compact one-row player</string>
+    <string name="widget_eyebrow">NOW PLAYING</string>
+    <string name="widget_idle_title">Nothing playing</string>
+    <string name="widget_idle_subtitle">Tap to open NOVA</string>
+    <string name="widget_play">Play</string>
+    <string name="widget_pause">Pause</string>
+    <string name="widget_next">Next track</string>
+    <string name="widget_previous">Previous track</string>
 </resources>

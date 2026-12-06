@@ -56,6 +56,7 @@ import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.spotube.spotube.core.i18n.getString
+import org.spotube.spotube.widget.NowPlayingWidgets
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.notification_playback_channel_description
 import spotube.composeapp.generated.resources.notification_playback_channel_name
@@ -100,7 +101,7 @@ class PlaybackService : MediaLibraryService(), KoinComponent {
         // Short-lived placeholder until Media3 posts the playback notification. No localized text:
         // loading it here would block the main thread (see createNotificationChannel).
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Spotube")
+            .setContentTitle(org.spotube.spotube.core.branding.AppIdentity.NAME)
             .setSmallIcon(R.drawable.ic_stat_spotube)
             .setContentIntent(sessionActivity)
             .setOngoing(true)
@@ -123,6 +124,7 @@ class PlaybackService : MediaLibraryService(), KoinComponent {
                 .build()
 
         addSession(librarySession)
+        NowPlayingWidgets.bind(this, audioPlayer, serviceScope)
 
         Log.i(TAG, "Library session created")
     }
@@ -146,7 +148,7 @@ class PlaybackService : MediaLibraryService(), KoinComponent {
                 setShowBadge(false)
             }
 
-        manager.createNotificationChannel(channel("Spotube"))
+        manager.createNotificationChannel(channel(org.spotube.spotube.core.branding.AppIdentity.NAME))
         serviceScope.launch {
             // Re-creating a channel with the same ID updates its name and description.
             manager.createNotificationChannel(
@@ -161,6 +163,7 @@ class PlaybackService : MediaLibraryService(), KoinComponent {
 
     override fun onDestroy() {
         Log.i(TAG, "onDestroy")
+        NowPlayingWidgets.unbind(this)
         removeSession(librarySession)
         librarySession.release()
         super.onDestroy()

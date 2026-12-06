@@ -170,6 +170,8 @@ val sharedModules = module {
         bind<AudioPluginSource>()
         bind<ScrobblePluginSource>()
     }
+    // NOVA: third-party plugins shipped inside the app (Spotify metadata), installed on first launch.
+    single { org.spotube.spotube.modules.plugin.BundledPluginInstaller(get(), get()) } withOptions { createdAtStart() }
     viewModelOf(::PluginViewModel)
     viewModelOf(::MetadataPluginGuardViewModel)
 
@@ -197,7 +199,7 @@ val sharedModules = module {
     viewModelOf(::WelcomeViewModel)
 
     // Updates
-    single { AppUpdateService(get(), get()) } withOptions { createdAtStart() }
+    single { AppUpdateService(get(), get(), get(), get()) } withOptions { createdAtStart() }
     single { PluginUpdateService(get(), get()) } withOptions { createdAtStart() }
     // The one GitHub API client (persistent cache + rate-limit tracking) and the repositories built on it.
     single {

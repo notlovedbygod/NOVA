@@ -46,13 +46,17 @@ plugins {
     kotlin("plugin.atomicfu") version libs.versions.kotlin
 }
 
+// Kotlin package of generated sources (kept from upstream so upstream merges stay clean).
 val bundleId = "org.spotube.spotube"
-val version = "6.1.0"
+// NOVA's own application id: installs side by side with Spotube and never shares its data or updates.
+val appId = "io.github.notlovedbygod.nova"
+// NOVA release version. Based on Spotube 6.1.0 (upstream commit 29cf840), recorded in UPSTREAM_AUDIT.md.
+val version = "1.0.3"
 // Set to N to release <version>-beta.N (same app id, icons and name as stable); null for a plain stable release.
 // Installer metadata (packageVersion) must stay numeric, so it keeps using plain `version`.
 val betaNumber: Int? = null
 // Betas share the stable app id, so bump this for every beta: Android only updates to a higher versionCode.
-val buildNumber = 48
+val buildNumber = 4
 // Desktop icon channel; Android picks its icons via the stable/nightly product flavor. Use -Pnightly=true.
 val isNightly = providers.gradleProperty("nightly").map { it.toBoolean() }.getOrElse(false)
 val desktopIconDir = if (isNightly) "icons/nightly" else "icons/stable"
@@ -71,9 +75,9 @@ val isProductionBuild = providers.gradleProperty("production").map { it.toBoolea
         }
     }
 )
-val targetName = "Spotube"
-val homePageUrl = "https://spotube.org"
-val repositoryUrl = "https://github.com/team-spotube/spotube"
+val targetName = "NOVA"
+val homePageUrl = "https://github.com/notlovedbygod/NOVA"
+val repositoryUrl = "https://github.com/notlovedbygod/NOVA"
 val appVersionName = if (betaNumber != null) "$version-beta.$betaNumber" else version
 val appBuildNumber = if (isNightly) nightlyBuildNumber else buildNumber
 val appRepositoryUrl = repositoryUrl
@@ -378,7 +382,7 @@ android {
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = bundleId
+        applicationId = appId
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = appBuildNumber
@@ -462,10 +466,10 @@ nucleus.application {
     )
 
     nativeDistributions {
-        packageName = bundleId
+        packageName = appId
         // User-facing name (.app bundle, DMG productName, Launchpad/Dock); packageName above is the reverse-DNS id.
         // The GraalVM DMG task reads only appName ?: packageName, not macOS.packageName
-        appName = if (isNightly) "Spotube Nightly" else "Spotube"
+        appName = if (isNightly) "NOVA Nightly" else "NOVA"
         packageVersion = version
         licenseFile = project.file("../LICENSE")
 
@@ -540,7 +544,7 @@ nucleus.application {
 
         macOS {
             iconFile.set(project.file("$desktopIconDir/icon.icns"))
-            bundleID = if (isNightly) "$bundleId.nightly" else bundleId
+            bundleID = if (isNightly) "$appId.nightly" else appId
             dockName = appName
             notarization {
 
@@ -558,7 +562,7 @@ nucleus.application {
     // lives in `graalvm/` and is (re)collected by exercising the app under `runWithNativeAgent`.
     graalvm {
         isEnabled = true
-        imageName = "spotube"
+        imageName = "nova"
         nativeImageConfigBaseDir.set(project.layout.projectDirectory.dir("graalvm"))
         // ProGuard is not used for native images; -Os is the size equivalent
         optimization = NativeImageOptimization.SIZE

@@ -1,48 +1,52 @@
 <div align="center">
-  <img width="600" src="assets/branding/spotube_banner.png" alt="Spotube Logo">
+  <img width="160" src="assets/nova/nova-logo.png" alt="NOVA logo">
 
-A cross-platform extensible open-source music streaming platform.<br>
-Bring your own music metadata/playlist/audio-source with plugins created by community or by
-yourself. A small step towards the decentralized music streaming era!
+# NOVA
 
-<a href="https://spotube.org"><img alt="Visit the website" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/website_vector.svg"></a>
-<a href="https://discord.gg/uJ94vxB6vg"><img alt="Discord Server" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg"></a>
+A redesigned fork of [Spotube](https://github.com/team-spotube/spotube): a cross-platform, plugin-powered music
+player with a modern dark-first design and a bundled Spotify **metadata** plugin.
+</div>
 
-<a href="https://patreon.com/krtirtho"><img alt="Support me on Patron" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/patreon-singular_vector.svg"></a>
-<a href="https://www.buymeacoffee.com/krtirtho"><img alt="Buy me a Coffee" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/buymeacoffee-singular_vector.svg"></a>
+## What NOVA changes
+- **New design system**, applied to every screen through Spotube's theme engine: dark-first, AA-contrast light
+  mode, five accents, adjustable corner radius and density (DESIGN_SYSTEM.md).
+- **Spotify metadata plugin bundled** ([sonic-liberation/spotube-plugin-spotify](https://github.com/sonic-liberation/spotube-plugin-spotify) 1.1.0,
+  patched to stop logging session cookies and to open artists without a biography), installed and selected on first launch; sign in with your Spotify
+  account. Audio still comes from the YouTube (NewPipe) plugin; no Spotify audio or DRM is touched
+  (PLUGIN_INTEGRATION.md).
+- Own name, icons, application id and data directory, so it installs next to Spotube.
+- CI that builds the Android APK/AAB and the Windows installer (`.github/workflows/nova-release.yml`).
 
-[![HackerNews](https://hackerbadge.vercel.app/api?id=39066136&type=dark)](https://news.ycombinator.com/item?id=39066136)
+Everything else (plugins, playback, lyrics, library, local files, Group Jam, downloads) is Spotube 6.1.0's.
 
-<a href="https://opencollective.com/spotube"><img src="https://opencollective.com/spotube/donate/button.png?color=blue" alt="Donate to our Open Collective" height="45"></a>
+## Download and install
+See INSTALLATION.md. Builds: GitHub Releases of this repository, or the artifacts of the **NOVA build** workflow.
+
+## Build
+BUILD_ANDROID.md and BUILD_WINDOWS.md. Short version:
+```bash
+./gradlew :composeApp:assembleStableDebug   # Android debug APK
+./gradlew :composeApp:run                   # desktop (JVM)
+./gradlew :composeApp:jvmTest               # tests
+```
+
+## Project documents
+| | |
+|---|---|
+| Status | PROJECT_STATUS.md, PROGRESS.md, RELEASE_NOTES.md |
+| Design and code | ARCHITECTURE.md, DESIGN_SYSTEM.md, FEATURE_INVENTORY.md, PLUGIN_INTEGRATION.md |
+| Audits | ENVIRONMENT_AUDIT.md, UPSTREAM_AUDIT.md, SECURITY_AUDIT.md, PERFORMANCE_REPORT.md |
+| Builds and tests | INITIAL_BUILD_REPORT.md, TEST_PLAN.md, TEST_RESULTS.md, REGRESSION_REPORT.md |
+| Legal | LICENSE (AGPL-3.0), THIRD_PARTY_NOTICES.md |
+
+## Credits and license
+NOVA is based on Spotube by Kingkor Roy Tirtho and the Spotube contributors and, like it, is licensed under the
+[AGPL-3.0-or-later](/LICENSE). NOVA is not affiliated with Spotube or Spotify. Upstream's build notes, resources and
+credits follow; its intro and download links (which point to spotube.org) were removed.
 
 ---
 
-![Spotube Desktop](assets/feature-graphics/readme-hero.png)
-![Spotube Mobile](assets/feature-graphics/readme-mobile.png)
-
-****</div>
-
-## 🌃 Features
-
-- 🧩 Plugin powered, supports any platform or custom music service through plugins.
-- 🗺️ Community driven plugins for popular platforms or create your own.
-- ⬇️ Freely downloadable tracks with tagged **metadata**.
-- 🖥️ 📱 Cross-platform support.
-- 🪶 Small size & less data usage.
-- 🕒 Time synced lyrics regardless of the plugin support.
-- ✋ No telemetry, diagnostics or user data collection.
-- 🚀 Native performance.
-- 📖 Open source/libre software.
-- 🔉 Playback control is done locally, not on the server.
-
-### ⬇️ Download
-
-Download Spotube from the Official Website: https://spotube.org
-
-### 🔄 Nightly Builds
-
-Grab the latest nightly builds of
-Spotube [from the Offical Website](https://spotube.org/downloads/nightly).
+# Upstream: Spotube
 
 <details>
 <summary>

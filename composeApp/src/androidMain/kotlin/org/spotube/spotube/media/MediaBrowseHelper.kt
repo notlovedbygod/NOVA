@@ -94,7 +94,7 @@ class MediaBrowseHelper(
             .setMediaId(MEDIA_ID_ROOT)
             .setMediaMetadata(
                 MediaMetadata.Builder()
-                    .setTitle("Spotube")
+                    .setTitle(org.spotube.spotube.core.branding.AppIdentity.NAME)
                     .setIsBrowsable(true)
                     .setIsPlayable(false)
                     .build()

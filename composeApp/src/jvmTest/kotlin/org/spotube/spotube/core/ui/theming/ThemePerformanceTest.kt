@@ -88,22 +88,23 @@ class ThemePerformanceTest {
     fun printFrameTimes() {
         if (System.getenv("THEME_BENCH") == null) return // opt-in: THEME_BENCH=1 ./gradlew :composeApp:jvmTest --tests '*ThemePerformanceTest*' -i
         val modern = BuiltInThemes.loadModern("build/tmp/perf-cache")
+        val nova = BuiltInThemes.loadNova("build/tmp/perf-cache")
         repeat(2) { frameMillis(null, 20) } // JIT warm-up
         val stock = frameMillis(null)
         val themed = frameMillis(modern)
-        val compileMs = run {
-            val doc = modern.doc
-            val times = (0 until 15).map {
-                val s = System.nanoTime()
-                org.spotube.spotube.core.ui.theming.engine.compileTheme(
-                    doc = doc, assets = modern.assets, env = org.spotube.spotube.core.ui.theming.engine.ThemeEnv(false, false),
-                    baseColors = org.spotube.millennium.theme.MillenniumColorSchemes().resolve(org.spotube.millennium.theme.MillenniumPalette.Blue, false),
-                    baseComponents = org.spotube.millennium.theme.MillenniumLightThemeComponents,
-                )
-                (System.nanoTime() - s) / 1e6
-            }
-            times.drop(5).average()
-        }
-        println("PERF frame stock=%.1fms modern=%.1fms compileTheme=%.1fms".format(stock, themed, compileMs))
+        val novaFrame = frameMillis(nova)
+        fun compileMs(theme: LoadedTheme): Double = (0 until 15).map {
+            val s = System.nanoTime()
+            org.spotube.spotube.core.ui.theming.engine.compileTheme(
+                doc = theme.doc, assets = theme.assets, env = org.spotube.spotube.core.ui.theming.engine.ThemeEnv(false, false),
+                baseColors = org.spotube.millennium.theme.MillenniumColorSchemes().resolve(org.spotube.millennium.theme.MillenniumPalette.Blue, false),
+                baseComponents = org.spotube.millennium.theme.MillenniumLightThemeComponents,
+            )
+            (System.nanoTime() - s) / 1e6
+        }.drop(5).average()
+        println(
+            "PERF frame stock=%.1fms modern=%.1fms nova=%.1fms compileTheme modern=%.1fms nova=%.1fms"
+                .format(stock, themed, novaFrame, compileMs(modern), compileMs(nova))
+        )
     }
 }

@@ -17,19 +17,26 @@
 
 package org.spotube.spotube.modules.welcome
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.TextUnit
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.painterResource
+import org.spotube.spotube.core.branding.AppIdentity
 import com.composeunstyled.Text
 import org.spotube.spotube.core.ui.theming.AppTheme
-import org.jetbrains.compose.resources.Font
-import org.jetbrains.compose.resources.stringResource
+import org.spotube.spotube.core.ui.theming.appBackground
 import org.spotube.millennium.theme.MillenniumTheme
 import spotube.composeapp.generated.resources.*
 
@@ -46,24 +53,27 @@ fun WelcomeTheme(content: @Composable () -> Unit) {
         content = content)
 }
 
+/** The app's own background brush, so onboarding shows the active theme's backdrop. */
 @Composable
 fun WelcomeBackground(modifier: Modifier = Modifier) {
-    val scheme = AppTheme.colors
-    Box(
-        modifier.fillMaxSize().background(
-            Brush.verticalGradient(listOf(scheme.surfaceContainer, scheme.surface)))
-    )
+    Box(modifier.fillMaxSize().appBackground())
 }
 
+/** The NOVA logo and wordmark; [large] is the hero size used on the first onboarding page. */
 @Composable
-fun WelcomeWordmark(
-    modifier: Modifier = Modifier,
-    fontSize: TextUnit = AppTheme.typography.displaySmall.fontSize
-) {
-    Text(
-        stringResource(Res.string.welcome_app_name),
+fun WelcomeWordmark(modifier: Modifier = Modifier, large: Boolean = false) {
+    Row(
         modifier = modifier,
-        fontFamily = FontFamily(Font(Res.font.cookie_regular)),
-        fontSize = fontSize,
-        color = AppTheme.colors.onSurface)
+        horizontalArrangement = Arrangement.spacedBy(if (large) 16.dp else 10.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Image(
+            painter = painterResource(Res.drawable.spotube_logo),
+            contentDescription = null,
+            modifier = Modifier.size(if (large) 64.dp else 28.dp).clip(RoundedCornerShape(if (large) 18.dp else 8.dp)))
+        Text(
+            AppIdentity.NAME,
+            style = (if (large) AppTheme.typography.displaySmall else AppTheme.typography.titleLarge)
+                .copy(fontWeight = FontWeight.Black, letterSpacing = if (large) 6.sp else 3.sp),
+            color = AppTheme.colors.onSurface)
+    }
 }

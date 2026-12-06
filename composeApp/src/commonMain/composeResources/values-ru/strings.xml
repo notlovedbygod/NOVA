@@ -126,7 +126,7 @@
     <string name="settings_option_name_and_code">%1$s (%2$s)</string>
 
     <string name="settings_theme_title">Тема</string>
-    <string name="settings_theme_subtitle_current">Как Spotube подстраивается под тему системы. Сейчас: %1$s</string>
+    <string name="settings_theme_subtitle_current">Как NOVA подстраивается под тему системы. Сейчас: %1$s</string>
     <string name="settings_theme_light">Светлая</string>
     <string name="settings_theme_dark">Тёмная</string>
     <string name="settings_theme_system">Системная</string>
@@ -176,7 +176,7 @@
     <string name="settings_download_folder_title">Своя папка для загрузок</string>
     <string name="settings_download_folder_current">Текущая папка: %1$s</string>
     <string name="settings_download_folder_description">Оставьте пустым, чтобы использовать стандартную папку «Музыка».</string>
-    <string name="settings_download_folder_placeholder">C:\Music\Spotube</string>
+    <string name="settings_download_folder_placeholder">C:\Music\NOVA</string>
     <string name="settings_local_media_folders_title">Папки с локальной музыкой</string>
     <string name="settings_local_media_folders_subtitle_current">Дополнительные папки для сканирования на компьютере. Добавлено: %1$d</string>
     <string name="settings_local_media_folders_subtitle_empty">Дополнительные папки ещё не добавлены</string>
@@ -223,8 +223,8 @@
     <string name="settings_allow_remote_control_subtitle">Разрешить другим устройствам в той же сети управлять воспроизведением после подключения.</string>
     <string name="settings_remote_device_name_title">Имя устройства для удалённого управления</string>
     <string name="settings_remote_device_name_subtitle">Имя, которое видят другие устройства при поиске. Сейчас: %1$s</string>
-    <string name="settings_remote_device_name_description">Задайте понятное имя, которое будут видеть другие устройства в вашей сети при обнаружении этого Spotube.</string>
-    <string name="settings_remote_device_name_placeholder">например, Spotube в гостиной</string>
+    <string name="settings_remote_device_name_description">Задайте понятное имя, которое будут видеть другие устройства в вашей сети при обнаружении этого NOVA.</string>
+    <string name="settings_remote_device_name_placeholder">например, NOVA в гостиной</string>
     <string name="settings_remote_device_name_default">имя хоста устройства</string>
     <string name="settings_playback_port_subtitle_current">Порт прокси-сервера воспроизведения. Сейчас: %1$d</string>
     <string name="settings_playback_port_description">Укажите порт от 1 до 65535.</string>
@@ -236,12 +236,20 @@
     <string name="settings_blacklist_subtitle">Управление заблокированными треками и исполнителями</string>
 
     <string name="settings_desktop_minimize_title">Сворачивать в трей</string>
-    <string name="settings_desktop_minimize_subtitle">Оставлять Spotube в системном трее при сворачивании окна.</string>
+    <string name="settings_desktop_minimize_subtitle">Оставлять NOVA в системном трее при сворачивании окна.</string>
     <string name="settings_desktop_discord_title">Статус в Discord</string>
     <string name="settings_desktop_discord_subtitle">Показывать в Discord, что сейчас играет (на компьютере).</string>
 
     <string name="settings_updates_auto_check_title">Автоматически проверять обновления</string>
-    <string name="settings_updates_auto_check_subtitle">Искать новые версии Spotube в фоновом режиме.</string>
+    <string name="settings_updates_auto_check_subtitle">Искать новые версии NOVA в фоновом режиме.</string>
+    <string name="settings_about_version_title">Версия</string>
+    <string name="settings_about_version_subtitle">%1$s (сборка %2$s) · %3$s</string>
+    <string name="settings_about_check_title">Проверить обновления</string>
+    <string name="settings_about_check_idle">Проверить, вышла ли новая версия NOVA.</string>
+    <string name="settings_about_check_checking">Проверяем…</string>
+    <string name="settings_about_check_up_to_date">У вас последняя версия.</string>
+    <string name="settings_about_check_available">Доступна NOVA %1$s.</string>
+    <string name="settings_about_check_failed">Не удалось проверить обновления. Попробуйте позже.</string>
 
     <string name="settings_plugins_manage_title">Управление плагинами</string>
     <string name="settings_plugins_manage_subtitle">Управляйте своими плагинами</string>
@@ -335,7 +343,7 @@
     <string name="jam_error_create">Не удалось создать джем</string>
     <string name="jam_error_join">Не удалось присоединиться к джему</string>
     <string name="jam_error_invalid_code">Введите код комнаты из шести букв и цифр.</string>
-    <string name="jam_share_message">Присоединяйся к моему джему в Spotube по коду: %1$s</string>
+    <string name="jam_share_message">Присоединяйся к моему джему в NOVA по коду: %1$s</string>
     <string name="settings_jam_server_title">Сервер комнат</string>
     <string name="settings_jam_server_url">URL сервера</string>
     <string name="settings_jam_server_url_invalid">Введите URL, начинающийся с https://</string>
@@ -369,8 +377,20 @@
 
     <string name="update_action_ignore">Пропустить</string>
     <string name="update_action_update">Обновить</string>
-    <string name="app_update_dialog_title">Доступен Spotube %1$s</string>
-    <string name="app_update_dialog_no_notes">Узнайте, что нового в этой версии, на странице загрузок Spotube.</string>
+    <string name="app_update_dialog_title">Доступен NOVA %1$s</string>
+    <string name="app_update_dialog_no_notes">Узнайте, что нового в этой версии, на странице загрузок NOVA.</string>
+    <string name="app_update_summary_lang">ru</string>
+    <string name="app_update_dialog_version">NOVA %1$s</string>
+    <string name="app_update_dialog_subtitle">Новая версия · у вас %1$s</string>
+    <string name="app_update_dialog_whats_new">Что нового</string>
+    <string name="app_update_dialog_full_notes">Все изменения на GitHub</string>
+    <string name="app_update_downloading">Загрузка обновления…</string>
+    <string name="app_update_downloading_percent">Загрузка обновления… %1$s</string>
+    <string name="app_update_installing">Установка… Подтвердите её, если система спросит. NOVA может закрыться, чтобы завершить обновление.</string>
+    <string name="app_update_action_open_page">Открыть страницу загрузки</string>
+    <string name="app_update_error_download">Не удалось скачать обновление. Проверьте подключение и попробуйте снова.</string>
+    <string name="app_update_error_checksum">Скачанное обновление не совпало с контрольной суммой и было удалено.</string>
+    <string name="app_update_error_install">Не удалось запустить установщик. Обновление можно скачать со страницы релиза.</string>
     <string name="plugin_update_dialog_title">Доступен %1$s %2$s</string>
     <string name="plugin_update_dialog_current_version">Установлена версия: %1$s</string>
     <string name="plugin_update_dialog_no_notes">Узнайте, что нового в этом обновлении, на странице плагина.</string>
@@ -379,11 +399,9 @@
     <string name="welcome_next">Далее</string>
     <string name="welcome_back">Назад</string>
     <string name="welcome_get_started">Начать</string>
-    <string name="welcome_app_name">Spotube</string>
+    <string name="welcome_app_name">NOVA</string>
     <string name="welcome_brand_freedom">Музыка без лишних условий.</string>
     <string name="welcome_brand_quiet_description">Плеер с открытым исходным кодом для целого мира музыки.\nИсследуйте его. Сделайте его своим.</string>
-    <string name="welcome_donate_quiet_title">Помогите проекту жить.</string>
-    <string name="welcome_donate_letter">Spotube создают люди, а не бизнес на подписках. Если он стал частью вашей жизни, даже небольшая поддержка поможет нам уделять ему то внимание, которого он заслуживает.\n\nСпасибо, что находите место для независимого софта.</string>
     <string name="welcome_plugins_setup_guide">Начните с плагина каталога, чтобы находить треки и плейлисты. Выберите аудиоплагин для их воспроизведения. Тексты песен и история прослушиваний — по желанию. Найдите плагин ниже, проверьте его разрешения, установите и выберите здесь.</string>
     <string name="welcome_plugins_discover">Обзор плагинов</string>
     <string name="welcome_plugins_sources">Ваши источники</string>
@@ -392,11 +410,15 @@
     <string name="welcome_plugins_discovery_empty">Новых плагинов не найдено. Плагин также можно установить по ссылке или из файла .smplug выше.</string>
     <string name="welcome_plugins_discovery_error">Каталог плагинов сейчас недоступен. Повторите попытку или установите плагин по ссылке или из файла.</string>
     <string name="welcome_step_welcome">Добро пожаловать</string>
+    <string name="welcome_step_signin">Вход</string>
+    <string name="welcome_signin_preparing">Подготавливаем Spotify…</string>
+    <string name="welcome_signin_connected">Вы вошли в %1$s</string>
+    <string name="welcome_signin_connected_hint">Всё готово. Нажмите «Начать», чтобы открыть свою музыку.</string>
     <string name="welcome_step_support">Поддержка</string>
     <string name="welcome_step_plugins">Плагины</string>
     <string name="welcome_step_guide">Руководство</string>
 
-    <string name="welcome_guide_title">Как пользоваться Spotube</string>
+    <string name="welcome_guide_title">Как пользоваться NOVA</string>
     <string name="welcome_guide_subtitle">Четыре простых шага — и музыка уже играет.</string>
     <string name="welcome_guide_signin_title">Вход</string>
     <string name="welcome_guide_signin_desc">Подключите аккаунт или выберите свой плагин каталога.</string>
@@ -417,28 +439,14 @@
     <string name="welcome_lets_go">Поехали</string>
 
     <!-- Page 2: donations -->
-    <string name="welcome_donate_eyebrow">Нас поддерживают слушатели</string>
-    <string name="welcome_donate_title">Создан с любовью. Живёт благодаря вам.</string>
-    <string name="welcome_donate_message">Spotube на 100% бесплатный, свободный и открытый — без рекламы, подписок и слежки. Каждая функция существует благодаря таким людям, как вы, которые помогают проекту развиваться.</string>
-    <string name="welcome_donate_patreon_title">Patreon</string>
-    <string name="welcome_donate_patreon_tag">Ежемесячная поддержка</string>
-    <string name="welcome_donate_patreon_subtitle">Поддержите постоянную разработку и инфраструктуру</string>
-    <string name="welcome_donate_bmac_title">Buy Me a Coffee</string>
-    <string name="welcome_donate_bmac_tag">Разовый кофе</string>
-    <string name="welcome_donate_bmac_subtitle">Взбодрите ночную сессию программирования небольшим донатом</string>
-    <string name="welcome_donate_opencollective_title">Open Collective</string>
-    <string name="welcome_donate_opencollective_tag">Фонд сообщества</string>
-    <string name="welcome_donate_opencollective_subtitle">Прозрачное финансирование под управлением сообщества</string>
-    <string name="welcome_donate_thanks">От всего сердца спасибо, что верите в открытую музыку.</string>
-    <string name="welcome_donate_optional">Поддержка полностью добровольная — Spotube в любом случае останется бесплатным.</string>
-    <string name="welcome_donate_action">Поддержать</string>
-    <string name="welcome_donate_open_content_description">Открыть %1$s</string>
 
     <!-- Support / donations -->
-    <string name="support_button_label">Поддержать Spotube</string>
-    <string name="support_dialog_title">Поддержите Spotube</string>
-    <string name="support_dialog_message">Spotube бесплатный, свободный и открытый — без рекламы, подписок и слежки. Если он приносит вам радость, поддержите проект.</string>
+    <string name="support_button_label">Поддержать NOVA</string>
+    <string name="support_dialog_title">Поддержите NOVA</string>
+    <string name="support_dialog_message">NOVA бесплатный и открытый — без рекламы, подписок и слежки. Если он вам нравится, можно поддержать разработчика.</string>
     <string name="support_dialog_reminder_hint">Эти напоминания можно отключить в разделе «Настройки → Поддержка».</string>
+    <string name="support_donationalerts_title">DonationAlerts</string>
+    <string name="support_donationalerts_subtitle">Разовый донат разработчику NOVA</string>
     <string name="support_dialog_dismiss">Может, позже</string>
     <string name="settings_support_reminders_title">Напоминания о поддержке</string>
     <string name="settings_support_reminders_subtitle">Раз в 7 дней ненавязчиво напоминать о поддержке проекта.</string>
@@ -446,7 +454,7 @@
     <!-- Page 3: plugins -->
     <string name="welcome_plugins_eyebrow">Модульная архитектура</string>
     <string name="welcome_plugins_title">Выберите, откуда брать музыку.</string>
-    <string name="welcome_plugins_subtitle">В Spotube каталог, стриминг аудио и синхронизированные тексты работают отдельно. Настройте движки ниже или меняйте их в любой момент.</string>
+    <string name="welcome_plugins_subtitle">В NOVA каталог, стриминг аудио и синхронизированные тексты работают отдельно. Настройте движки ниже или меняйте их в любой момент.</string>
     <string name="welcome_plugins_metadata_title">Движок метаданных</string>
     <string name="welcome_plugins_metadata_description">Отвечает за поиск музыки, списки треков и плейлисты.</string>
     <string name="welcome_plugins_audio_title">Аудиодвижок</string>
@@ -468,13 +476,13 @@
     <!-- Page 4: how it works -->
     <string name="welcome_how_eyebrow">Ретромодерн-архитектура</string>
     <string name="welcome_how_title">Чистый Hi-Fi без посредников</string>
-    <string name="welcome_how_subtitle">Вот как Spotube организует децентрализованное воспроизведение прямо на вашем устройстве.</string>
+    <string name="welcome_how_subtitle">Вот как NOVA организует децентрализованное воспроизведение прямо на вашем устройстве.</string>
     <string name="welcome_how_status_badge">НАПРЯМУЮ, P2P • 256 KBPS OPUS</string>
     <string name="welcome_how_mockup_title">Синий час</string>
-    <string name="welcome_how_mockup_artist">Spotube · демонстрация плеера</string>
+    <string name="welcome_how_mockup_artist">NOVA · демонстрация плеера</string>
     <string name="welcome_how_mockup_lyric">Немного музыки для мгновений между делами.</string>
     <string name="welcome_how_step_search_title">1. Децентрализованный поиск</string>
-    <string name="welcome_how_step_search_desc">Запросы идут напрямую в выбранный плагин каталога. Spotube никогда не анализирует ваши вкусы.</string>
+    <string name="welcome_how_step_search_desc">Запросы идут напрямую в выбранный плагин каталога. NOVA никогда не анализирует ваши вкусы.</string>
     <string name="welcome_how_step_stream_title">2. Прямое получение потока</string>
     <string name="welcome_how_step_stream_desc">Аудио поступает напрямую с серверов контента на ваше устройство. Никаких прокси и удалённого сбора данных.</string>
     <string name="welcome_how_step_playback_title">3. Локальная обработка и воспроизведение</string>
@@ -851,8 +859,8 @@
     <string name="plugin_error_builtin_add">Встроенные плагины уже включены, их нельзя добавить повторно.</string>
     <string name="plugin_error_builtin_remove">Встроенные плагины нельзя удалить.</string>
     <string name="plugin_error_api_version_invalid">%1$s указывает недопустимую apiVersion (%2$s). Ожидается семантическая версия, совместимая с %3$s.</string>
-    <string name="plugin_error_app_api_version_invalid">Недопустимая версия API плагинов Spotube: %1$s.</string>
-    <string name="plugin_error_api_incompatible">%1$s рассчитан на API плагинов %2$s, а Spotube поддерживает несовместимую версию API %3$s. Установите плагин, собранный для той же основной версии API.</string>
+    <string name="plugin_error_app_api_version_invalid">Недопустимая версия API плагинов NOVA: %1$s.</string>
+    <string name="plugin_error_api_incompatible">%1$s рассчитан на API плагинов %2$s, а NOVA поддерживает несовместимую версию API %3$s. Установите плагин, собранный для той же основной версии API.</string>
 
     <!-- Plugin install prompts -->
     <string name="plugin_prompt_incompatible_title">Несовместимый API плагина</string>

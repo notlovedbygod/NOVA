@@ -89,12 +89,24 @@ internal object ThemeGallery {
     fun load(dir: File, problems: MutableSet<String> = LinkedHashSet()): LoadedTheme? =
         loadTheme(readThemeArchive(pack(dir)), "build/tmp/theme-gallery-cache", problems)
 
-    fun render(theme: LoadedTheme?, dark: Boolean, out: File, parameters: Map<String, String> = emptyMap()) {
+    fun render(theme: LoadedTheme?, dark: Boolean, out: File, parameters: Map<String, String> = emptyMap()) =
+        renderContent(theme, dark, out, parameters) { Gallery() }
+
+    /** Renders any [content] under [theme] (as the app installs it) to a PNG. */
+    fun renderContent(
+        theme: LoadedTheme?,
+        dark: Boolean,
+        out: File,
+        parameters: Map<String, String> = emptyMap(),
+        width: Int = 1360,
+        height: Int = 820,
+        content: @Composable () -> Unit,
+    ) {
         out.parentFile.mkdirs()
-        ImageComposeScene(1360, 820) {
+        ImageComposeScene(width, height) {
             val settings = UserSettings(theme = if (dark) Theme.DARK else Theme.LIGHT)
             SpotubeTheme(settings, org.spotube.spotube.core.ui.theming.engine.PrecompiledTheme.create(theme, settings.palette, parameters)) {
-                Gallery()
+                content()
             }
         }.use { scene ->
             repeat(4) { scene.render(it * 16_000_000L) }

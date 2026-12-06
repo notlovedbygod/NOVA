@@ -67,6 +67,7 @@ import com.composeunstyled.LocalTextStyle
 import com.composeunstyled.Text
 import io.github.vinceglb.filekit.dialogs.FileKitType
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.spotube.millennium.composables.MillenniumButton
@@ -266,6 +267,7 @@ private fun ThemeLogo(card: ThemeCardUi, modifier: Modifier = Modifier.fillMaxSi
     val logo = card.logo
     when {
         logo != null -> Image(logo, contentDescription = card.displayName(), contentScale = ContentScale.Crop, modifier = modifier)
+        card.isNova -> Image(painterResource(Res.drawable.spotube_logo), contentDescription = card.displayName(), contentScale = ContentScale.Crop, modifier = modifier)
         card.isModern -> Box(modifier.padding(10.dp).clip(RoundedCornerShape(5.dp)).background(AppTheme.colors.onSurface))
         card.swatchColor != null -> Box(modifier.padding(8.dp).clip(CircleShape).background(parseSwatch(card.swatchColor)))
         else -> AppIcon(Iconsax.IconsaxMagic, contentDescription = null, tint = AppTheme.colors.primary)
@@ -274,6 +276,7 @@ private fun ThemeLogo(card: ThemeCardUi, modifier: Modifier = Modifier.fillMaxSi
 
 @Composable
 private fun ThemeCardUi.displayName(): String = when {
+    isNova -> stringResource(Res.string.settings_theme_nova_name)
     isModern -> stringResource(Res.string.settings_theme_modern_name)
     isMillennium -> stringResource(Res.string.settings_theme_millennium_name)
     else -> name
@@ -402,6 +405,7 @@ private fun ThemeDetailsDialog(
                 ThemeHeader(card)
                 Text(
                     card.description ?: when {
+                        card.isNova -> stringResource(Res.string.settings_theme_nova_description)
                         card.isModern -> stringResource(Res.string.settings_theme_modern_description)
                         card.isBuiltin -> stringResource(Res.string.settings_theme_builtin_description)
                         else -> ""
