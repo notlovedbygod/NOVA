@@ -1,0 +1,275 @@
+:root {
+  --bg: #0B0B10;
+  --surface: #121219;
+  --raised: #1A1A23;
+  --border: #2A2A37;
+  --fg: #F4F4F8;
+  --muted: #9C9CB0;
+  --primary: #8B7CFF;
+  --secondary: #5EB0FF;
+  --on-primary: #0B0B10;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+.glow {
+  position: fixed;
+  inset: -30vh -20vw auto;
+  height: 80vh;
+  background:
+    radial-gradient(40% 60% at 30% 40%, rgba(139, 124, 255, .22), transparent 70%),
+    radial-gradient(35% 50% at 72% 30%, rgba(94, 176, 255, .14), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 4px;
+}
+
+.brand img { border-radius: 10px; }
+
+.gh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color .15s, border-color .15s;
+}
+
+.gh:hover { color: var(--fg); border-color: #3a3a4a; }
+.gh svg { width: 18px; height: 18px; fill: currentColor; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.hero { text-align: center; padding: 40px 0 44px; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(18, 18, 25, .7);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pill:hover { color: var(--fg); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 10px #34D399; }
+
+h1 {
+  margin: 18px 0 10px;
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -1px;
+  background: linear-gradient(120deg, #fff 30%, var(--primary) 70%, var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sub { margin: 0; color: var(--muted); font-size: 17px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--raised), var(--surface));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+
+.card.match {
+  order: -1;
+  border-color: rgba(139, 124, 255, .55);
+  box-shadow: 0 0 0 1px rgba(139, 124, 255, .25), 0 20px 60px rgba(139, 124, 255, .18);
+}
+
+.badge {
+  display: none;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(139, 124, 255, .16);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.card.match .badge { display: block; }
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.logo svg { width: 28px; height: 28px; }
+.logo.android svg { fill: #3DDC84; }
+.logo.windows svg { fill: #4CC2FF; width: 24px; height: 24px; }
+.logo.apple svg { fill: #F4F4F8; }
+
+h2 { margin: 4px 0 0; font-size: 22px; }
+.meta { margin: 0; color: var(--muted); font-size: 14px; }
+
+.qr-wrap { display: flex; align-items: center; gap: 14px; margin: 4px 0; }
+
+.qr {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.qr svg { display: block; width: 100%; height: 100%; }
+.hint { margin: 0; color: var(--muted); font-size: 13px; }
+
+.steps { margin: 4px 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+.steps li + li { margin-top: 6px; }
+
+.btn {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--fg);
+  color: var(--on-primary);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform .15s, filter .15s;
+}
+
+.card > .btn { margin-top: auto; }
+.btn:hover { filter: brightness(.92); }
+.btn:active { transform: scale(.98); }
+.card.match .btn:not(.ghost) { background: linear-gradient(120deg, var(--primary), var(--secondary)); }
+
+.btn.ghost {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-weight: 600;
+  padding: 11px 12px;
+  font-size: 14px;
+}
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.sha {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6E6E84;
+  font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace;
+  text-align: left;
+  cursor: copy;
+}
+
+.sha:hover { color: var(--muted); }
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 36px 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.more a { color: var(--muted); text-decoration: none; }
+.more a:hover { color: var(--fg); }
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+  color: #6E6E84;
+  font-size: 13px;
+  text-align: center;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--raised);
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+  .hero { padding: 24px 0 32px; }
+}
+
+/* On a phone the QR code points at the phone itself, so it only gets in the way. */
+.is-mobile .qr-wrap { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

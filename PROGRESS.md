@@ -37,3 +37,4 @@
 * 2026-12-06 — 1.0.2: version and "Check for updates" in Settings → About; release assets trimmed.
 * 2026-12-06 — 1.0.3: update dialog redesigned (logo, versions, short localized highlights).
 * 2026-12-06 — 1.0.4: bundled Spotify plugin updates only with NOVA; English and Russian only; docs refreshed.
+* 2026-12-06 — download page (`site/`, GitHub Pages via `.github/workflows/site.yml`): dark, real SVG platform logos, QR for Android, AltStore/SideStore links, data baked from the latest release.

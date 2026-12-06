@@ -22,6 +22,8 @@ stay in the workflow run's artifacts. Releases are created as drafts; the owner 
   Check for updates, downloads the asset, verifies it against the `SHA256SUMS-*.txt` and starts the installer.
 * iOS: AltStore / SideStore source `https://github.com/notlovedbygod/NOVA/releases/latest/download/altstore-source.json`.
 * The bundled Spotify plugin is updated only by shipping a new NOVA build (PLUGIN_INTEGRATION.md).
+* New users: download page https://notlovedbygod.github.io/NOVA/ (`site/`, rebuilt by `site.yml` when a release
+  is published; needs Settings → Pages → Source: GitHub Actions).
 
 ## Tests
 `./gradlew :composeApp:jvmTest`: 442 / 442 passed locally for 1.0.4. The manual checklist is TEST_PLAN.md §3.

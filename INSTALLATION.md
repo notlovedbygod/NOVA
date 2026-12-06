@@ -3,6 +3,10 @@
 Downloads: the GitHub Releases page of this repository, or the artifacts of a green run of the **NOVA build**
 workflow (Actions tab). Verify files against the `SHA256SUMS-*.txt` next to them.
 
+Easiest: open the download page, https://notlovedbygod.github.io/NOVA/ . It always offers the latest
+release and highlights your device. It is built by `.github/workflows/site.yml` (from `site/` and
+`tools/nova/build_site.py`) whenever a release is published.
+
 ## Android (9.0+, API 28)
 1. Download `NOVA-android-release.apk` (signed with the project key). CI runs without the signing key produce
    `NOVA-android-debug.apk` instead.

@@ -20,6 +20,7 @@ player with a modern dark-first design and a bundled Spotify **metadata** plugin
 Everything else (plugins, playback, lyrics, library, local files, Group Jam, downloads) is Spotube 6.1.0's.
 
 ## Download and install
+**Download page: https://notlovedbygod.github.io/NOVA/** (latest release for Android, Windows and iPhone).
 See INSTALLATION.md. Builds: GitHub Releases of this repository, or the artifacts of the **NOVA build** workflow.
 
 ## Build
