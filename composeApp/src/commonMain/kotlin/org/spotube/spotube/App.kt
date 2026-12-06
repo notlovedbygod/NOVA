@@ -269,7 +269,8 @@ fun App(
                         onDismiss = appUpdateService::dismissUpdate,
                         onIgnore = appUpdateService::ignoreUpdate,
                         onUpdate = appUpdateService::update,
-                        onOpenPage = appUpdateService::openReleasePage)
+                        onOpenPage = appUpdateService::openReleasePage,
+                        onShowNotes = appUpdateService::openReleaseNotes)
                 }
                 availablePluginUpdate?.let { update ->
                     PluginUpdateDialog(

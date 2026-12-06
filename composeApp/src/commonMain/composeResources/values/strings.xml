@@ -727,6 +727,12 @@
     <string name="update_action_update">Update</string>
     <string name="app_update_dialog_title">NOVA %1$s is available</string>
     <string name="app_update_dialog_no_notes">See what’s new in this release on the NOVA downloads page.</string>
+    <!-- Language code of the release-notes summary the update dialog shows (falls back to en). -->
+    <string name="app_update_summary_lang">en</string>
+    <string name="app_update_dialog_version">NOVA %1$s</string>
+    <string name="app_update_dialog_subtitle">New version · you have %1$s</string>
+    <string name="app_update_dialog_whats_new">What’s new</string>
+    <string name="app_update_dialog_full_notes">All changes on GitHub</string>
     <string name="app_update_downloading">Downloading the update…</string>
     <string name="app_update_downloading_percent">Downloading the update… %1$s</string>
     <string name="app_update_installing">Installing… Confirm the installation if the system asks. NOVA may close to finish the update.</string>

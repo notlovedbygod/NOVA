@@ -379,6 +379,11 @@
     <string name="update_action_update">Обновить</string>
     <string name="app_update_dialog_title">Доступен NOVA %1$s</string>
     <string name="app_update_dialog_no_notes">Узнайте, что нового в этой версии, на странице загрузок NOVA.</string>
+    <string name="app_update_summary_lang">ru</string>
+    <string name="app_update_dialog_version">NOVA %1$s</string>
+    <string name="app_update_dialog_subtitle">Новая версия · у вас %1$s</string>
+    <string name="app_update_dialog_whats_new">Что нового</string>
+    <string name="app_update_dialog_full_notes">Все изменения на GitHub</string>
     <string name="app_update_downloading">Загрузка обновления…</string>
     <string name="app_update_downloading_percent">Загрузка обновления… %1$s</string>
     <string name="app_update_installing">Установка… Подтвердите её, если система спросит. NOVA может закрыться, чтобы завершить обновление.</string>

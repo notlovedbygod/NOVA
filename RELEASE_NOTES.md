@@ -1,6 +1,24 @@
-# NOVA 1.0.2
+# NOVA 1.0.3
 
-## New in 1.0.2
+<!-- nova-summary
+en: A shorter update window: logo, versions and the main changes
+en: Settings → About shows your version and a "Check for updates" button
+ru: Окно обновления стало короче: логотип, версии и главное
+ru: В «Настройки → О приложении» видна версия и есть кнопка «Проверить обновления»
+-->
+
+## New in 1.0.3
+* **Update window redesigned:** the NOVA logo, the new and the installed version and a few lines on what's new
+  instead of the full release notes (those are one tap away: "All changes on GitHub"). The text is readable in the
+  dark theme again.
+* Release notes can carry a short summary per language for this window (an HTML comment, invisible on GitHub; see
+  `AppReleaseNotes.kt`).
+
+---
+
+## NOVA 1.0.2
+
+### New in 1.0.2
 * **Settings → About** shows the installed version (with build number and platform) and has a **Check for updates**
   button. It asks GitHub right away (past the daily cache), also offers a release you once chose to ignore, and works
   with automatic checks turned off.

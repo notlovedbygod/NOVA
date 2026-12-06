@@ -54,10 +54,16 @@ import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.app_update_error_checksum
 import spotube.composeapp.generated.resources.app_update_error_download
 import spotube.composeapp.generated.resources.app_update_error_install
+import spotube.composeapp.generated.resources.app_update_summary_lang
 
 data class AvailableAppUpdate(
     val tag: String,
-    val releaseNotesMarkdown: String,
+    /** The new version without the tag's `v`, e.g. "1.0.3". */
+    val version: String,
+    /** The installed version. */
+    val currentVersion: String,
+    /** A few short lines on what's new, in the app's language when the release provides it. */
+    val highlights: List<String>,
     /** The release page, opened where NOVA can't install the update itself. */
     val pageUrl: String,
     /** True when this platform downloads and installs the update in the app. */
@@ -177,7 +183,9 @@ class AppUpdateService(
         download = AppUpdateAssets.pick(release, AppUpdatePlatform.assetName, AppUpdatePlatform.checksumsName)
         val update = AvailableAppUpdate(
             tag = release.tagName,
-            releaseNotesMarkdown = release.body.orEmpty(),
+            version = release.tagName.removePrefix("v").removePrefix("V"),
+            currentVersion = AppBuildInfo.VERSION,
+            highlights = AppReleaseNotes.highlights(release.body.orEmpty(), getString(Res.string.app_update_summary_lang)),
             pageUrl = release.htmlUrl ?: "${AppBuildInfo.REPOSITORY_URL}/releases/tag/${release.tagName}",
             installsInApp = download != null)
         _availableUpdate.value = update
@@ -229,6 +237,12 @@ class AppUpdateService(
         scope.launch {
             _installState.value = AppUpdateInstallState.Failed(getString(Res.string.app_update_error_install))
         }
+    }
+
+    /** The full release notes, without closing the dialog. */
+    fun openReleaseNotes() {
+        val update = _availableUpdate.value ?: return
+        runCatching { openUrlInBrowser(update.pageUrl) }
     }
 
     /** Fallback from the dialog, e.g. after a failed download. */
