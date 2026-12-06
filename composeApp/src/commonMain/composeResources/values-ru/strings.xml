@@ -27,6 +27,9 @@
 
     <!-- Library toolbar -->
     <string name="library_screen_title">Моя медиатека</string>
+    <string name="library_remove_from_library">Удалить из медиатеки</string>
+    <string name="library_removed">«%1$s» удалено из медиатеки</string>
+    <string name="library_remove_failed">Не удалось удалить «%1$s»</string>
     <string name="library_toolbar_compact_title">Медиатека</string>
     <string name="library_tab_playlists">Плейлисты</string>
     <string name="library_tab_albums">Альбомы</string>
@@ -543,6 +546,12 @@
 
 
     <!-- Group Jam: queue snackbar -->
+    <plurals name="queue_added_tracks">
+        <item quantity="one">%1$d трек добавлен в очередь</item>
+        <item quantity="few">%1$d трека добавлено в очередь</item>
+        <item quantity="many">%1$d треков добавлено в очередь</item>
+        <item quantity="other">%1$d трека добавлено в очередь</item>
+    </plurals>
     <string name="jam_queue_added_track">Добавлено в очередь джема</string>
     <plurals name="jam_queue_added_tracks">
         <item quantity="one">%1$d трек добавлен в очередь джема</item>

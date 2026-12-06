@@ -19,7 +19,10 @@ package org.spotube.spotube.core.remote
 
 import co.touchlab.kermit.Logger
 import org.spotube.plugin_interfaces.plugin_apis.metadata.track.MetadataTrack
+import org.spotube.spotube.core.audioplayer.AudioPlayerInterface
 import org.spotube.spotube.core.audioplayer.AudioPlayerQueue
+import org.spotube.spotube.core.audioplayer.PlayerState
+import org.spotube.spotube.core.audioplayer.QueueCollectionEntry
 import org.spotube.spotube.core.audioplayer.QueueEntry
 import org.spotube.spotube.core.jam.JamRole
 import org.spotube.spotube.core.jam.JamRoomService
@@ -45,6 +48,7 @@ import org.spotube.spotube.core.i18n.getString
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.jam_queue_added_track
 import spotube.composeapp.generated.resources.jam_queue_added_tracks
+import spotube.composeapp.generated.resources.queue_added_tracks
 
 enum class PlaybackDestinationAction {
     Play,
@@ -112,7 +116,8 @@ class RemotePlaybackController(
     private val collectionPlaybackHelper: CollectionPlaybackHelper,
     private val audioPlayerQueue: AudioPlayerQueue,
     private val blacklistRepository: BlacklistRepository,
-    private val jamRoomService: JamRoomService) : KoinComponent {
+    private val jamRoomService: JamRoomService,
+    private val audioPlayer: AudioPlayerInterface) : KoinComponent {
     private val logger = Logger.withTag("RemotePlaybackController")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -147,7 +152,25 @@ class RemotePlaybackController(
         title: String,
         startTrack: MetadataTrack? = null,
         shuffle: Boolean = false) {
+        // The play button of the collection that is already playing is its pause/resume button.
+        if (startTrack == null && !shuffle && !isRemoteConnected() && isCurrentCollection(type, id)) {
+            scope.launch {
+                if (audioPlayer.playerStateFlow.value == PlayerState.PLAYING) audioPlayer.pause()
+                else audioPlayer.play()
+            }
+            return
+        }
         request(PlaybackDestinationRequest.Collection(title, PlaybackDestinationAction.Play, type, id, startTrack, shuffle))
+    }
+
+    private fun isCurrentCollection(type: RemoteCollectionType, id: String): Boolean {
+        val current = audioPlayerQueue.currentCollectionEntryFlow.value ?: return false
+        return when (type) {
+            RemoteCollectionType.Playlist -> current == QueueCollectionEntry.Playlist(id)
+            RemoteCollectionType.Album -> current == QueueCollectionEntry.Album(id)
+            RemoteCollectionType.SavedTracks -> current == QueueCollectionEntry.SavedTracks
+            RemoteCollectionType.ArtistTopTracks -> false // artist top tracks play without a collection context
+        }
     }
 
     fun requestCollectionAddToQueue(type: RemoteCollectionType, id: String, title: String) {
@@ -283,6 +306,7 @@ class RemotePlaybackController(
         when (request) {
             is PlaybackDestinationRequest.Collection -> {
                 val startTrack = request.startTrack
+                var added = 0
                 when (request.type) {
                     RemoteCollectionType.Playlist -> when (request.action) {
                         PlaybackDestinationAction.Play -> {
@@ -293,8 +317,8 @@ class RemotePlaybackController(
                             }
                         }
 
-                        PlaybackDestinationAction.AddToQueue -> collectionPlaybackHelper.addPlaylistToQueue(request.id)
-                        PlaybackDestinationAction.PlayNext -> collectionPlaybackHelper.playPlaylistNext(request.id)
+                        PlaybackDestinationAction.AddToQueue -> added = collectionPlaybackHelper.addPlaylistToQueue(request.id)
+                        PlaybackDestinationAction.PlayNext -> added = collectionPlaybackHelper.playPlaylistNext(request.id)
                     }
 
                     RemoteCollectionType.Album -> when (request.action) {
@@ -306,8 +330,8 @@ class RemotePlaybackController(
                             }
                         }
 
-                        PlaybackDestinationAction.AddToQueue -> collectionPlaybackHelper.addAlbumToQueue(request.id)
-                        PlaybackDestinationAction.PlayNext -> collectionPlaybackHelper.playAlbumNext(request.id)
+                        PlaybackDestinationAction.AddToQueue -> added = collectionPlaybackHelper.addAlbumToQueue(request.id)
+                        PlaybackDestinationAction.PlayNext -> added = collectionPlaybackHelper.playAlbumNext(request.id)
                     }
 
                     RemoteCollectionType.ArtistTopTracks -> when (request.action) {
@@ -318,8 +342,8 @@ class RemotePlaybackController(
                                 collectionPlaybackHelper.playArtistTopTracks(request.id)
                             }
                         }
-                        PlaybackDestinationAction.AddToQueue -> collectionPlaybackHelper.addArtistTopTracksToQueue(request.id)
-                        PlaybackDestinationAction.PlayNext -> collectionPlaybackHelper.playArtistTopTracksNext(request.id)
+                        PlaybackDestinationAction.AddToQueue -> added = collectionPlaybackHelper.addArtistTopTracksToQueue(request.id)
+                        PlaybackDestinationAction.PlayNext -> added = collectionPlaybackHelper.playArtistTopTracksNext(request.id)
                     }
 
                     RemoteCollectionType.SavedTracks -> when (request.action) {
@@ -331,9 +355,12 @@ class RemotePlaybackController(
                             }
                         }
 
-                        PlaybackDestinationAction.AddToQueue -> collectionPlaybackHelper.addSavedTracksToQueue()
-                        PlaybackDestinationAction.PlayNext -> collectionPlaybackHelper.addSavedTracksToQueue()
+                        PlaybackDestinationAction.AddToQueue -> added = collectionPlaybackHelper.addSavedTracksToQueue()
+                        PlaybackDestinationAction.PlayNext -> added = collectionPlaybackHelper.addSavedTracksToQueue()
                     }
+                }
+                if (added > 0) {
+                    _events.emit(getPluralString(Res.plurals.queue_added_tracks, added, added))
                 }
             }
 
@@ -360,6 +387,9 @@ class RemotePlaybackController(
                         audioPlayerQueue.addAllAfterCurrent(listOf(entry))
                     }
                 }
+                if (request.action != PlaybackDestinationAction.Play) {
+                    _events.emit(getPluralString(Res.plurals.queue_added_tracks, 1, 1))
+                }
             }
 
             is PlaybackDestinationRequest.Tracks -> {
@@ -382,6 +412,9 @@ class RemotePlaybackController(
                     PlaybackDestinationAction.PlayNext -> {
                         audioPlayerQueue.addAllAfterCurrent(entries)
                     }
+                }
+                if (request.action != PlaybackDestinationAction.Play && entries.isNotEmpty()) {
+                    _events.emit(getPluralString(Res.plurals.queue_added_tracks, entries.size, entries.size))
                 }
             }
         }

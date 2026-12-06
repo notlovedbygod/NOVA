@@ -33,6 +33,19 @@ import org.spotube.spotube.core.remote.RemoteCollectionType
 import org.spotube.spotube.core.remote.RemotePlaybackController
 import org.spotube.spotube.core.ui.component.cards.PlayableCard
 import kotlinx.coroutines.launch
+import org.spotube.spotube.core.audioplayer.AudioPlayerInterface
+import org.spotube.spotube.core.audioplayer.PlayerState
+import org.spotube.spotube.core.ui.component.AdaptiveMenuItem
+import org.spotube.spotube.modules.library.LibraryCollectionActions
+import org.spotube.spotube.resources.iconsax.Iconsax
+import org.spotube.spotube.resources.iconsax.IconsaxAddSquare
+import org.spotube.spotube.resources.iconsax.IconsaxNext
+import org.spotube.spotube.resources.iconsax.IconsaxTrash
+import org.jetbrains.compose.resources.stringResource
+import spotube.composeapp.generated.resources.Res
+import spotube.composeapp.generated.resources.library_remove_from_library
+import spotube.composeapp.generated.resources.player_add_to_queue_content_description
+import spotube.composeapp.generated.resources.track_options_play_next
 import org.koin.compose.koinInject
 
 @Composable
@@ -43,22 +56,45 @@ fun PlaylistCard(
     playbackHelper: CollectionPlaybackHelper = koinInject(),
     navigationCommands: NavigationCommands = koinInject(),
     remotePlaybackController: RemotePlaybackController = koinInject(),
+    libraryActions: LibraryCollectionActions = koinInject(),
+    audioPlayer: AudioPlayerInterface = koinInject(),
     listMode: Boolean = false
 ) {
     val scope = rememberCoroutineScope()
     val currentCollectionEntry by audioPlayerQueue.currentCollectionEntryFlow.collectAsStateWithLifecycle()
     val busyCollections by remotePlaybackController.busyCollections.collectAsStateWithLifecycle()
 
+    val savedIds by libraryActions.savedPlaylistIds.collectAsStateWithLifecycle()
+    val playerState by audioPlayer.playerStateFlow.collectAsStateWithLifecycle()
+    val isCurrent = currentCollectionEntry?.id == playlist.id
+    val menuItems = listOfNotNull(
+        AdaptiveMenuItem(
+            icon = Iconsax.IconsaxNext,
+            label = stringResource(Res.string.track_options_play_next),
+            onClick = { remotePlaybackController.requestCollectionPlayNext(RemoteCollectionType.Playlist, playlist.id, playlist.title) }
+        ),
+        AdaptiveMenuItem(
+            icon = Iconsax.IconsaxAddSquare,
+            label = stringResource(Res.string.player_add_to_queue_content_description),
+            onClick = { remotePlaybackController.requestCollectionAddToQueue(RemoteCollectionType.Playlist, playlist.id, playlist.title) }
+        ),
+        if (playlist.id in savedIds) AdaptiveMenuItem(
+            icon = Iconsax.IconsaxTrash,
+            label = stringResource(Res.string.library_remove_from_library),
+            onClick = { libraryActions.removePlaylist(playlist.id, playlist.title) },
+            dividerBefore = true
+        ) else null
+    )
+
     PlayableCard(
         title = playlist.title,
         subtitle = playlist.description,
         imageURL = playlist.thumbnails.firstOrNull()?.url,
-        isPlaying = currentCollectionEntry?.id == playlist.id,
+        isPlaying = isCurrent && playerState == PlayerState.PLAYING,
         onClick = {
             navigationCommands.navigateTo(Routes.Playlist(playlist.id))
         },
         onPlay = {
-            if (audioPlayerQueue.isPlaylistPlaying(playlist.id)) return@PlayableCard
             remotePlaybackController.requestCollectionPlay(
                 RemoteCollectionType.Playlist,
                 playlist.id,
@@ -75,6 +111,7 @@ fun PlaylistCard(
         modifier = modifier,
         sharedElementKey = "playlist_art_${playlist.id}",
         listMode = listMode,
+        menuItems = menuItems,
         playLoading = CollectionPlaybackKey(RemoteCollectionType.Playlist, playlist.id, PlaybackDestinationAction.Play) in busyCollections,
         addToQueueLoading = CollectionPlaybackKey(RemoteCollectionType.Playlist, playlist.id, PlaybackDestinationAction.AddToQueue) in busyCollections
     )

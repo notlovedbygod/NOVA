@@ -41,6 +41,12 @@ import org.spotube.spotube.core.ui.theming.engine.AppComponents
 import org.spotube.spotube.core.ui.theming.engine.AppSlots
 import org.spotube.spotube.core.ui.theming.engine.AppState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import org.spotube.spotube.core.ui.component.AdaptiveMenuItem
+import org.spotube.spotube.core.ui.theming.engine.ContentSlots
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
@@ -82,8 +88,11 @@ fun PlayableCard(
     playLoading: Boolean = false,
     addToQueueLoading: Boolean = false,
     /** Raw artwork (e.g. embedded cover bytes) that wins over [imageURL] when not null. */
-    imageModel: Any? = null
+    imageModel: Any? = null,
+    /** Extra actions behind a "more" button; none hides the button. */
+    menuItems: List<AdaptiveMenuItem> = emptyList()
 ) {
+    var menuOpen by remember { mutableStateOf(false) }
     val artworkModel = imageModel ?: imageURL
     if (listMode) {
         PlayableListTile(
@@ -98,7 +107,17 @@ fun PlayableCard(
             sharedElementKey,
             playLoading = playLoading,
             addToQueueLoading = addToQueueLoading,
-            imageModel = artworkModel
+            imageModel = artworkModel,
+            trailingContent = if (menuItems.isEmpty()) null else {
+                {
+                    CardMenuButton(
+                        items = menuItems,
+                        expanded = menuOpen,
+                        onExpandedChange = { menuOpen = it },
+                        size = AppComponents.slot(ContentSlots.MediaListTile)[AppState.Default].actionSize
+                    )
+                }
+            }
         )
         return
     }
@@ -189,6 +208,21 @@ fun PlayableCard(
                                 }
                             }
                         }
+                    }
+
+                if (menuItems.isNotEmpty())
+                    this@Column.AnimatedVisibility(
+                        visible = highlighted || touchInput || menuOpen,
+                        enter = fadeIn(),
+                        exit = fadeOut(),
+                        modifier = Modifier.align(Alignment.TopEnd).padding(artworkTheme.actionPadding).padding(4.dp)
+                    ) {
+                        CardMenuButton(
+                            items = menuItems,
+                            expanded = menuOpen,
+                            onExpandedChange = { menuOpen = it },
+                            size = artworkTheme.actionSize
+                        )
                     }
             }
             Column(

@@ -59,7 +59,9 @@ import org.spotube.spotube.modules.downloads.DownloadsViewModel
 import org.spotube.spotube.modules.home.HomeScreenRepository
 import org.spotube.spotube.modules.home.HomeScreenViewModel
 import org.spotube.spotube.modules.plugin.MetadataAuthViewModel
+import org.spotube.spotube.modules.library.LibraryCollectionActions
 import org.spotube.spotube.modules.library.LibraryRepository
+import org.spotube.spotube.core.ui.message.AppMessages
 import org.spotube.spotube.modules.library.LibraryState
 import org.spotube.spotube.modules.library.album.LibraryAlbumsViewModel
 import org.spotube.spotube.modules.library.artist.LibraryArtistsViewModel
@@ -141,6 +143,8 @@ val sharedModules = module {
     // Library
     singleOf(::LibraryState)
     singleOf(::LibraryRepository)
+    singleOf(::LibraryCollectionActions)
+    singleOf(::AppMessages)
     singleOf(::LocalMediaCacheRepository)
     singleOf(::LocalMediaFoldersConfig)
     singleOf(::LocalMediaLibraryCoordinator)
@@ -323,7 +327,7 @@ val sharedModules = module {
     single { RemoteControlService(get(), get(), get()) } withOptions {
         createdAtStart()
     }
-    single { RemotePlaybackController(get(), get(), get(), get(), get()) }
+    single { RemotePlaybackController(get(), get(), get(), get(), get(), get()) }
     single { AppShortcuts(get(), get(), get()) }
     singleOf(::JamRoomClient)
     single {

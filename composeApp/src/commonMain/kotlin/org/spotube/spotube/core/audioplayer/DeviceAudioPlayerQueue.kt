@@ -179,7 +179,12 @@ class DeviceAudioPlayerQueue(
             it + mediaItems.zip(validEntries).associate { (mediaItem, entry) -> mediaItem.url to entry }
         }
 
-        updateCollectionContext(collectionEntry)
+        // Appending to a queue that is already playing something else must not mark the added
+        // collection as the one playing: its page would show "Pause" for a track it doesn't hold.
+        if (collectionEntry != null) {
+            if (audioPlayer.playlistFlow.value.isEmpty()) updateCollectionContext(collectionEntry)
+            else rememberCollection(collectionEntry)
+        }
 
         mediaItems.forEach { mediaItem ->
             audioPlayer.addMediaItem(mediaItem)
@@ -503,8 +508,10 @@ class DeviceAudioPlayerQueue(
 
         currentCollectionEntryState.value = collectionEntry
 
-        if (collectionEntry == null) return
+        if (collectionEntry != null) rememberCollection(collectionEntry)
+    }
 
+    private fun rememberCollection(collectionEntry: QueueCollectionEntry) {
         collectionHistoryState.update { history ->
             val updated = listOf(collectionEntry) + history.filterNot { it == collectionEntry }
             logger.v { "Collection history updated, size now: ${updated.size}" }

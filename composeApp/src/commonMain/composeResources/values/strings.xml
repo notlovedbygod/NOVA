@@ -27,6 +27,9 @@
 
     <!-- Library toolbar -->
     <string name="library_screen_title">Your Library</string>
+    <string name="library_remove_from_library">Remove from library</string>
+    <string name="library_removed">“%1$s” removed from your library</string>
+    <string name="library_remove_failed">Couldn’t remove “%1$s”</string>
     <string name="library_toolbar_compact_title">Library</string>
     <string name="library_tab_playlists">Playlists</string>
     <string name="library_tab_albums">Albums</string>
@@ -917,6 +920,10 @@
 
 
     <!-- Group Jam: queue snackbar -->
+    <plurals name="queue_added_tracks">
+        <item quantity="one">%1$d track added to the queue</item>
+        <item quantity="other">%1$d tracks added to the queue</item>
+    </plurals>
     <string name="jam_queue_added_track">Added to the jam queue</string>
     <plurals name="jam_queue_added_tracks">
         <item quantity="one">Added %1$d to the jam queue</item>

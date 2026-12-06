@@ -47,20 +47,22 @@ class CollectionPlaybackHelper(
         }
     }
 
-    suspend fun addAlbumToQueue(albumId: String) {
+    suspend fun addAlbumToQueue(albumId: String): Int {
         val entries = fetchAllAlbumTracks(albumId)
         if (entries.isNotEmpty()) {
             audioPlayerQueue.addAllToQueue(
                 entries,
                 collectionEntry = QueueCollectionEntry.Album(albumId))
         }
+        return entries.size
     }
 
-    suspend fun playAlbumNext(albumId: String) {
+    suspend fun playAlbumNext(albumId: String): Int {
         val entries = fetchAllAlbumTracks(albumId)
         if (entries.isNotEmpty()) {
             audioPlayerQueue.addAllAfterCurrent(entries)
         }
+        return entries.size
     }
 
     suspend fun playAlbumFromTrack(albumId: String, track: MetadataTrack) {
@@ -99,20 +101,22 @@ class CollectionPlaybackHelper(
         }
     }
 
-    suspend fun addPlaylistToQueue(playlistId: String) {
+    suspend fun addPlaylistToQueue(playlistId: String): Int {
         val entries = fetchAllPlaylistTracks(playlistId)
         if (entries.isNotEmpty()) {
             audioPlayerQueue.addAllToQueue(
                 entries,
                 collectionEntry = QueueCollectionEntry.Playlist(playlistId))
         }
+        return entries.size
     }
 
-    suspend fun playPlaylistNext(playlistId: String) {
+    suspend fun playPlaylistNext(playlistId: String): Int {
         val entries = fetchAllPlaylistTracks(playlistId)
         if (entries.isNotEmpty()) {
             audioPlayerQueue.addAllAfterCurrent(entries)
         }
+        return entries.size
     }
 
     suspend fun playPlaylistFromTrack(playlistId: String, track: MetadataTrack) {
@@ -176,27 +180,30 @@ class CollectionPlaybackHelper(
         }
     }
 
-    suspend fun addArtistTopTracksToQueue(artistId: String) {
+    suspend fun addArtistTopTracksToQueue(artistId: String): Int {
         val entries = fetchArtistTopTracks(artistId)
         if (entries.isNotEmpty()) {
             audioPlayerQueue.addAllToQueue(entries)
         }
+        return entries.size
     }
 
-    suspend fun playArtistTopTracksNext(artistId: String) {
+    suspend fun playArtistTopTracksNext(artistId: String): Int {
         val entries = fetchArtistTopTracks(artistId)
         if (entries.isNotEmpty()) {
             audioPlayerQueue.addAllAfterCurrent(entries)
         }
+        return entries.size
     }
 
-    suspend fun addSavedTracksToQueue() {
+    suspend fun addSavedTracksToQueue(): Int {
         val entries = fetchAllSavedTracks()
         if (entries.isNotEmpty()) {
             audioPlayerQueue.addAllToQueue(
                 entries,
                 collectionEntry = QueueCollectionEntry.SavedTracks)
         }
+        return entries.size
     }
 
     suspend fun playSavedTracksFromTrack(track: MetadataTrack) {

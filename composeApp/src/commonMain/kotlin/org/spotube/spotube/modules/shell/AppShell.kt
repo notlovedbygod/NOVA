@@ -92,6 +92,8 @@ import org.spotube.spotube.core.navigation.Navigator
 import org.spotube.spotube.core.navigation.Routes
 import org.spotube.spotube.core.remote.ConnectionRequestDialogHost
 import org.spotube.spotube.core.remote.RemotePlaybackController
+import org.spotube.spotube.core.ui.message.AppMessages
+import kotlinx.coroutines.flow.merge
 import org.spotube.spotube.modules.devices.PlayDestinationPickerHost
 import org.spotube.spotube.modules.lyrics.LyricsScreen
 import org.spotube.spotube.modules.shell.alternative_track.AlternativeTrackContent
@@ -126,8 +128,9 @@ fun AppShell(
     val appShortcuts: AppShortcuts = koinInject()
     val shortcutFocus = remember { FocusRequester() }
     val snackbarHostState = remember { MillenniumSnackbarHostState() }
-    LaunchedEffect(remotePlaybackController) {
-        remotePlaybackController.events.collect { message ->
+    val appMessages: AppMessages = koinInject()
+    LaunchedEffect(remotePlaybackController, appMessages) {
+        merge(remotePlaybackController.events, appMessages.messages).collect { message ->
             snackbarHostState.showSnackbar(message)
         }
     }

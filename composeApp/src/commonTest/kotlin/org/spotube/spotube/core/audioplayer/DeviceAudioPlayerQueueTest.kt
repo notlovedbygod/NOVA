@@ -227,6 +227,18 @@ class DeviceAudioPlayerQueueTest {
         assertEquals(colEntry, queue.getCurrentCollectionEntry())
     }
 
+    @Test
+    fun `addAllToQueue onto a non-empty queue keeps the playing collection`() = runTest {
+        val queue = createQueue()
+        val playing = QueueCollectionEntry.Playlist("pl-1")
+        queue.addAllToQueue(listOf(streamingEntry("t1")), collectionEntry = playing)
+
+        queue.addAllToQueue(listOf(streamingEntry("t2")), collectionEntry = QueueCollectionEntry.Album("al-1"))
+
+        assertEquals(playing, queue.getCurrentCollectionEntry())
+        assertEquals(QueueCollectionEntry.Album("al-1"), queue.getCollectionHistory().first())
+    }
+
     // --- addAllAfterCurrent ---
 
     @Test
