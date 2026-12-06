@@ -50,3 +50,8 @@ fixed 200 ms; it now waits for the PAUSED state (up to 4 s). Artifacts and check
 * Playback on a device, notification controls, Android UI on phone/tablet, Windows UI (no device, no Windows host).
 * The app was not launched interactively (headless container); screens were checked through the theme gallery
   renders only.
+
+## Owner checks on real devices (reported 2026-12-06)
+Reported working by the owner on their Android phone, Windows PC and iPhone: Spotify sign-in and artist pages,
+Android widgets, the iOS sideloaded build, Discord Rich Presence, and the in-app update on Android (1.0.1 → 1.0.2).
+1.0.4 locally: `./gradlew :composeApp:jvmTest` 442 / 442 passed; `:composeApp:assembleStableDebug` builds.

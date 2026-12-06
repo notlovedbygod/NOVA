@@ -18,7 +18,13 @@
 package org.spotube.spotube.modules.settings
 
 import androidx.compose.ui.graphics.Color
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 
 @Serializable
 enum class CountryCode(val code: String, val displayName: String) {
@@ -280,11 +286,12 @@ enum class CountryCode(val code: String, val displayName: String) {
 }
 
 /**
- * App UI languages. Each one (except [SYSTEM]) must have a matching
+ * App UI languages (NOVA ships English and Russian; with [SYSTEM] any other device language shows English). Each one
+ * (except [SYSTEM]) must have a matching
  * `composeResources/values-<qualifier>/strings.xml`. [displayName] is the language's own name
  * (endonym), so it is intentionally not localized.
  */
-@Serializable
+@Serializable(with = SupportedLanguagesSerializer::class)
 enum class SupportedLanguages(
     val locale: String,
     val country: String,
@@ -294,27 +301,7 @@ enum class SupportedLanguages(
     /** Follow the device/OS language. */
     SYSTEM("", "", ""),
     EN("en", "", "English"),
-    AR("ar", "", "العربية", isRtl = true),
-    BN("bn", "", "বাংলা"),
-    DE("de", "", "Deutsch"),
-    ES("es", "", "Español"),
-    FA("fa", "", "فارسی", isRtl = true),
-    FR("fr", "", "Français"),
-    HI("hi", "", "हिन्दी"),
-    ID("id", "", "Bahasa Indonesia"),
-    IT("it", "", "Italiano"),
-    JA("ja", "", "日本語"),
-    KO("ko", "", "한국어"),
-    NL("nl", "", "Nederlands"),
-    PL("pl", "", "Polski"),
-    PT_BR("pt", "BR", "Português (Brasil)"),
-    RU("ru", "", "Русский"),
-    TH("th", "", "ไทย"),
-    TR("tr", "", "Türkçe"),
-    UK("uk", "", "Українська"),
-    VI("vi", "", "Tiếng Việt"),
-    ZH_CN("zh", "CN", "简体中文"),
-    ZH_TW("zh", "TW", "繁體中文");
+    RU("ru", "", "Русский");
 
     /** BCP 47 tag (e.g. "zh-TW"), or null for [SYSTEM]. */
     val languageTag: String?
@@ -356,4 +343,20 @@ enum class AccentColors(val lightHex: Long, val darkHex: Long) {
 
     fun toLightColor() = Color(lightHex)
     fun toDarkColor() = Color(darkHex)
+}
+
+/**
+ * Stores [SupportedLanguages] by name like the default enum serializer, but reads a language NOVA no longer ships
+ * (earlier builds had 22) as [SupportedLanguages.SYSTEM] instead of failing to load all settings.
+ */
+object SupportedLanguagesSerializer : KSerializer<SupportedLanguages> {
+    override val descriptor: SerialDescriptor =
+        PrimitiveSerialDescriptor("org.spotube.spotube.modules.settings.SupportedLanguages", PrimitiveKind.STRING)
+
+    override fun serialize(encoder: Encoder, value: SupportedLanguages) = encoder.encodeString(value.name)
+
+    override fun deserialize(decoder: Decoder): SupportedLanguages {
+        val name = decoder.decodeString()
+        return SupportedLanguages.entries.firstOrNull { it.name == name } ?: SupportedLanguages.SYSTEM
+    }
 }

@@ -37,6 +37,7 @@ import okio.FileSystem
 import okio.Path
 import okio.SYSTEM
 import org.koin.core.component.KoinComponent
+import org.spotube.spotube.modules.plugin.BundledPluginInstaller
 import org.spotube.spotube.core.i18n.getString
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.plugin_update_install_failed
@@ -69,7 +70,8 @@ data class PluginPermissionReview(
  */
 class PluginUpdateService(
     private val pluginManager: PluginManager,
-    private val settingsRepository: SettingsRepository) : KoinComponent {
+    private val settingsRepository: SettingsRepository,
+    private val bundledPlugins: BundledPluginInstaller) : KoinComponent {
     private val logger = Logger.withTag("PluginUpdateService")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -99,6 +101,8 @@ class PluginUpdateService(
         for (service in services.distinctBy { it.pluginId }) {
             val pluginEntry = findPluginEntry(service.pluginId) ?: continue
             val currentVersion = parseVersion(pluginEntry.version) ?: continue
+            // NOVA's patched build of a bundled plugin is updated with the app, never from the plugin's upstream.
+            if (bundledPlugins.isNovaBuild(pluginEntry.id, pluginEntry.version)) continue
 
             try {
                 val updateInfo = service.use { coreAPI.checkPluginUpdates(currentVersion) } ?: continue

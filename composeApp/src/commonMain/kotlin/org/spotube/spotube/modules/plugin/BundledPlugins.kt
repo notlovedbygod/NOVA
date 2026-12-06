@@ -136,6 +136,13 @@ class BundledPluginInstaller(
         }
     }
 
+    /**
+     * True when the installed copy of [pluginId] is the build NOVA shipped ([version] is what NOVA seeded). Such a
+     * copy is updated only with NOVA itself: the plugin's own update check points at its upstream releases, which
+     * lack NOVA's patches. A copy the user installed from elsewhere (another version) updates normally.
+     */
+    suspend fun isNovaBuild(pluginId: String, version: String): Boolean = readSeeded()[pluginId] == version
+
     private suspend fun readSeeded(): Map<String, String> {
         val raw = database.settingsDataStore.data.first()[SEEDED_KEY] ?: return emptyMap()
         return runCatching { Json.decodeFromString<Map<String, String>>(raw) }.getOrDefault(emptyMap())

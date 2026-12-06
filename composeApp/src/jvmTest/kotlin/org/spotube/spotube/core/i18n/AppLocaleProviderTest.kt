@@ -43,7 +43,7 @@ class AppLocaleProviderTest {
     @Test
     fun switchingLanguageUpdatesStringsWithoutRestart() {
         val systemLocale = Locale.getDefault()
-        var language by mutableStateOf(SupportedLanguages.DE)
+        var language by mutableStateOf(SupportedLanguages.RU)
         var cancel = ""
         var plugins = ""
         var direction = LayoutDirection.Ltr
@@ -62,23 +62,15 @@ class AppLocaleProviderTest {
                 }
             }.use { scene ->
                 scene.render()
-                assertEquals("Abbrechen", cancel)
-                assertEquals("3 Plugins installiert", plugins)
-                // Non-composable lookups (ViewModels, services) follow the override too.
-                assertEquals("Abbrechen", runBlocking { getString(Res.string.common_cancel) })
-
-                language = SupportedLanguages.ZH_TW
-                scene.render()
-                assertEquals("取消", cancel)
-                assertEquals("已安裝 3 個外掛程式", plugins)
-
-                language = SupportedLanguages.RU
-                scene.render()
+                assertEquals("Отмена", cancel)
                 assertEquals("3 плагина установлено", plugins)
+                // Non-composable lookups (ViewModels, services) follow the override too.
+                assertEquals("Отмена", runBlocking { getString(Res.string.common_cancel) })
+                assertEquals(LayoutDirection.Ltr, direction)
 
-                language = SupportedLanguages.AR
+                language = SupportedLanguages.EN
                 scene.render()
-                assertEquals(LayoutDirection.Rtl, direction)
+                assertEquals("Cancel", cancel)
 
                 language = SupportedLanguages.SYSTEM
                 scene.render()

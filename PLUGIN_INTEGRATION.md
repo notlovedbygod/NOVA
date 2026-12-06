@@ -78,7 +78,9 @@ Known limitations and risks (from reading the plugin source):
   plugin authors (`gist.githubusercontent.com/.../nuances.json`). If that gist changes or disappears, login/refresh
   stops working; its content is trusted by the plugin.
 * **No anonymous mode.** Nothing works signed out.
-* **Plugin self-update.** The plugin's `checkPluginUpdates` points at the upstream plugin releases. An upstream
-  release would replace NOVA's patched build through the regular update prompt; NOVA's update flow shows the
-  permission diff, but the upstream build would again contain the cookie logging until upstream fixes it.
+* **Plugin self-update is off for NOVA's build.** The plugin's `checkPluginUpdates` points at the upstream plugin
+  releases, which lack NOVA's patches (cookie logging, missing biographies). Since 1.0.4 `PluginUpdateService` skips
+  the check while the installed copy is the version NOVA seeded (`BundledPluginInstaller.isNovaBuild`): the plugin
+  is updated by shipping a new `spotify.smplug` with NOVA. A copy the user installed from elsewhere (another
+  version) still gets upstream updates.
 * Metadata only: playback depends on the audio plugin finding a matching stream.

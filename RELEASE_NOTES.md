@@ -1,13 +1,26 @@
-# NOVA 1.0.3
+# NOVA 1.0.4
 
 <!-- nova-summary
-en: A shorter update window: logo, versions and the main changes
-en: Settings → About shows your version and a "Check for updates" button
-ru: Окно обновления стало короче: логотип, версии и главное
-ru: В «Настройки → О приложении» видна версия и есть кнопка «Проверить обновления»
+en: The built-in Spotify plugin now updates only together with NOVA, keeping its fixes
+en: NOVA now speaks English and Russian only
+ru: Встроенный плагин Spotify теперь обновляется только вместе с NOVA и не теряет исправлений
+ru: В NOVA остались два языка: русский и английский
 -->
 
-## New in 1.0.3
+## New in 1.0.4
+* **The bundled Spotify plugin is updated only with NOVA.** Its own update check pointed at the original plugin's
+  releases, which would have replaced NOVA's patched build (and brought back cookie logging and the artist-page
+  error). A Spotify plugin you installed yourself from elsewhere still updates as before.
+* **English and Russian only.** The other 20 translations were incomplete for NOVA's own screens and are removed.
+  If you had chosen one of them, NOVA follows the system language (English unless it is Russian); your other
+  settings are kept.
+
+---
+
+## NOVA 1.0.3
+
+
+### New in 1.0.3
 * **Update window redesigned:** the NOVA logo, the new and the installed version and a few lines on what's new
   instead of the full release notes (those are one tap away: "All changes on GitHub"). The text is readable in the
   dark theme again.
@@ -66,7 +79,7 @@ Plugins, playback, queue, lyrics, library, local files, downloads, Group Jam, sc
 * The Spotify plugin uses Spotify's unofficial web-player API and a remotely fetched TOTP secret; it may break
   or conflict with Spotify's terms (see PLUGIN_INTEGRATION.md). Live Spotify calls were not tested in the
   development environment (no account).
-* The plugin's own update check points at upstream releases, which still log the session cookie.
+* (Fixed in 1.0.4) The plugin's own update check pointed at upstream releases, which still log the session cookie.
 * Windows installer and Android release builds are unsigned unless built with signing secrets (BUILD_*.md).
 
 ### Checksums

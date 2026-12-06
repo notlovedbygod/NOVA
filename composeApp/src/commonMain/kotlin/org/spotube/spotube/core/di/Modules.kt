@@ -200,7 +200,7 @@ val sharedModules = module {
 
     // Updates
     single { AppUpdateService(get(), get(), get(), get()) } withOptions { createdAtStart() }
-    single { PluginUpdateService(get(), get()) } withOptions { createdAtStart() }
+    single { PluginUpdateService(get(), get(), get()) } withOptions { createdAtStart() }
     // The one GitHub API client (persistent cache + rate-limit tracking) and the repositories built on it.
     single {
         org.spotube.spotube.core.network.github.GitHubClient(
