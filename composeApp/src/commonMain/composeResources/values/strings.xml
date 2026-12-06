@@ -434,6 +434,14 @@
 
     <string name="settings_updates_auto_check_title">Automatically check for updates</string>
     <string name="settings_updates_auto_check_subtitle">Look for new NOVA releases in the background.</string>
+    <string name="settings_about_version_title">Version</string>
+    <string name="settings_about_version_subtitle">%1$s (build %2$s) · %3$s</string>
+    <string name="settings_about_check_title">Check for updates</string>
+    <string name="settings_about_check_idle">Look for a newer NOVA release now.</string>
+    <string name="settings_about_check_checking">Checking…</string>
+    <string name="settings_about_check_up_to_date">You have the latest version.</string>
+    <string name="settings_about_check_available">NOVA %1$s is available.</string>
+    <string name="settings_about_check_failed">Couldn’t check for updates. Try again later.</string>
 
     <string name="settings_plugins_manage_title">Manage Plugins</string>
     <string name="settings_plugins_manage_subtitle">Manage your plugins</string>

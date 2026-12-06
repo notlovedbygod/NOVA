@@ -242,6 +242,14 @@
 
     <string name="settings_updates_auto_check_title">Автоматически проверять обновления</string>
     <string name="settings_updates_auto_check_subtitle">Искать новые версии NOVA в фоновом режиме.</string>
+    <string name="settings_about_version_title">Версия</string>
+    <string name="settings_about_version_subtitle">%1$s (сборка %2$s) · %3$s</string>
+    <string name="settings_about_check_title">Проверить обновления</string>
+    <string name="settings_about_check_idle">Проверить, вышла ли новая версия NOVA.</string>
+    <string name="settings_about_check_checking">Проверяем…</string>
+    <string name="settings_about_check_up_to_date">У вас последняя версия.</string>
+    <string name="settings_about_check_available">Доступна NOVA %1$s.</string>
+    <string name="settings_about_check_failed">Не удалось проверить обновления. Попробуйте позже.</string>
 
     <string name="settings_plugins_manage_title">Управление плагинами</string>
     <string name="settings_plugins_manage_subtitle">Управляйте своими плагинами</string>

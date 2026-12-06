@@ -73,6 +73,16 @@ sealed interface AppUpdateInstallState {
     data class Failed(val message: String) : AppUpdateInstallState
 }
 
+/** Result of the manual "Check for updates" in Settings → About. */
+sealed interface AppUpdateCheckState {
+    data object Idle : AppUpdateCheckState
+    data object Checking : AppUpdateCheckState
+    data object UpToDate : AppUpdateCheckState
+    /** The update dialog is showing (or was) for [tag]. */
+    data class Available(val tag: String) : AppUpdateCheckState
+    data object Failed : AppUpdateCheckState
+}
+
 /**
  * Checks GitHub for a newer app release on startup (through [GitHubClient], so the release list is fetched at most
  * once a day, even across restarts) and exposes it for the UI to
@@ -108,37 +118,70 @@ class AppUpdateService(
     private val _installState = MutableStateFlow<AppUpdateInstallState>(AppUpdateInstallState.Idle)
     val installState: StateFlow<AppUpdateInstallState> = _installState.asStateFlow()
 
+    private val _checkState = MutableStateFlow<AppUpdateCheckState>(AppUpdateCheckState.Idle)
+    val checkState: StateFlow<AppUpdateCheckState> = _checkState.asStateFlow()
+    private var checkJob: Job? = null
+
     init {
         scope.launch {
-            checkForUpdate()
+            try {
+                // Read directly from DataStore so the check honors persisted preferences,
+                // rather than the repository StateFlow's default value during startup.
+                val settings = settingsRepository.getCurrentSettings()
+                if (settings.autoCheckForUpdates) findUpdate(manual = false, ignoredTag = settings.ignoredAppUpdateVersion)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logger.w(e) { "Failed to check for app updates" }
+            }
         }
     }
 
-    private suspend fun checkForUpdate() {
-        try {
-            // Read directly from DataStore so the check honors persisted preferences,
-            // rather than the repository StateFlow's default value during startup.
-            val settings = settingsRepository.getCurrentSettings()
-            if (!settings.autoCheckForUpdates) return
-
-            val currentVersion = AppReleaseSelector.parseTag(AppBuildInfo.VERSION)
-                ?: return logger.w { "Ignoring update check for invalid app version: ${AppBuildInfo.VERSION}" }
-
-            val releases = json.decodeFromString<List<GitHubRelease>>(
-                github.get(AppBuildInfo.RELEASES_API_URL, GitHubTtl.UPDATE_CHECK, background = true).successBody())
-
-            val release = AppReleaseSelector.select(currentVersion, releases, settings.ignoredAppUpdateVersion)
-            if (release != null) {
-                download = AppUpdateAssets.pick(release, AppUpdatePlatform.assetName, AppUpdatePlatform.checksumsName)
-                _availableUpdate.value = AvailableAppUpdate(
-                    tag = release.tagName,
-                    releaseNotesMarkdown = release.body.orEmpty(),
-                    pageUrl = release.htmlUrl ?: "${AppBuildInfo.REPOSITORY_URL}/releases/tag/${release.tagName}",
-                    installsInApp = download != null)
+    /**
+     * The user asked: asks GitHub again (past the daily cache) and also offers a release they once ignored. Works with
+     * automatic checks turned off.
+     */
+    fun checkNow() {
+        if (checkJob?.isActive == true) return
+        checkJob = scope.launch {
+            _checkState.value = AppUpdateCheckState.Checking
+            _checkState.value = try {
+                findUpdate(manual = true, ignoredTag = null)
+                    ?.let { AppUpdateCheckState.Available(it.tag) }
+                    ?: AppUpdateCheckState.UpToDate
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logger.w(e) { "Manual app update check failed" }
+                AppUpdateCheckState.Failed
             }
-        } catch (e: Exception) {
-            logger.w(e) { "Failed to check for app updates" }
         }
+    }
+
+    /** Publishes the newest applicable release (if any) to [availableUpdate] and returns it. */
+    private suspend fun findUpdate(manual: Boolean, ignoredTag: String?): AvailableAppUpdate? {
+        val currentVersion = AppReleaseSelector.parseTag(AppBuildInfo.VERSION)
+            ?: run {
+                logger.w { "Ignoring update check for invalid app version: ${AppBuildInfo.VERSION}" }
+                return null
+            }
+        val body = github.get(
+            AppBuildInfo.RELEASES_API_URL,
+            if (manual) GitHubTtl.RELEASES else GitHubTtl.UPDATE_CHECK,
+            force = manual,
+            background = !manual).successBody()
+        val releases = json.decodeFromString<List<GitHubRelease>>(body)
+        val release = AppReleaseSelector.select(currentVersion, releases, ignoredTag) ?: return null
+        // A download already running for this release keeps its state.
+        if (installJob?.isActive == true && _availableUpdate.value?.tag == release.tagName) return _availableUpdate.value
+        download = AppUpdateAssets.pick(release, AppUpdatePlatform.assetName, AppUpdatePlatform.checksumsName)
+        val update = AvailableAppUpdate(
+            tag = release.tagName,
+            releaseNotesMarkdown = release.body.orEmpty(),
+            pageUrl = release.htmlUrl ?: "${AppBuildInfo.REPOSITORY_URL}/releases/tag/${release.tagName}",
+            installsInApp = download != null)
+        _availableUpdate.value = update
+        return update
     }
 
     /**
