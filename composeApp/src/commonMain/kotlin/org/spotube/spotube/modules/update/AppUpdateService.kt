@@ -171,13 +171,10 @@ class AppUpdateService(
                 logger.w { "Ignoring update check for invalid app version: ${AppBuildInfo.VERSION}" }
                 return null
             }
-        val body = github.get(
-            AppBuildInfo.RELEASES_API_URL,
-            if (manual) GitHubTtl.RELEASES else GitHubTtl.UPDATE_CHECK,
-            force = manual,
-            background = !manual).successBody()
-        val releases = json.decodeFromString<List<GitHubRelease>>(body)
-        val release = AppReleaseSelector.select(currentVersion, releases, ignoredTag) ?: return null
+        val (releases, current) = fetchReleases(manual)
+        val release = AppReleaseSelector.select(currentVersion, releases, ignoredTag)
+            // An old cached list must not be reported as "you have the latest version".
+            ?: if (current) return null else error("GitHub could not be reached; the cached release list is out of date")
         // A download already running for this release keeps its state.
         if (installJob?.isActive == true && _availableUpdate.value?.tag == release.tagName) return _availableUpdate.value
         download = AppUpdateAssets.pick(release, AppUpdatePlatform.assetName, AppUpdatePlatform.checksumsName)
@@ -190,6 +187,40 @@ class AppUpdateService(
             installsInApp = download != null)
         _availableUpdate.value = update
         return update
+    }
+
+    /**
+     * The release list and whether it is current. The API list comes first (it carries the notes); when GitHub only
+     * served an expired copy or failed (rate limit, network), the latest release is read from [LatestReleaseSource].
+     * An expired copy is the last resort.
+     */
+    private suspend fun fetchReleases(manual: Boolean): Pair<List<GitHubRelease>, Boolean> {
+        val api = try {
+            github.get(
+                AppBuildInfo.RELEASES_API_URL,
+                if (manual) GitHubTtl.RELEASES else GitHubTtl.UPDATE_CHECK,
+                force = manual,
+                background = !manual)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logger.w(e) { "GitHub release list unavailable" }
+            null
+        }
+        if (api != null && api.isSuccess && !api.stale) return json.decodeFromString<List<GitHubRelease>>(api.body) to true
+
+        val latest = try {
+            val body = github.download(LatestReleaseSource.url(AppBuildInfo.REPOSITORY_URL), LatestReleaseSource.MAX_BYTES)
+            LatestReleaseSource.parse(json, body.decodeToString(), AppBuildInfo.REPOSITORY_URL,
+                listOfNotNull(AppUpdatePlatform.assetName, AppUpdatePlatform.checksumsName))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logger.w(e) { "Latest release source unavailable" }
+            null
+        }
+        if (latest != null) return listOf(latest) to true
+        return json.decodeFromString<List<GitHubRelease>>(api?.successBody() ?: error("GitHub could not be reached")) to false
     }
 
     /**

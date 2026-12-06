@@ -19,6 +19,7 @@ package org.spotube.spotube.modules.update
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import net.swiftzer.semver.SemVer
 
 @Serializable
@@ -62,5 +63,38 @@ internal object AppReleaseSelector {
             ?.takeIf { (_, version) -> version > currentVersion }
             ?.takeIf { (_, version) -> ignoredVersion == null || version.compareTo(ignoredVersion) != 0 }
             ?.first
+    }
+}
+
+/**
+ * Fallback when the GitHub API can't be asked (its unauthenticated limit is 60 requests an hour per IP, and a mobile
+ * carrier puts thousands of phones behind one IP): every NOVA release ships `altstore-source.json`, a github.com
+ * download that the API limit doesn't cover. It names the latest version; the other assets have fixed names, so the
+ * release is rebuilt from it without notes.
+ */
+internal object LatestReleaseSource {
+    const val FILE_NAME = "altstore-source.json"
+    const val MAX_BYTES = 64L * 1024
+
+    @Serializable
+    private data class Source(val apps: List<App> = emptyList())
+
+    @Serializable
+    private data class App(val versions: List<Version> = emptyList())
+
+    @Serializable
+    private data class Version(val version: String)
+
+    fun url(repositoryUrl: String) = "$repositoryUrl/releases/latest/download/$FILE_NAME"
+
+    /** The latest release described by [body], with download links for [assetNames]; null if it names no version. */
+    fun parse(json: Json, body: String, repositoryUrl: String, assetNames: List<String>): GitHubRelease? {
+        val version = json.decodeFromString<Source>(body).apps.firstOrNull()?.versions?.firstOrNull()?.version
+            ?.takeIf { AppReleaseSelector.parseTag(it) != null } ?: return null
+        val tag = "v${version.removePrefix("v").removePrefix("V")}"
+        return GitHubRelease(
+            tagName = tag,
+            htmlUrl = "$repositoryUrl/releases/tag/$tag",
+            assets = assetNames.map { GitHubReleaseAsset(it, downloadUrl = "$repositoryUrl/releases/download/$tag/$it") })
     }
 }
