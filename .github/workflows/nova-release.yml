@@ -337,4 +337,12 @@ jobs:
           name: NOVA ${{ steps.v.outputs.version }}
           draft: true
           body_path: RELEASE_NOTES.md
-          files: dist/*
+          # Only what users and the updaters need. The AAB (Google Play only) and the iOS checksum file stay in the
+          # run's artifacts.
+          files: |
+            dist/*.apk
+            dist/*.exe
+            dist/*.ipa
+            dist/SHA256SUMS-android.txt
+            dist/SHA256SUMS-windows.txt
+            dist/altstore-source.json
