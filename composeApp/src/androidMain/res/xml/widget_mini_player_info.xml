@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- updatePeriodMillis 0: no periodic wake-ups; the playback service pushes changes. -->
+<!-- updatePeriodMillis 0: no periodic wake-ups; the playback service pushes changes.
+     The configuration screen opens on long-press → reconfigure (Android 12+) and, before that, when added. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="org.spotube.spotube.widget.WidgetConfigActivity"
     android:description="@string/widget_mini_player_description"
     android:initialLayout="@layout/widget_mini_player"
     android:minWidth="250dp"
@@ -8,8 +10,9 @@
     android:minResizeWidth="180dp"
     android:minResizeHeight="40dp"
     android:previewLayout="@layout/widget_mini_player"
-    android:resizeMode="horizontal"
+    android:resizeMode="horizontal|vertical"
     android:targetCellWidth="4"
     android:targetCellHeight="1"
     android:updatePeriodMillis="0"
-    android:widgetCategory="home_screen" />
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

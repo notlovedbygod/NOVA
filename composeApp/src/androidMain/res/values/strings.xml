@@ -30,4 +30,11 @@
     <string name="widget_pause">Pause</string>
     <string name="widget_next">Next track</string>
     <string name="widget_previous">Previous track</string>
+    <string name="widget_square_label">NOVA · Square</string>
+    <string name="widget_square_description">Small square player</string>
+    <string name="widget_cover_label">NOVA · Cover</string>
+    <string name="widget_cover_description">Big player on top of the cover</string>
+    <string name="widget_shuffle">Shuffle</string>
+    <string name="widget_repeat">Repeat</string>
+    <string name="widget_like">Like</string>
 </resources>

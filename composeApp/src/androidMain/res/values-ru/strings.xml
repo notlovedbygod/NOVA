@@ -11,4 +11,11 @@
     <string name="widget_pause">Пауза</string>
     <string name="widget_next">Следующий трек</string>
     <string name="widget_previous">Предыдущий трек</string>
+    <string name="widget_square_label">NOVA · Квадрат</string>
+    <string name="widget_square_description">Маленький квадратный плеер</string>
+    <string name="widget_cover_label">NOVA · Обложка</string>
+    <string name="widget_cover_description">Большой плеер на фоне обложки</string>
+    <string name="widget_shuffle">Перемешать</string>
+    <string name="widget_repeat">Повтор</string>
+    <string name="widget_like">Нравится</string>
 </resources>

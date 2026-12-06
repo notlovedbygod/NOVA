@@ -27,6 +27,7 @@ class WidgetStyleTest {
         assertEquals(WidgetLayout.Square, WidgetLayouts.forSize(150f, 150f))
         assertEquals(WidgetLayout.Full, WidgetLayouts.forSize(320f, 140f))
         assertEquals(WidgetLayout.Large, WidgetLayouts.forSize(320f, 320f))
+        assertEquals(WidgetLayout.Full, WidgetLayouts.forSize(320f, 190f))
     }
 
     @Test
@@ -81,5 +82,15 @@ class WidgetStyleTest {
         val r = c shr 16 and 0xFF; val g = c shr 8 and 0xFF
         assertTrue(r > g + 60, "expected a red-dominated color, got ${c.toUInt().toString(16)}")
         assertEquals(null, WidgetPalette.dominantColor(IntArray(0)))
+    }
+
+    @Test
+    fun shortWidgetsDropOptionalPartsBeforeClipping() {
+        assertEquals(false, WidgetLayouts.fit(WidgetLayout.Square, 150f).thumbnail)
+        assertEquals(true, WidgetLayouts.fit(WidgetLayout.Square, 190f).thumbnail)
+        val shortFull = WidgetLayouts.fit(WidgetLayout.Full, 120f)
+        assertEquals(false, shortFull.eyebrow)
+        assertEquals(false, shortFull.album)
+        assertEquals(true, WidgetLayouts.fit(WidgetLayout.Full, 170f).album)
     }
 }

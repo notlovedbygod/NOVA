@@ -37,9 +37,14 @@ their variable is set, as upstream.
 9. Android: notification controls, background playback, rotation, phone and tablet layouts.
 10. Windows: tray icon tooltip "NOVA", media keys, window resize from compact to wide.
 11. Offline start: app opens, shows the error/empty states instead of crashing.
-12. Android widgets: add "NOVA · Now playing" (4×2) and "NOVA · Mini player" (4×1). Idle: "Nothing playing", any tap
-    opens the app. While playing: cover, title, artist; play/pause, next (and previous on the large one) control
-    playback; the icon follows the play state; swiping NOVA out of recents returns both to idle.
+12. Android widgets: the picker shows four NOVA widgets (Mini player 4×1, Square 2×2, Now playing 4×2, Cover 4×4).
+    Idle: "Nothing playing", any tap opens the app. While playing: cover, title, artist; the buttons control
+    playback and the play icon follows the state. Resize one through all sizes: the layout changes and buttons that
+    don't fit disappear. Long-press → reconfigure (Android 12+; before that, the settings open on add): every
+    background, opacity 0–100, each accent (Cover follows the track, Material You the wallpaper), each corner style,
+    cover as background, album, like (signed in: the heart fills and the track appears in Liked tracks), shuffle and
+    repeat (repeat-one icon). "Save" applies; backing out keeps the widget. Swiping NOVA out of recents returns all to
+    idle.
 13. Support: sidebar/home "Support NOVA", Settings → Support and the weekly reminder open
     https://dalink.to/notlovedbygod.
 
@@ -47,6 +52,11 @@ their variable is set, as upstream.
     "Update" shows download progress; Android asks to install and updates in place (data kept); Windows starts the
     setup and NOVA closes; a corrupted download is rejected ("didn't match its checksum"); no network → error with
     "Retry" / "Open download page"; iOS: AltStore/SideStore with the NOVA source offers the update.
+
+15. Collections: on a playing playlist / album page "Pause" pauses and "Play" resumes (no restart); same on a card's
+    button. "+" shows "N tracks added to the queue" and the page of the added collection does not switch to "Pause"
+    while another track plays. A card's "…" menu: Play next, Add to queue, and for saved items Remove from library
+    (the card disappears from the Library tab, a notice confirms).
 
 Items 3–6 need a Spotify account; 9–10 and 12 need a device / Windows machine. Neither was available in the environment
 that produced this fork (see TEST_RESULTS.md).

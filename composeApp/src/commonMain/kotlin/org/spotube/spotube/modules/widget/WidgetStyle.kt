@@ -67,8 +67,23 @@ object WidgetLayouts {
     fun forSize(widthDp: Float, heightDp: Float): WidgetLayout = when {
         heightDp < 100f -> WidgetLayout.Row
         widthDp < 200f -> WidgetLayout.Square
-        heightDp < 170f -> WidgetLayout.Full
+        heightDp < LARGE_MIN_HEIGHT -> WidgetLayout.Full
         else -> WidgetLayout.Large
+    }
+
+    /** The Large layout (cover row above the buttons) needs this much height. */
+    const val LARGE_MIN_HEIGHT = 200f
+
+    /** Which optional parts still fit at [heightDp]: a short widget drops them before clipping. */
+    data class Fit(val thumbnail: Boolean, val eyebrow: Boolean, val album: Boolean)
+
+    fun fit(layout: WidgetLayout, heightDp: Float): Fit = when (layout) {
+        // Square: padding + 56 cover + two text lines + buttons is about 180dp.
+        WidgetLayout.Square -> Fit(thumbnail = heightDp >= 180f, eyebrow = false, album = false)
+        WidgetLayout.Row -> Fit(thumbnail = true, eyebrow = false, album = false)
+        // Full: the eyebrow needs about 140dp, the album line about 165dp.
+        WidgetLayout.Full -> Fit(thumbnail = true, eyebrow = heightDp >= 140f, album = heightDp >= 165f)
+        WidgetLayout.Large -> Fit(thumbnail = true, eyebrow = true, album = true)
     }
 
     /** Buttons a layout can show, in on-screen order. */

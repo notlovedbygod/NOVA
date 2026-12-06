@@ -1,73 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One-row NOVA widget. Texts here are the idle state, also used as the picker preview. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One-row widget (Row layout). The XML is the idle look, also the picker preview; NowPlayingWidgets restyles it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_bg"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingStart="8dp"
-    android:paddingTop="6dp"
-    android:paddingEnd="10dp"
-    android:paddingBottom="6dp">
+    android:layout_height="match_parent">
 
     <ImageView
-        android:id="@+id/widget_cover"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
+        android:id="@+id/widget_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:src="@drawable/widget_cover_placeholder" />
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_shape_system"
+        android:tint="#14141C" />
+
+    <ImageView
+        android:id="@+id/widget_glow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_glow_system"
+        android:tint="#8B7CFF" />
+
+    <ImageView
+        android:id="@+id/widget_cover_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:visibility="gone" />
 
     <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="8dp"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="4dp">
 
-        <TextView
-            android:id="@+id/widget_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="@string/widget_idle_title"
-            android:textColor="#F4F4F8"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/widget_cover"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/widget_cover_placeholder" />
 
-        <TextView
-            android:id="@+id/widget_artist"
-            android:layout_width="match_parent"
+        <FrameLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="@string/widget_idle_subtitle"
-            android:textColor="#9C9CB0"
-            android:textSize="12sp" />
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1">
+
+            <include layout="@layout/widget_texts" />
+        </FrameLayout>
+
+        <include layout="@layout/widget_controls" />
     </LinearLayout>
-
-    <ImageButton
-        android:id="@+id/widget_play_pause"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/widget_play_bg"
-        android:contentDescription="@string/widget_play"
-        android:padding="11dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/widget_ic_play" />
-
-    <ImageButton
-        android:id="@+id/widget_next"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_marginStart="8dp"
-        android:background="@drawable/widget_button_bg"
-        android:contentDescription="@string/widget_next"
-        android:padding="9dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/widget_ic_next" />
-</LinearLayout>
+</FrameLayout>

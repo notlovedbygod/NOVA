@@ -1,13 +1,32 @@
-# NOVA 1.0.4
+# NOVA 1.0.5
 
 <!-- nova-summary
-en: The built-in Spotify plugin now updates only together with NOVA, keeping its fixes
-en: NOVA now speaks English and Russian only
-ru: Встроенный плагин Spotify теперь обновляется только вместе с NOVA и не теряет исправлений
-ru: В NOVA остались два языка: русский и английский
+en: Android widget: four sizes, cover background, colors, corners, like, shuffle and repeat
+en: The play button of a playing playlist or album now pauses and resumes it
+en: Albums and playlists: a "…" menu with "Remove from library", "Play next" and "Add to queue"
+ru: Виджет Android: четыре размера, обложка фоном, цвета, углы, «Нравится», перемешивание и повтор
+ru: Кнопка воспроизведения у играющего плейлиста или альбома теперь ставит его на паузу и снимает с неё
+ru: У альбомов и плейлистов появилось меню «…»: «Удалить из медиатеки», «Играть следующим», «Добавить в очередь»
 -->
 
-## New in 1.0.4
+## New in 1.0.5
+* **Android widget you can set up.** Four widgets in the picker (4×1 Mini player, 2×2 Square, 4×2 Now playing,
+  4×4 Cover); any of them adapts its layout when resized. Long-press → reconfigure (Android 12+; on older versions
+  the settings open when the widget is added) sets, per widget: background (dark, light, like the system, glass,
+  cover color), background opacity, accent color (five NOVA colors, from the cover, or Material You on Android 12+),
+  corners, cover as background, and what to show (cover, artist, album, like button, shuffle and repeat). Buttons
+  that don't fit the widget are hidden, least important first.
+* **Pause works on playlist and album pages.** The button showed "Pause" but started the collection again. It now
+  pauses and resumes (also on the cards and on Liked tracks).
+* **"+" (add to queue) says what it did** ("12 tracks added to the queue"), and adding a collection to a queue that
+  is already playing no longer marks that collection as the one playing.
+* **"…" menu on album and playlist cards:** Play next, Add to queue and, for saved ones, Remove from library.
+
+---
+
+## NOVA 1.0.4
+
+### New in 1.0.4
 * **The bundled Spotify plugin is updated only with NOVA.** Its own update check pointed at the original plugin's
   releases, which would have replaced NOVA's patched build (and brought back cookie logging and the artist-page
   error). A Spotify plugin you installed yourself from elsewhere still updates as before.
