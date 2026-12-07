@@ -58,8 +58,9 @@ internal data class PlayerUiState(
     val coverModel: Any? get() = currentQueueEntry?.artworkModel
     val displayDuration: Duration
         get() = if (actualDuration.inWholeMilliseconds > 0L) actualDuration else metadataDuration
+    /** The length the seek bar spans: the same one the end label shows, so bar and labels always agree. */
     val seekDuration: Duration
-        get() = if (actualDuration.inWholeMilliseconds > 0L) actualDuration else Duration.ZERO
+        get() = displayDuration
     val progress: Float
         get() = if (seekDuration.inWholeMilliseconds > 0L) {
             (position.inWholeMilliseconds.toFloat() / seekDuration.inWholeMilliseconds.toFloat())

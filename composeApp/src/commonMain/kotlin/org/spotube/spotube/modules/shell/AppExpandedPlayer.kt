@@ -223,19 +223,15 @@ fun AppExpandedPlayer(
     val albumArtModifier =
         rememberSharedAlbumArtModifier(sharedTransitionScope, animatedVisibilityScope)
     val coverModel = playerUiState.coverModel
-    var isSeeking by remember { mutableStateOf(false) }
-    var seekProgress by remember { mutableFloatStateOf(playerUiState.progress) }
+    // A new track drops any half-finished drag, so the bar never keeps the previous track's position.
+    var isSeeking by remember(playerUiState.currentQueueEntry) { mutableStateOf(false) }
+    var seekProgress by remember(playerUiState.currentQueueEntry) { mutableFloatStateOf(0f) }
     val moreOptionsSheetState = rememberModalBottomSheetState(
         initialDetent = SheetDetent.FullyExpanded
     )
 
     PlayerOptionDialogs(viewModel = playerOptionsViewModel)
 
-    LaunchedEffect(playerUiState.progress, isSeeking) {
-        if (!isSeeking) {
-            seekProgress = playerUiState.progress
-        }
-    }
 
     fun onPlayPause() {
         scope.launch {
@@ -530,7 +526,7 @@ fun AppExpandedPlayer(
 
             Column(modifier = Modifier.padding(transport.seekPadding)) {
                 MillenniumSlider(
-                    value = seekProgress,
+                    value = if (isSeeking) seekProgress else playerUiState.progress,
                     onValueChange = {
                         seekProgress = it
                         isSeeking = true

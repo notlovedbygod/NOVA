@@ -2,7 +2,9 @@
 
 <!-- nova-summary
 en: Settings on phones are now a short list of sections; each opens as its own page
+en: The seek bar no longer gets stuck when a track ends on its own and the next one starts
 ru: Настройки на телефоне теперь короткий список разделов; каждый открывается отдельной страницей
+ru: Полоса перемотки больше не «залипает», когда трек закончился сам и начался следующий
 -->
 
 <details>
@@ -12,6 +14,9 @@ ru: Настройки на телефоне теперь короткий сп�
   Language and Region, Appearance, Playback, Group Jam, Caching, Downloads, Support, About) with an icon and a
   one-line summary each. A section opens as its own page with a back button; the system back gesture returns to the
   list. Plugins and Group Jam open their own screens as before. Large screens keep the sidebar.
+* **Seek bar after a track ends.** When a track ended on its own, the bar could stay near the end while the time
+  showed 00:06. The bar now follows the same length as the time labels (the player's, or the track's until the player
+  knows it) and forgets the previous track's position.
 
 </details>
 

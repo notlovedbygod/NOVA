@@ -60,6 +60,7 @@ their variable is set, as upstream.
 16. Settings (phone): the list shows the sections with a summary; each opens as a page with a back button; the system
     back gesture returns to the list (and a second back leaves Settings); Plugins and Group Jam open their own screens;
     rotating the phone inside a section keeps it open.
+17. Seek bar: let a track end on its own; in the next track the thumb and the time (e.g. 00:06 / 02:06) stay in step.
 
 Items 3–6 need a Spotify account; 9–10 and 12 need a device / Windows machine. Neither was available in the environment
 that produced this fork (see TEST_RESULTS.md).

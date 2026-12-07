@@ -163,18 +163,14 @@ fun AppLargePlayer(
     val currentTrack = (currentEntry as? QueueEntry.StreamingTrack)?.track
     val playerOptionsUiState by playerOptionsViewModel.uiState.collectAsStateWithLifecycle()
     val navigationCommands: NavigationCommands = koinInject()
-    var isSeeking by remember { mutableStateOf(false) }
-    var seekProgress by remember { mutableFloatStateOf(playerUiState.progress) }
+    // A new track drops any half-finished drag, so the bar never keeps the previous track's position.
+    var isSeeking by remember(playerUiState.currentQueueEntry) { mutableStateOf(false) }
+    var seekProgress by remember(playerUiState.currentQueueEntry) { mutableFloatStateOf(0f) }
     var lastNonZeroVolume by remember { mutableFloatStateOf(if (playerUiState.volume > 0f) playerUiState.volume else 0.6f) }
     val coverModel = playerUiState.coverModel
 
     PlayerOptionDialogs(viewModel = playerOptionsViewModel)
 
-    LaunchedEffect(playerUiState.progress, isSeeking) {
-        if (!isSeeking) {
-            seekProgress = playerUiState.progress
-        }
-    }
 
     LaunchedEffect(playerUiState.volume) {
         if (playerUiState.volume > 0f) {
@@ -306,7 +302,7 @@ fun AppLargePlayer(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     MillenniumSlider(
-                        value = seekProgress,
+                        value = if (isSeeking) seekProgress else playerUiState.progress,
                         onValueChange = {
                             seekProgress = it
                             isSeeking = true

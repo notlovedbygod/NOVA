@@ -14,7 +14,7 @@ Android, Windows and iOS are produced by `.github/workflows/nova-release.yml` an
 | 1.0.4 | Bundled Spotify plugin updates only with NOVA; only English and Russian |
 | 1.0.5 | Customizable Android widgets (4 sizes, per-widget settings); Pause on collection pages; card menu with Remove from library |
 | 1.0.6 | Update check no longer says "latest version" when GitHub's request limit is used up (falls back to the release's `altstore-source.json`) |
-| 1.0.7 | Settings on phones: short list of sections, each its own page |
+| 1.0.7 | Settings on phones: short list of sections, each its own page; seek bar no longer sticks after a track ends on its own |
 
 Each release carries `NOVA-android-release.apk`, `NOVA-windows-x86_64-setup.exe`, `NOVA-ios-unsigned.ipa`,
 `altstore-source.json`, `SHA256SUMS-android.txt` and `SHA256SUMS-windows.txt`. The AAB and the iOS checksum file
@@ -29,7 +29,7 @@ stay in the workflow run's artifacts. Releases are created as drafts; the owner 
   is published; needs Settings → Pages → Source: GitHub Actions).
 
 ## Tests
-`./gradlew :composeApp:jvmTest`: 455 / 455 passed locally for 1.0.7 (the widget's rules are in `WidgetStyleTest`; the
+`./gradlew :composeApp:jvmTest`: 459 / 459 passed locally for 1.0.7 (the widget's rules are in `WidgetStyleTest`; the
 Android rendering itself is checked on a device, TEST_PLAN.md §3 item 12). The manual checklist is TEST_PLAN.md §3.
 
 ## Known limitations
