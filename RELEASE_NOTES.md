@@ -1,13 +1,19 @@
-# NOVA 1.0.5
+# NOVA 1.0.6
 
 <!-- nova-summary
-en: Android widget: four sizes, cover background, colors, corners, like, shuffle and repeat
-en: The play button of a playing playlist or album now pauses and resumes it
-en: Albums and playlists: a "…" menu with "Remove from library", "Play next" and "Add to queue"
-ru: Виджет Android: четыре размера, обложка фоном, цвета, углы, «Нравится», перемешивание и повтор
-ru: Кнопка воспроизведения у играющего плейлиста или альбома теперь ставит его на паузу и снимает с неё
-ru: У альбомов и плейлистов появилось меню «…»: «Удалить из медиатеки», «Играть следующим», «Добавить в очередь»
+en: Fixed: "Check for updates" no longer says you're up to date when GitHub couldn't be reached
+ru: Исправлено: «Проверить обновления» больше не пишет «последняя версия», когда GitHub не ответил
 -->
+
+<details>
+<summary><b>NOVA 1.0.6</b></summary>
+
+* **Update check fixed.** When GitHub's request limit was used up (common on mobile networks, where many phones share
+  one IP address), NOVA used an old saved release list and reported "You have the latest version". It now reads the
+  latest version from the release itself, which has no such limit, and says "Couldn't check for updates" if that
+  fails too. In this fallback the update window shows a link to the notes instead of the list.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.0.5</b></summary>
