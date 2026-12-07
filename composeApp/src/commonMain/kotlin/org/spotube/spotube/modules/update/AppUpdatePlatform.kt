@@ -33,7 +33,23 @@ internal expect object AppUpdatePlatform {
      * Windows starts the setup and quits NOVA so it can replace the files. Throws when that can't start.
      */
     suspend fun install(file: Path)
+
+    /**
+     * Called when a download starts so it can go on while NOVA is in the background. Android starts a foreground
+     * service (progress notification, cancel, "tap to install"); elsewhere the process keeps running anyway.
+     */
+    fun onDownloadStarted()
 }
+
+/**
+ * The update dialog is hidden only while a download the user sent to the background is running; it comes back on its
+ * own once that download ends (install, failure or cancel). Pure, so it is unit-testable.
+ */
+internal fun isAppUpdateDialogShown(
+    update: AvailableAppUpdate?,
+    state: AppUpdateInstallState,
+    sentToBackground: Boolean): Boolean =
+    update != null && !(sentToBackground && state is AppUpdateInstallState.Downloading)
 
 /** The parts of a release a platform needs, picked from the GitHub release JSON. Pure, so it is unit-testable. */
 internal data class UpdateDownload(val asset: GitHubReleaseAsset, val checksums: GitHubReleaseAsset)

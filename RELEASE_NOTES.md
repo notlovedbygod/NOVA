@@ -1,9 +1,22 @@
-# NOVA 1.0.8
+# NOVA 1.0.9
 
 <!-- nova-summary
-en: Spotify no longer fails with "expired access token" after the phone was idle
-ru: Spotify больше не выдаёт ошибку «expired access token» после простоя телефона
+en: Android downloads app updates in the background, with a notification
+ru: Android скачивает обновление приложения в фоне, с уведомлением
 -->
+
+<details>
+<summary><b>NOVA 1.0.9</b></summary>
+
+* **Update downloads in the background (Android).** While an update downloads, the window has an "In background"
+  button (closing the window or pressing Back does the same; only "Cancel" stops the download). You can leave NOVA:
+  a notification shows the progress and has a Cancel button, and tapping it brings the window back. When the
+  download is done and NOVA is not on screen, a "Tap to install" notification opens the system installer. A failed
+  download is reported by a notification too. Without the notification permission the download still runs; the
+  window shows its state when you return. Windows: the same button hides the window while the download goes on.
+* Leftovers of an interrupted download are removed on the next start.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.0.8</b></summary>

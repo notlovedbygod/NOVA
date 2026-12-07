@@ -25,4 +25,6 @@ internal actual object AppUpdatePlatform {
     actual suspend fun install(file: Path) {
         throw UnsupportedOperationException("iOS updates come from AltStore / SideStore")
     }
+
+    actual fun onDownloadStarted() = Unit // iOS never downloads updates in the app.
 }

@@ -44,6 +44,7 @@ import org.spotube.millennium.composables.MillenniumButtonStyle
 import org.spotube.millennium.composables.MillenniumProgress
 import org.spotube.spotube.core.ui.theming.AppTheme
 import spotube.composeapp.generated.resources.Res
+import spotube.composeapp.generated.resources.app_update_action_background
 import spotube.composeapp.generated.resources.app_update_action_open_page
 import spotube.composeapp.generated.resources.app_update_dialog_full_notes
 import spotube.composeapp.generated.resources.app_update_dialog_no_notes
@@ -64,20 +65,23 @@ import spotube.composeapp.generated.resources.update_action_update
  * Prompts the user that a newer NOVA release is available: logo, versions and a few highlights (the full notes are a
  * link away), then the in-app download/install progress ([installState]). [onUpdate] downloads and installs where the
  * platform can (Android, Windows), otherwise opens the release page; [onOpenPage] is the manual fallback;
- * [onShowNotes] opens the full notes; [onIgnore] persistently silences this release tag.
+ * [onShowNotes] opens the full notes; [onIgnore] persistently silences this release tag; [onBackground] hides the dialog
+ * while the download goes on.
  */
 @Composable
 fun AppUpdateDialog(
     update: AvailableAppUpdate,
     installState: AppUpdateInstallState,
     onDismiss: () -> Unit,
+    onBackground: () -> Unit,
     onIgnore: () -> Unit,
     onUpdate: () -> Unit,
     onOpenPage: () -> Unit,
     onShowNotes: () -> Unit) {
     MillenniumAlertDialog(
         visible = true,
-        onDismissRequest = onDismiss,
+        // Closing during a download keeps it going; only the Cancel button stops it.
+        onDismissRequest = if (installState is AppUpdateInstallState.Downloading) onBackground else onDismiss,
         modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
         title = { UpdateHeader(update) },
         content = {
@@ -109,6 +113,9 @@ fun AppUpdateDialog(
             is AppUpdateInstallState.Downloading -> {
                 MillenniumButton(onClick = onDismiss, style = MillenniumButtonStyle.Secondary) {
                     Text(stringResource(Res.string.common_cancel))
+                }
+                MillenniumButton(onClick = onBackground) {
+                    Text(stringResource(Res.string.app_update_action_background))
                 }
             }
             AppUpdateInstallState.Installing -> {

@@ -401,6 +401,13 @@
     <string name="app_update_downloading_percent">Загрузка обновления… %1$s</string>
     <string name="app_update_installing">Установка… Подтвердите её, если система спросит. NOVA может закрыться, чтобы завершить обновление.</string>
     <string name="app_update_action_open_page">Открыть страницу загрузки</string>
+    <string name="app_update_action_background">В фоне</string>
+    <string name="notification_update_channel_name">Обновления приложения</string>
+    <string name="notification_update_channel_description">Ход загрузки обновлений NOVA</string>
+    <string name="notification_update_downloading">Загрузка NOVA %1$s</string>
+    <string name="notification_update_ready">NOVA %1$s готова к установке</string>
+    <string name="notification_update_tap_to_install">Нажмите, чтобы установить</string>
+    <string name="notification_update_failed">Не удалось обновить NOVA</string>
     <string name="app_update_error_download">Не удалось скачать обновление. Проверьте подключение и попробуйте снова.</string>
     <string name="app_update_error_checksum">Скачанное обновление не совпало с контрольной суммой и было удалено.</string>
     <string name="app_update_error_install">Не удалось запустить установщик. Обновление можно скачать со страницы релиза.</string>

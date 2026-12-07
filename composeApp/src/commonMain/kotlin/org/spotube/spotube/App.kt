@@ -174,6 +174,7 @@ fun App(
     val availableThemeUpdate by themeUpdateService.prompt.collectAsStateWithLifecycle()
     val availableAppUpdate by appUpdateService.availableUpdate.collectAsStateWithLifecycle()
     val appUpdateInstallState by appUpdateService.installState.collectAsStateWithLifecycle()
+    val appUpdateDialogShown by appUpdateService.dialogShown.collectAsStateWithLifecycle()
     val availablePluginUpdate by pluginUpdateService.availableUpdate.collectAsStateWithLifecycle()
     val pluginPermissionReview by pluginUpdateService.permissionReview.collectAsStateWithLifecycle()
 
@@ -262,11 +263,12 @@ fun App(
                     }
                 }
                 content()
-                availableAppUpdate?.let { update ->
+                availableAppUpdate?.takeIf { appUpdateDialogShown }?.let { update ->
                     AppUpdateDialog(
                         update = update,
                         installState = appUpdateInstallState,
                         onDismiss = appUpdateService::dismissUpdate,
+                        onBackground = appUpdateService::continueInBackground,
                         onIgnore = appUpdateService::ignoreUpdate,
                         onUpdate = appUpdateService::update,
                         onOpenPage = appUpdateService::openReleasePage,

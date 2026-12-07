@@ -26,6 +26,9 @@ import org.spotube.spotube.core.deeplink.ExternalUriHandler
 import org.spotube.spotube.core.newpipe.NewPipeDownloader
 import org.spotube.spotube.core.paths.Paths
 import org.spotube.spotube.media.PlaybackService
+import org.spotube.spotube.modules.update.AppUpdateNotifications
+import org.spotube.spotube.modules.update.AppUpdateService
+import org.koin.core.context.GlobalContext
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.dialogs.init
 
@@ -40,6 +43,7 @@ class MainActivity : ComponentActivity() {
         startService(Intent(this, PlaybackService::class.java))
         
         intent?.dataString?.let(ExternalUriHandler::onNewUri)
+        showUpdateIfAsked(intent)
         setContent {
             App()
         }
@@ -48,5 +52,12 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.dataString?.let(ExternalUriHandler::onNewUri)
+        showUpdateIfAsked(intent)
+    }
+
+    /** Tapped the update download notification: bring the update dialog back. */
+    private fun showUpdateIfAsked(intent: Intent?) {
+        if (intent?.getBooleanExtra(AppUpdateNotifications.EXTRA_SHOW_UPDATE, false) != true) return
+        GlobalContext.getOrNull()?.getOrNull<AppUpdateService>()?.showDialog()
     }
 }

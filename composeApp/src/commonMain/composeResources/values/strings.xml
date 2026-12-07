@@ -750,6 +750,13 @@
     <string name="app_update_downloading_percent">Downloading the update… %1$s</string>
     <string name="app_update_installing">Installing… Confirm the installation if the system asks. NOVA may close to finish the update.</string>
     <string name="app_update_action_open_page">Open download page</string>
+    <string name="app_update_action_background">In background</string>
+    <string name="notification_update_channel_name">App updates</string>
+    <string name="notification_update_channel_description">Progress of NOVA update downloads</string>
+    <string name="notification_update_downloading">Downloading NOVA %1$s</string>
+    <string name="notification_update_ready">NOVA %1$s is ready</string>
+    <string name="notification_update_tap_to_install">Tap to install</string>
+    <string name="notification_update_failed">NOVA update failed</string>
     <string name="app_update_error_download">Couldn’t download the update. Check your connection and try again.</string>
     <string name="app_update_error_checksum">The downloaded update didn’t match its checksum and was deleted.</string>
     <string name="app_update_error_install">Couldn’t start the installer. You can download the update from the release page.</string>

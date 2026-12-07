@@ -30,9 +30,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import okio.FileSystem
@@ -124,12 +128,23 @@ class AppUpdateService(
     private val _installState = MutableStateFlow<AppUpdateInstallState>(AppUpdateInstallState.Idle)
     val installState: StateFlow<AppUpdateInstallState> = _installState.asStateFlow()
 
+    private val sentToBackground = MutableStateFlow(false)
+
+    /** Whether the update dialog is on screen; see [isAppUpdateDialogShown]. */
+    val dialogShown: StateFlow<Boolean> = combine(_availableUpdate, _installState, sentToBackground, ::isAppUpdateDialogShown)
+        .stateIn(scope, SharingStarted.Eagerly, false)
+
     private val _checkState = MutableStateFlow<AppUpdateCheckState>(AppUpdateCheckState.Idle)
     val checkState: StateFlow<AppUpdateCheckState> = _checkState.asStateFlow()
     private var checkJob: Job? = null
 
+    private val updatesDir get() = paths.getApplicationCacheDirPath().toPath() / "updates"
+
     init {
         scope.launch {
+            // A download cut short when the process died, or an installer that already ran: no longer needed.
+            runCatching { fileSystem.deleteRecursively(updatesDir) }
+                .onFailure { logger.w(it) { "Couldn't clear old update downloads" } }
             try {
                 // Read directly from DataStore so the check honors persisted preferences,
                 // rather than the repository StateFlow's default value during startup.
@@ -153,7 +168,10 @@ class AppUpdateService(
             _checkState.value = AppUpdateCheckState.Checking
             _checkState.value = try {
                 findUpdate(manual = true, ignoredTag = null)
-                    ?.let { AppUpdateCheckState.Available(it.tag) }
+                    ?.let {
+                        sentToBackground.value = false
+                        AppUpdateCheckState.Available(it.tag)
+                    }
                     ?: AppUpdateCheckState.UpToDate
             } catch (e: CancellationException) {
                 throw e
@@ -235,9 +253,11 @@ class AppUpdateService(
             return
         }
         if (installJob?.isActive == true) return
+        sentToBackground.value = false
         installJob = scope.launch {
             try {
                 _installState.value = AppUpdateInstallState.Downloading(null)
+                AppUpdatePlatform.onDownloadStarted()
                 val file = try {
                     downloadVerified(target)
                 } catch (e: CancellationException) {
@@ -259,6 +279,27 @@ class AppUpdateService(
                 logger.w(e) { "App update to ${update.tag} failed" }
                 _installState.value = AppUpdateInstallState.Failed(getString(Res.string.app_update_error_install))
             }
+        }
+    }
+
+    /** Hides the dialog while the download goes on; it comes back when the download ends. */
+    fun continueInBackground() {
+        if (_installState.value is AppUpdateInstallState.Downloading) sentToBackground.value = true
+    }
+
+    /** Brings the dialog back, e.g. from the download notification. */
+    fun showDialog() {
+        sentToBackground.value = false
+    }
+
+    /** Stops a running download but keeps the update on offer (the notification's Cancel). */
+    fun cancelDownload() {
+        if (_installState.value !is AppUpdateInstallState.Downloading) return
+        val job = installJob ?: return
+        scope.launch {
+            // Joined first so a last progress update from the download can't land after Idle.
+            job.cancelAndJoin()
+            _installState.value = AppUpdateInstallState.Idle
         }
     }
 
@@ -290,7 +331,7 @@ class AppUpdateService(
         val expected = AppUpdateAssets.checksumFor(sums, target.asset.name)
             ?: throw UpdateException(getString(Res.string.app_update_error_checksum))
 
-        val dir = paths.getApplicationCacheDirPath().toPath() / "updates"
+        val dir = updatesDir
         fileSystem.deleteRecursively(dir)
         fileSystem.createDirectories(dir)
         val file = dir / target.asset.name

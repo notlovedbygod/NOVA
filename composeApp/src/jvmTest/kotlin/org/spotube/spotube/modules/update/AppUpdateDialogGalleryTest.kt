@@ -48,7 +48,7 @@ class AppUpdateDialogGalleryTest {
                     theme, dark, File("build/update-dialog/$name-${if (dark) "dark" else "light"}.png"),
                     width = 420, height = 860) {
                     Box(Modifier.fillMaxSize().appBackground()) {
-                        AppUpdateDialog(update, state, {}, {}, {}, {}, {})
+                        AppUpdateDialog(update, state, {}, {}, {}, {}, {}, {})
                     }
                 }
             }

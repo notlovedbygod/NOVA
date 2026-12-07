@@ -22,7 +22,10 @@ import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.os.Build
 import android.util.Log
+import androidx.core.content.ContextCompat
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okio.FileSystem
 import okio.Path
@@ -68,6 +71,16 @@ internal actual object AppUpdatePlatform {
             throw e
         }
     }
+
+    actual fun onDownloadStarted() {
+        val context = GlobalContext.get().get<Context>()
+        try {
+            ContextCompat.startForegroundService(context, Intent(context, AppUpdateDownloadService::class.java))
+        } catch (e: Exception) {
+            // Only allowed while NOVA is in the foreground; the download still runs, without a notification.
+            Log.w("AppUpdate", "Couldn't start the download service", e)
+        }
+    }
 }
 
 /** Receives the install session's status and shows the system confirmation when Android asks for it. */
@@ -81,7 +94,19 @@ class AppUpdateInstallReceiver : BroadcastReceiver() {
                 } else {
                     intent.getParcelableExtra(Intent.EXTRA_INTENT)
                 }) ?: return
-                context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                if (isAppInForeground()) {
+                    context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                } else {
+                    // Android blocks activity starts from the background: let the user tap a notification instead.
+                    val pending = goAsync()
+                    CoroutineScope(Dispatchers.Default).launch {
+                        try {
+                            AppUpdateNotifications.postReadyToInstall(context, confirm)
+                        } finally {
+                            pending.finish()
+                        }
+                    }
+                }
             }
             PackageInstaller.STATUS_SUCCESS -> Unit // Android restarts NOVA's process with the new version.
             else -> {

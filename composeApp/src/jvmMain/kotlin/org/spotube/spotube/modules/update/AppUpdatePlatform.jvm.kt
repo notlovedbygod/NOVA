@@ -37,4 +37,6 @@ internal actual object AppUpdatePlatform {
             .waitFor()
         exitProcess(0)
     }
+
+    actual fun onDownloadStarted() = Unit // The desktop app keeps running with its window hidden or minimized.
 }

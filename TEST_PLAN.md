@@ -52,6 +52,9 @@ their variable is set, as upstream.
     "Update" shows download progress; Android asks to install and updates in place (data kept); Windows starts the
     setup and NOVA closes; a corrupted download is rejected ("didn't match its checksum"); no network → error with
     "Retry" / "Open download page"; iOS: AltStore/SideStore with the NOVA source offers the update.
+    Background download (Android): during the download tap "In background" (or Back), go to the home screen: the
+    notification shows progress; its Cancel stops the download; tapping it reopens the window; when done outside the
+    app a "Tap to install" notification opens the installer; with notifications denied the download still finishes.
 
 15. Collections: on a playing playlist / album page "Pause" pauses and "Play" resumes (no restart); same on a card's
     button. "+" shows "N tracks added to the queue" and the page of the added collection does not switch to "Pause"
