@@ -15,7 +15,7 @@ No DRM is touched, no Spotify stream is requested, and no subscription restricti
 | | |
 |---|---|
 | Commit | `3d1e83b74dce0ba8495f81c083d51d447d09c729` ("chore: bump version to 1.1.0", 2026-11-09) |
-| Plugin version | 1.1.0 upstream; NOVA build reports 1.1.1 so installs that have the 1.1.0 build upgrade silently (same permissions) |
+| Plugin version | 1.1.0 upstream; NOVA build reports 1.1.2 (patches 0001–0003) so installs that have an older build upgrade silently (same permissions) |
 | Plugin API | 0.1.0 — compatible with NOVA's host API 0.2.0 (same major; older minor is accepted by `PluginManager`'s compatibility rule) |
 | Capabilities | `network_requests`, `persistent_storage`, `webview` |
 | Cookie domains | `spotify.com` (exact host; enforced by Spotube's `CookieDomainPolicy`) |
@@ -26,6 +26,7 @@ No DRM is touched, no Spotify stream is requested, and no subscription restricti
 |---|---|
 | `0001-no-credential-logging.patch` | Upstream logs the `sp_dc` session cookie, the token URL (with a TOTP) and the User-Agent to the console on every token request. Plugin console output reaches the app log, so the cookie (a full account credential) would end up in log files. The three log lines are removed; behaviour is otherwise unchanged. |
 | `0002-tolerate-null-artist-biography.patch` | Opening an artist without a biography failed with `JsonDecodingException … biography.text` (Spotify sends `"text": null`). `ArtistBiography.text` is now nullable, and the GraphQL client's `Json` coerces nulls in fields that have defaults instead of failing the whole response. Also sets the plugin version to 1.1.1. |
+| `0003-refresh-expired-token-on-demand.patch` | Library and other screens failed with `401 Missing/invalid/expired access token` after the phone had been idle: the plugin renewed its token only on a timer, which a phone suspends in the background. Requests now renew the token first when it is about to expire, and retry once with a new token after a 401; one token request runs at a time (a shared `Deferred`; `Mutex.withLock` trips QuickJS's compiler). Plugin version 1.1.2. |
 
 ## How it is built
 ```bash

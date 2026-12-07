@@ -1,0 +1,192 @@
+diff --git a/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/SpotifyGQLBaseClient.kt b/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/SpotifyGQLBaseClient.kt
+index 5e8c31d..dbe8d61 100644
+--- a/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/SpotifyGQLBaseClient.kt
++++ b/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/SpotifyGQLBaseClient.kt
+@@ -19,6 +19,10 @@ package io.github.sonic_liberation.spotify_gql_client.gql
+ 
+ import org.spotube.plugin_interfaces.host_apis.HttpClientAPI
+ import org.spotube.plugin_interfaces.host_apis.HttpMethod
++import org.spotube.plugin_interfaces.host_apis.HttpResponse
++import kotlin.coroutines.cancellation.CancellationException
++import kotlin.time.Clock
++import kotlin.time.ExperimentalTime
+ import io.github.sonic_liberation.spotify_gql_client.services.UserAgents
+ import kotlinx.serialization.KSerializer
+ import kotlinx.serialization.descriptors.SerialDescriptor
+@@ -40,6 +44,17 @@ abstract class SpotifyGQLBaseClient(protected val client: HttpClientAPI) {
+         const val SPOTIFY_GQL_ENDPOINT = "https://api-partner.spotify.com/pathfinder/v2/query"
+         const val SPOTIFY_REST_ENDPOINT = "https://spclient.wg.spotify.com"
+         var credentials: CredentialsFromCookieResult? = null
++
++        /**
++         * NOVA: set by the plugin core. Gets a new access token (one at a time). Called with null when the token is
++         * about to expire, or with the token Spotify just rejected (401), so a token someone else already replaced
++         * isn't refreshed twice. The timer in the core can't be relied on alone: a phone suspends it in the
++         * background, and the first request after waking would fail with "Missing/invalid/expired access token".
++         */
++        var tokenRefresher: (suspend (rejectedToken: String?) -> Unit)? = null
++
++        /** Refresh before a request when the token has less than this left. */
++        const val TOKEN_REFRESH_MARGIN_MILLIS = 60_000L
+         fun getDefaultHeaders() = mapOf(
+             "Content-Type" to "application/json",
+             "Accept" to "application/json",
+@@ -165,11 +180,46 @@ abstract class SpotifyGQLBaseClient(protected val client: HttpClientAPI) {
+     protected fun mergeHeaders(requestHeaders: Map<String, String>? = null): Map<String, String> =
+         getDefaultHeaders() + (requestHeaders ?: emptyMap())
+ 
++    /**
++     * NOVA: sends a request with a token that is not about to expire, and retries once with a new token when Spotify
++     * answers 401. A failed refresh is swallowed: the original answer then reaches the caller as before.
++     */
++    @OptIn(ExperimentalTime::class)
++    @PublishedApi
++    internal suspend fun send(
++        method: HttpMethod,
++        url: String,
++        requestHeaders: Map<String, String>?,
++        body: String?,
++    ): HttpResponse {
++        val expiration = credentials?.expiration
++        if (expiration != null && expiration - Clock.System.now().toEpochMilliseconds() <= TOKEN_REFRESH_MARGIN_MILLIS) {
++            refreshToken(rejectedToken = null)
++        }
++        val sentToken = credentials?.accessToken
++        val res = client.request(method, url, mergeHeaders(requestHeaders), body)
++        if (res.statusCode != 401 || sentToken == null) return res
++        val refreshed = refreshToken(rejectedToken = sentToken)
++        if (!refreshed) return res
++        return client.request(method, url, mergeHeaders(requestHeaders), body)
++    }
++
++    // Plain statements on purpose: QuickJS (Zipline's bytecode compiler) rejects some try/catch expressions inside
++    // the coroutine state machine Kotlin/JS generates ("unconsistent stack size").
++    private suspend fun refreshToken(rejectedToken: String?): Boolean {
++        val refresher = tokenRefresher ?: return false
++        val result = runCatching { refresher(rejectedToken) }
++        val error = result.exceptionOrNull() ?: return true
++        if (error is CancellationException) throw error
++        println("[SpotifyGQLBaseClient] Token refresh failed: ${error.message}")
++        return false
++    }
++
+     protected suspend inline fun <reified T> get(
+         url: String,
+         requestHeaders: Map<String, String>? = null,
+     ): T? {
+-        val res = client.request(HttpMethod.Get, url, mergeHeaders(requestHeaders), null)
++        val res = send(HttpMethod.Get, url, requestHeaders, null)
+         if (res.statusCode >= 400) {
+             throw Exception("Spotify GQL request failed with status code ${res.statusCode} and body ${res.body}")
+         }
+@@ -188,7 +238,7 @@ abstract class SpotifyGQLBaseClient(protected val client: HttpClientAPI) {
+     ): T? {
+         val bodyJson = json.encodeToString(body)
+ 
+-        val res = client.request(HttpMethod.Post, url, mergeHeaders(requestHeaders), bodyJson)
++        val res = send(HttpMethod.Post, url, requestHeaders, bodyJson)
+         if (res.statusCode >= 400) {
+             throw Exception("Spotify GQL request failed with status code ${res.statusCode} and body ${res.body}")
+         }
+@@ -207,7 +257,7 @@ abstract class SpotifyGQLBaseClient(protected val client: HttpClientAPI) {
+     ): T? {
+         val bodyJson = json.encodeToString(body)
+ 
+-        val res = client.request(HttpMethod.Put, url, mergeHeaders(requestHeaders), bodyJson)
++        val res = send(HttpMethod.Put, url, requestHeaders, bodyJson)
+         if (res.statusCode >= 400) {
+             throw Exception("Spotify GQL request failed with status code ${res.statusCode} and body ${res.body}")
+         }
+@@ -226,7 +276,7 @@ abstract class SpotifyGQLBaseClient(protected val client: HttpClientAPI) {
+         body: B,
+     ): T? {
+         val bodyJson = json.encodeToString(body)
+-        val res = client.request(HttpMethod.Delete, url, mergeHeaders(requestHeaders), bodyJson)
++        val res = send(HttpMethod.Delete, url, requestHeaders, bodyJson)
+         if (res.statusCode >= 400) {
+             throw Exception("Spotify GQL request failed with status code ${res.statusCode} and body ${res.body}")
+         }
+diff --git a/spotube_plugin_spotify/build.gradle.kts b/spotube_plugin_spotify/build.gradle.kts
+index 549aba5..ae73a19 100644
+--- a/spotube_plugin_spotify/build.gradle.kts
++++ b/spotube_plugin_spotify/build.gradle.kts
+@@ -35,7 +35,7 @@ plugins {
+ 
+ spotubePlugin {
+     name = "Spotify"
+-    version = "1.1.1" // NOVA: 1.1.0 + patches; a higher version lets existing installs upgrade silently
++    version = "1.1.2" // NOVA: 1.1.0 + patches; a higher version lets existing installs upgrade silently
+     apiVersion = "0.1.0"
+     description = "Spotify plugin for Spotube metadata fetching"
+     author = "Sonic Liberation"
+diff --git a/spotube_plugin_spotify/src/jsMain/kotlin/io/github/sonic_liberation/spotube_plugin_spotify/core/RealCoreAPI.kt b/spotube_plugin_spotify/src/jsMain/kotlin/io/github/sonic_liberation/spotube_plugin_spotify/core/RealCoreAPI.kt
+index 99269ce..c792aa4 100644
+--- a/spotube_plugin_spotify/src/jsMain/kotlin/io/github/sonic_liberation/spotube_plugin_spotify/core/RealCoreAPI.kt
++++ b/spotube_plugin_spotify/src/jsMain/kotlin/io/github/sonic_liberation/spotube_plugin_spotify/core/RealCoreAPI.kt
+@@ -50,6 +50,9 @@ import net.swiftzer.semver.SemVer
+ import kotlin.js.Date
+ import kotlin.random.Random
+ import kotlin.time.Clock
++import kotlinx.coroutines.Deferred
++import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.async
+ 
+ 
+ private val json = Json { ignoreUnknownKeys = true }
+@@ -62,6 +65,12 @@ class RealCoreAPI(
+ ) : CoreAPI {
+     private val scope = CoroutineScope(Dispatchers.Main)
+     private var refreshJob: Job? = null
++    // NOVA: one token request at a time, whether it comes from the timer or from a request that found the token
++    // expired / rejected (SpotifyGQLBaseClient.tokenRefresher): later callers await the running one. Its own
++    // supervisor scope, so a failed refresh reaches the awaiting caller instead of cancelling the plugin's scope.
++    // (A Mutex.withLock here trips QuickJS's bytecode compiler: "unconsistent stack size".)
++    private val refreshScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
++    private var refreshInFlight: Deferred<Unit>? = null
+     private var client = SpotrClient(httpClient) {
+         serializer = JsonContentSerializer(json)
+     }
+@@ -104,6 +113,7 @@ class RealCoreAPI(
+     override val loggedInFlow = loggedInStateFlow.asStateFlow()
+ 
+     init {
++        SpotifyGQLBaseClient.tokenRefresher = { rejectedToken -> refreshOnDemand(rejectedToken) }
+         scope.launch {
+             restoreSession()
+             scheduleForRefresh()
+@@ -130,6 +140,26 @@ class RealCoreAPI(
+         loggedInStateFlow.value = true
+     }
+ 
++    /**
++     * NOVA: refreshes the token for a request. [rejectedToken] null: only if it expires within the margin; otherwise
++     * only if the current token is still the rejected one (another request may have refreshed it meanwhile).
++     */
++    private suspend fun refreshOnDemand(rejectedToken: String?) {
++        val current = SpotifyGQLBaseClient.credentials ?: return
++        val now = Clock.System.now().toEpochMilliseconds()
++        if (rejectedToken == null && current.expiration - now > REFRESH_MARGIN_MILLIS) return
++        if (rejectedToken != null && current.accessToken != rejectedToken) return
++        refreshShared(current.cookies)
++        // The timer was counting down to the old expiry; start it again from the new one.
++        scheduleForRefresh()
++    }
++
++    private suspend fun refreshShared(cookies: List<Cookie>) {
++        val running = refreshInFlight?.takeIf { it.isActive }
++            ?: refreshScope.async { storeSession(credentialsFromCookie(cookies)) }.also { refreshInFlight = it }
++        running.await()
++    }
++
+     private suspend fun storeSession(
+         credentials: CredentialsFromCookieResult
+     ) {
+@@ -163,7 +193,7 @@ class RealCoreAPI(
+             delay(timeMillis = delayMillis)
+ 
+             try {
+-                storeSession(credentialsFromCookie(cookies))
++                refreshShared(cookies)
+             } catch (e: Throwable) {
+                 // Don't let a transient failure kill the refresh chain; back off and retry later
+                 // instead of recursing immediately, which would otherwise busy-loop on errors.

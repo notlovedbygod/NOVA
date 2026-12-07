@@ -1,11 +1,25 @@
-# NOVA 1.0.7
+# NOVA 1.0.8
 
 <!-- nova-summary
-en: Settings on phones are now a short list of sections; each opens as its own page
-en: The seek bar no longer gets stuck when a track ends on its own and the next one starts
-ru: Настройки на телефоне теперь короткий список разделов; каждый открывается отдельной страницей
-ru: Полоса перемотки больше не «залипает», когда трек закончился сам и начался следующий
+en: Spotify no longer fails with "expired access token" after the phone was idle
+ru: Spotify больше не выдаёт ошибку «expired access token» после простоя телефона
 -->
+
+<details>
+<summary><b>NOVA 1.0.8</b></summary>
+
+* **Spotify after idle.** The Library and other screens could fail with `401 Missing/invalid/expired access token`
+  after the phone had been idle or NOVA was in the background: the Spotify plugin renewed its sign-in token only on a
+  timer, which the phone pauses. It now renews the token before a request when it is about to expire, and retries
+  once with a new token if Spotify rejects it. Bundled Spotify plugin 1.1.2 (installed automatically over 1.1.1).
+  If the error stays after this update, sign out of Spotify in Settings → Plugins and sign in again: then the
+  Spotify session itself has expired.
+
+| File | SHA-256 |
+|---|---|
+| Bundled `spotify.smplug` (plugin 1.1.0 + NOVA patches 0001–0003, packaged as 1.1.2) | `9a81fea8cb4f3b05fad5d631812c333ac3708fdebcd564530816a1ff39d51800` |
+
+</details>
 
 <details>
 <summary><b>NOVA 1.0.7</b></summary>

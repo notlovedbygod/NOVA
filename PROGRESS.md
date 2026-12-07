@@ -39,3 +39,4 @@
 * 2026-12-06 — 1.0.4: bundled Spotify plugin updates only with NOVA; English and Russian only; docs refreshed.
 * 2026-12-06 — download page (`site/`, GitHub Pages via `.github/workflows/site.yml`): dark, real SVG platform logos, QR for Android, AltStore/SideStore links, data baked from the latest release.
 * 2026-12-06 — 1.0.5: customizable Android widgets (Mini/Square/Now playing/Cover, size-based layouts, per-widget settings screen); collection Pause fixed; queue notices; card "…" menu with Remove from library.
+* 2026-12-07 — Owner report: Library failed with Spotify `401 … expired access token` after idle. Plugin patch 0003 (renew on demand + retry once on 401), plugin 1.1.2; NOVA 1.0.8.

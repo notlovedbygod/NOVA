@@ -35,7 +35,7 @@ was semi-transparent and let the white base layer through. Fixed (opaque tint); 
 |---|---|
 | Upstream `assembleStableDebug` | Passed, 10 min 51 s (cold), APK 219,567,610 B |
 | NOVA `assembleStableDebug` | Passed, 1 min 48 s (warm caches from the upstream build), APK 220,361,759 B, `io.github.notlovedbygod.nova` 1.0.0 (1), contains `files/plugins/spotify.smplug` |
-| Spotify plugin `packageProductionPlugin` (patches 0001–0002, version 1.1.1) | Passed, 52 s, 905,410 B, SHA-256 `d86c27a0…ff67c28a` |
+| Spotify plugin `packageProductionPlugin` (patches 0001–0003, version 1.1.2) | Passed, 907,742 B, SHA-256 `9a81fea8…ff39d51800` (built through a Maven Central mirror) |
 | Android release APK/AAB, Windows installer | CI only — see "CI" below |
 
 ## CI (`.github/workflows/nova-release.yml`)

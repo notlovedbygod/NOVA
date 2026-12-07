@@ -26,7 +26,7 @@ their variable is set, as upstream.
 
 ## 3. Manual checklist (device / desktop)
 1. Fresh install: app name NOVA, NOVA icon, NOVA theme (dark by default on a dark system).
-2. Settings → Plugins: Spotify listed, version 1.1.1, selected for metadata; NewPipe selected for audio.
+2. Settings → Plugins: Spotify listed, version 1.1.2, selected for metadata; NewPipe selected for audio.
 3. Sign in to Spotify through the WebView; Home loads sections; search returns tracks/albums/artists/playlists.
    Open an artist that has no biography (fixed crash: `biography.text` null).
 4. Open an album, artist and playlist; play a track (audio via NewPipe); queue, seek, next/previous, shuffle, repeat.
