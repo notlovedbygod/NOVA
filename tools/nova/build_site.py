@@ -79,7 +79,7 @@ def page_values(repo: str, release: dict) -> dict:
         "site_url": f"https://{owner.lower()}.github.io/{name}/",
         "version": release["tag_name"],
         "release_url": release["html_url"],
-        "date_iso": published.date().isoformat(),
+        "date_iso": published.isoformat(),  # full timestamp: the page shows it in the visitor's time zone
         "date_ru": f"{published.day} {RU_MONTHS[published.month - 1]} {published.year}",
         "altstore_source_enc": urllib.parse.quote(
             f"https://github.com/{repo}/releases/latest/download/{ALTSTORE_SOURCE}", safe=""),
