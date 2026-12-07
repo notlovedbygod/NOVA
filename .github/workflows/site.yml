@@ -40,7 +40,7 @@ jobs:
         run: |
           pip install qrcode==8.2
           python3 tools/nova/build_site.py "${{ github.repository }}" _site
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - id: deployment
