@@ -116,6 +116,16 @@
     <string name="settings_section_updates">Обновления</string>
     <string name="settings_section_support">Поддержка</string>
     <string name="settings_section_about">О приложении</string>
+    <string name="settings_tab_subtitle_plugins">Источники метаданных и звука</string>
+    <string name="settings_tab_subtitle_language_region">Язык приложения и регион</string>
+    <string name="settings_tab_subtitle_appearance">Тема, цвета, светлая и тёмная</string>
+    <string name="settings_tab_subtitle_playback">Качество потока, очередь, чёрный список</string>
+    <string name="settings_tab_subtitle_jam">Слушать вместе, сервер комнат</string>
+    <string name="settings_tab_subtitle_caching">Кеш и память</string>
+    <string name="settings_tab_subtitle_downloads">Формат, качество и папка</string>
+    <string name="settings_tab_subtitle_desktop">Окно и значок в трее</string>
+    <string name="settings_tab_subtitle_support">Напоминания и донаты</string>
+    <string name="settings_tab_subtitle_about">Версия и обновления</string>
 
     <string name="common_close">Закрыть</string>
     <string name="common_save">Сохранить</string>

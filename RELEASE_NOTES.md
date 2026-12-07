@@ -1,9 +1,19 @@
-# NOVA 1.0.6
+# NOVA 1.0.7
 
 <!-- nova-summary
-en: Fixed: "Check for updates" no longer says you're up to date when GitHub couldn't be reached
-ru: Исправлено: «Проверить обновления» больше не пишет «последняя версия», когда GitHub не ответил
+en: Settings on phones are now a short list of sections; each opens as its own page
+ru: Настройки на телефоне теперь короткий список разделов; каждый открывается отдельной страницей
 -->
+
+<details>
+<summary><b>NOVA 1.0.7</b></summary>
+
+* **Settings split into sections.** On phones the long settings list is now a short list of sections (Plugins,
+  Language and Region, Appearance, Playback, Group Jam, Caching, Downloads, Support, About) with an icon and a
+  one-line summary each. A section opens as its own page with a back button; the system back gesture returns to the
+  list. Plugins and Group Jam open their own screens as before. Large screens keep the sidebar.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.0.6</b></summary>

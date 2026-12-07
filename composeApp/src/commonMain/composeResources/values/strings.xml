@@ -229,6 +229,16 @@
     <string name="settings_section_updates">Updates</string>
     <string name="settings_section_support">Support</string>
     <string name="settings_section_about">About</string>
+    <string name="settings_tab_subtitle_plugins">Metadata and audio sources</string>
+    <string name="settings_tab_subtitle_language_region">App language and region</string>
+    <string name="settings_tab_subtitle_appearance">Theme, colors, light and dark</string>
+    <string name="settings_tab_subtitle_playback">Streaming quality, queue, blacklist</string>
+    <string name="settings_tab_subtitle_jam">Listen together, room server</string>
+    <string name="settings_tab_subtitle_caching">Offline cache and storage</string>
+    <string name="settings_tab_subtitle_downloads">Format, quality and folder</string>
+    <string name="settings_tab_subtitle_desktop">Window and tray behavior</string>
+    <string name="settings_tab_subtitle_support">Reminders and donations</string>
+    <string name="settings_tab_subtitle_about">Version and updates</string>
 
     <string name="common_close">Close</string>
     <string name="common_save">Save</string>

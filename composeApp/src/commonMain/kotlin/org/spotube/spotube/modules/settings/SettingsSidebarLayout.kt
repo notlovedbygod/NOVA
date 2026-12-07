@@ -92,20 +92,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
-import spotube.composeapp.generated.resources.Res
-import spotube.composeapp.generated.resources.common_close
-import spotube.composeapp.generated.resources.settings_blacklist_title
-import spotube.composeapp.generated.resources.settings_screen_title
-import spotube.composeapp.generated.resources.settings_section_about
-import spotube.composeapp.generated.resources.settings_section_appearance
-import spotube.composeapp.generated.resources.settings_section_caching
-import spotube.composeapp.generated.resources.settings_section_desktop
-import spotube.composeapp.generated.resources.settings_section_downloads
-import spotube.composeapp.generated.resources.settings_section_jam
-import spotube.composeapp.generated.resources.settings_section_language_region
-import spotube.composeapp.generated.resources.settings_section_playback
-import spotube.composeapp.generated.resources.settings_section_plugins
-import spotube.composeapp.generated.resources.settings_section_support
+import spotube.composeapp.generated.resources.*
 
 private val SettingsSidebarWidth = 236.dp
 
@@ -117,18 +104,19 @@ private val SettingsSidebarWidth = 236.dp
  */
 internal enum class SettingsTab(
     val titleRes: StringResource,
-    val icon: ImageVector) {
-    Plugins(Res.string.settings_section_plugins, Iconsax.IconsaxBoxAdd),
-    LanguageRegion(Res.string.settings_section_language_region, Iconsax.IconsaxLanguageSquare),
-    Appearance(Res.string.settings_section_appearance, Iconsax.IconsaxColorSwatch),
-    Playback(Res.string.settings_section_playback, Iconsax.IconsaxMusicPlay),
-    Blacklist(Res.string.settings_blacklist_title, Iconsax.IconsaxForbidden),
-    GroupJam(Res.string.settings_section_jam, Iconsax.IconsaxSoundTwotone),
-    Caching(Res.string.settings_section_caching, Iconsax.IconsaxDocumentDownload),
-    Downloads(Res.string.settings_section_downloads, Iconsax.IconsaxDirectboxReceive),
-    Desktop(Res.string.settings_section_desktop, Iconsax.IconsaxImportArrow2),
-    Support(Res.string.settings_section_support, Iconsax.IconsaxHeart2),
-    About(Res.string.settings_section_about, Iconsax.IconsaxInformation),
+    val icon: ImageVector,
+    val subtitleRes: StringResource) {
+    Plugins(Res.string.settings_section_plugins, Iconsax.IconsaxBoxAdd, Res.string.settings_tab_subtitle_plugins),
+    LanguageRegion(Res.string.settings_section_language_region, Iconsax.IconsaxLanguageSquare, Res.string.settings_tab_subtitle_language_region),
+    Appearance(Res.string.settings_section_appearance, Iconsax.IconsaxColorSwatch, Res.string.settings_tab_subtitle_appearance),
+    Playback(Res.string.settings_section_playback, Iconsax.IconsaxMusicPlay, Res.string.settings_tab_subtitle_playback),
+    Blacklist(Res.string.settings_blacklist_title, Iconsax.IconsaxForbidden, Res.string.settings_tab_subtitle_playback),
+    GroupJam(Res.string.settings_section_jam, Iconsax.IconsaxSoundTwotone, Res.string.settings_tab_subtitle_jam),
+    Caching(Res.string.settings_section_caching, Iconsax.IconsaxDocumentDownload, Res.string.settings_tab_subtitle_caching),
+    Downloads(Res.string.settings_section_downloads, Iconsax.IconsaxDirectboxReceive, Res.string.settings_tab_subtitle_downloads),
+    Desktop(Res.string.settings_section_desktop, Iconsax.IconsaxImportArrow2, Res.string.settings_tab_subtitle_desktop),
+    Support(Res.string.settings_section_support, Iconsax.IconsaxHeart2, Res.string.settings_tab_subtitle_support),
+    About(Res.string.settings_section_about, Iconsax.IconsaxInformation, Res.string.settings_tab_subtitle_about),
 }
 
 /**
@@ -263,7 +251,7 @@ private fun SettingsSidebar(
 }
 
 @Composable
-private fun SettingsTabContent(
+internal fun SettingsTabContent(
     tab: SettingsTab,
     settings: UserSettings?,
     settingsViewModel: SettingsViewModel,

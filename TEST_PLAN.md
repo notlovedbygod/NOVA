@@ -57,6 +57,9 @@ their variable is set, as upstream.
     button. "+" shows "N tracks added to the queue" and the page of the added collection does not switch to "Pause"
     while another track plays. A card's "…" menu: Play next, Add to queue, and for saved items Remove from library
     (the card disappears from the Library tab, a notice confirms).
+16. Settings (phone): the list shows the sections with a summary; each opens as a page with a back button; the system
+    back gesture returns to the list (and a second back leaves Settings); Plugins and Group Jam open their own screens;
+    rotating the phone inside a section keeps it open.
 
 Items 3–6 need a Spotify account; 9–10 and 12 need a device / Windows machine. Neither was available in the environment
 that produced this fork (see TEST_RESULTS.md).
