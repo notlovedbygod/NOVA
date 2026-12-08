@@ -29,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
 import org.spotube.spotube.modules.settings.sections.ThemeModeCard
 import org.spotube.spotube.modules.settings.sections.HomeSectionsSettingRow
+import org.spotube.spotube.modules.settings.sections.PlayerBackgroundSettingRow
 import org.spotube.spotube.modules.settings.sections.settingsSectionCard
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -62,7 +63,10 @@ fun ThemeSettingsScreen() {
             ) {
                 settings?.let { current ->
                     item { SettingsSectionLabel(Res.string.settings_theme_title) }
-                    settingsSectionCard(items = listOf({ ThemeModeCard(current, settingsViewModel) }, { HomeSectionsSettingRow() }))
+                    settingsSectionCard(items = listOf(
+                        { ThemeModeCard(current, settingsViewModel) },
+                        { HomeSectionsSettingRow() },
+                        { PlayerBackgroundSettingRow(current, settingsViewModel) }))
                 }
                 item { ThemesPanel() }
             }

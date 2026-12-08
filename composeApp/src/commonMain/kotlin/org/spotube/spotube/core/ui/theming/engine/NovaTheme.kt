@@ -309,7 +309,8 @@ internal const val NOVA_OVERRIDES_JSON = """
 
     "expandedPlayer": {
       "variants": {
-        "artwork": { "base": { "shape": "{vars.rXl}", "background": "{vars.muted}" } },
+        "root": { "base": { "contentPadding": [24, 0] } },
+        "artwork": { "base": { "shape": "{vars.rXl}", "background": "{vars.muted}", "widthFraction": 1, "padding": [0, 16] } },
         "info": { "base": { "titleStyle": { "fontSize": 22, "fontWeight": 700 } } },
         "transport": { "base": { "activeTint": "{vars.primary}", "inactiveTint": "{vars.mutedFg}" } },
         "lyrics": { "base": { "shadowElevation": 0 } }

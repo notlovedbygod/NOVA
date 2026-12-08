@@ -454,6 +454,9 @@
     <string name="discord_download_button">Download NOVA</string>
     <string name="settings_home_sections_title">Home screen</string>
     <string name="settings_home_sections_subtitle">Order, hide or bring back Home sections</string>
+    <string name="settings_player_background_title">Now playing background</string>
+    <string name="settings_player_background_plain">Plain</string>
+    <string name="settings_player_background_cover">Cover colors</string>
     <string name="home_sections_carousel">Featured carousel</string>
     <string name="home_sections_genres">Categories</string>
     <string name="home_sections_shown">Shown</string>

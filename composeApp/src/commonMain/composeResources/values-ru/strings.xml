@@ -262,6 +262,9 @@
     <string name="discord_download_button">Скачать NOVA</string>
     <string name="settings_home_sections_title">Главный экран</string>
     <string name="settings_home_sections_subtitle">Порядок разделов Главной: переставить, скрыть, вернуть</string>
+    <string name="settings_player_background_title">Фон экрана «Сейчас играет»</string>
+    <string name="settings_player_background_plain">Обычный</string>
+    <string name="settings_player_background_cover">Цвета обложки</string>
     <string name="home_sections_carousel">Карусель вверху</string>
     <string name="home_sections_genres">Категории</string>
     <string name="home_sections_shown">Показаны</string>

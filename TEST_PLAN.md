@@ -89,3 +89,10 @@ that produced this fork (see TEST_RESULTS.md).
 22. Discord (Windows): with Settings → Desktop → Discord Rich Presence on, play a track; seen from another Discord
     account, the "Listening to NOVA" status has a "Download NOVA" button (Russian UI: "Скачать NOVA") that opens
     https://notlovedbygod.github.io/NOVA/. Your own client doesn't show your buttons (Discord's rule).
+23. Phone "Now playing": the player fills the screen with no empty area at the bottom (also on a small phone); the
+    queue icon at the top opens the queue; swiping down from the top still closes the player. With a track that has
+    synced lyrics, scrolling down shows them following the song, tapping a line jumps there, the corner icon opens
+    them full screen; with plain lyrics the text is shown; without lyrics nothing scrolls. A local file doesn't show
+    the previous track's lyrics.
+24. Settings → Appearance → Now playing background → "Cover colors": the player and the lyrics card take the cover's
+    color and change with the next track; "Plain" brings back the app background.

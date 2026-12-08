@@ -23,29 +23,19 @@ import org.spotube.spotube.core.ui.theming.AppIcon
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 
 import org.spotube.spotube.core.ui.theming.AppTheme
 import org.spotube.spotube.core.ui.theming.engine.AppComponents
@@ -53,41 +43,29 @@ import org.spotube.spotube.core.ui.theming.engine.AppState
 import org.spotube.spotube.core.ui.theming.engine.PlayersSlots
 import org.spotube.millennium.composables.MillenniumSnackbarHost
 import org.spotube.millennium.composables.MillenniumSnackbarHostState
-import org.spotube.millennium.composables.MillenniumIconButton
 import org.spotube.millennium.composables.MillenniumIconButtonStyle
 import org.spotube.millennium.composables.MillenniumModalBottomSheet
 import org.spotube.millennium.composables.MillenniumCard
-import org.spotube.millennium.composables.MillenniumSlider
-import org.spotube.millennium.theme.MillenniumTheme
-import org.spotube.millennium.theme.millenniumSurface
 import com.composeunstyled.SheetDetent
 import com.composeunstyled.rememberModalBottomSheetState
 
 import com.composeunstyled.Text
-import com.composeunstyled.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.compose.AsyncImage
 import org.spotube.spotube.core.audioplayer.AudioPlayerInterface
 import org.spotube.spotube.core.audioplayer.AudioPlayerQueue
-import org.spotube.spotube.core.audioplayer.LoopState
 import org.spotube.spotube.core.audioplayer.QueueEntry
 import org.spotube.spotube.core.jam.JamRole
 import org.spotube.spotube.core.jam.JamRoomService
@@ -98,27 +76,15 @@ import org.spotube.spotube.modules.downloads.DownloadProgressIcon
 import org.spotube.spotube.modules.downloads.DownloadStatus
 import org.spotube.spotube.modules.downloads.DownloadsViewModel
 import org.spotube.spotube.modules.lyrics.LyricsViewModel
-import org.spotube.spotube.modules.lyrics.SyncedLyricsList
 import org.spotube.spotube.modules.saved_tracks.SAVED_TRACKS_COLLECTION_ID
 import org.spotube.spotube.modules.saved_tracks.SavedTracksViewModel
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.Iconsax3DotsMore
-import org.spotube.spotube.resources.iconsax.IconsaxArrowDown4
-import org.spotube.spotube.resources.iconsax.IconsaxArrowSquareUp
 import org.spotube.spotube.resources.iconsax.IconsaxCd
 import org.spotube.spotube.resources.iconsax.IconsaxCheckCircle
 import org.spotube.spotube.resources.iconsax.IconsaxCloseSquare
 import org.spotube.spotube.resources.iconsax.IconsaxDirectboxReceive
-import org.spotube.spotube.resources.iconsax.IconsaxMusicFilter
-import org.spotube.spotube.resources.iconsax.IconsaxNext
-import org.spotube.spotube.resources.iconsax.IconsaxPause
-import org.spotube.spotube.resources.iconsax.IconsaxPlay
-import org.spotube.spotube.resources.iconsax.IconsaxPrevious
 import org.spotube.spotube.resources.iconsax.IconsaxRefreshRight
-import org.spotube.spotube.resources.iconsax.IconsaxRepeatMusic
-import org.spotube.spotube.resources.iconsax.IconsaxRepeateMusic
-import org.spotube.spotube.resources.iconsax.IconsaxRepeateOne
-import org.spotube.spotube.resources.iconsax.IconsaxShuffle
 import org.spotube.spotube.resources.iconsax.InconsaxClock
 import org.spotube.spotube.resources.iconsax.SwapHorizontal2
 import kotlinx.coroutines.flow.map
@@ -136,8 +102,6 @@ import spotube.composeapp.generated.resources.downloads_status_failed
 import spotube.composeapp.generated.resources.downloads_status_failed_error
 import spotube.composeapp.generated.resources.downloads_status_queued
 import spotube.composeapp.generated.resources.player_alternative_source
-import spotube.composeapp.generated.resources.player_collapse_content_description
-import spotube.composeapp.generated.resources.player_disable_shuffle_content_description
 import spotube.composeapp.generated.resources.player_download
 import spotube.composeapp.generated.resources.player_download_already_downloaded
 import spotube.composeapp.generated.resources.player_download_completed
@@ -145,24 +109,9 @@ import spotube.composeapp.generated.resources.player_download_in_progress
 import spotube.composeapp.generated.resources.player_download_retrying
 import spotube.composeapp.generated.resources.player_download_started
 import spotube.composeapp.generated.resources.player_download_status_downloaded
-import spotube.composeapp.generated.resources.player_download_status_downloading
-import spotube.composeapp.generated.resources.player_enable_shuffle_content_description
-import spotube.composeapp.generated.resources.player_expand_lyrics_content_description
 import spotube.composeapp.generated.resources.player_go_to_album
-import spotube.composeapp.generated.resources.player_loop_mode_all
-import spotube.composeapp.generated.resources.player_loop_mode_none
-import spotube.composeapp.generated.resources.player_loop_mode_one
-import spotube.composeapp.generated.resources.player_lyrics
-import spotube.composeapp.generated.resources.player_next_content_description
-import spotube.composeapp.generated.resources.player_now_playing
-import spotube.composeapp.generated.resources.player_options_content_description
-import spotube.composeapp.generated.resources.player_pause_content_description
-import spotube.composeapp.generated.resources.player_play_content_description
-import spotube.composeapp.generated.resources.player_previous_content_description
-import spotube.composeapp.generated.resources.player_seek_label
 import spotube.composeapp.generated.resources.player_sleep_timer
 import spotube.composeapp.generated.resources.player_track_details
-import spotube.composeapp.generated.resources.queue_title
 
 // The expanded player on small screens
 // on the top left it has a angle/chevron down that can be used to collapse the player back to the
@@ -222,10 +171,10 @@ fun AppExpandedPlayer(
     }
     val albumArtModifier =
         rememberSharedAlbumArtModifier(sharedTransitionScope, animatedVisibilityScope)
-    val coverModel = playerUiState.coverModel
-    // A new track drops any half-finished drag, so the bar never keeps the previous track's position.
-    var isSeeking by remember(playerUiState.currentQueueEntry) { mutableStateOf(false) }
-    var seekProgress by remember(playerUiState.currentQueueEntry) { mutableFloatStateOf(0f) }
+    val expandedPlayerViewModel: ExpandedPlayerViewModel = koinViewModel()
+    val expandedPlayerUiState by expandedPlayerViewModel.uiState.collectAsStateWithLifecycle()
+    val lyricsViewModel: LyricsViewModel = koinViewModel()
+    val lyricsUiState by lyricsViewModel.uiState.collectAsStateWithLifecycle()
     val moreOptionsSheetState = rememberModalBottomSheetState(
         initialDetent = SheetDetent.FullyExpanded
     )
@@ -263,17 +212,10 @@ fun AppExpandedPlayer(
         scope.launch { audioPlayer.loop(playerUiState.loopState.next()) }
     }
 
-    fun onSeekFinished() {
+    fun onSeek(progress: Float) {
         val durationMillis = playerUiState.seekDuration.inWholeMilliseconds
         if (durationMillis <= 0L) return
-        scope.launch {
-            audioPlayer.seekTo(
-                (durationMillis * seekProgress.coerceIn(
-                    0f,
-                    1f
-                )).toLong().milliseconds
-            )
-        }
+        scope.launch { audioPlayer.seekTo((durationMillis * progress.coerceIn(0f, 1f)).toLong().milliseconds) }
     }
 
     LaunchedEffect(moreOptionsSheetState.bottomSheetState.currentDetent) {
@@ -417,212 +359,37 @@ fun AppExpandedPlayer(
             }
         }
 
-        val root = AppComponents.slot(PlayersSlots.ExpandedPlayerRoot)[AppState.Default]
-        val art = AppComponents.slot(PlayersSlots.ExpandedPlayerArtwork)[AppState.Default]
-        val info = AppComponents.slot(PlayersSlots.ExpandedPlayerInfo)[AppState.Default]
-        val transport = AppComponents.slot(PlayersSlots.ExpandedPlayerTransport)[AppState.Default]
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing)
-                .verticalScroll(rememberScrollState())
-                .padding(root.contentPadding),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Spacer(modifier = Modifier.height(root.topSpacing))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                MillenniumIconButton(
-                    onClick = onCollapse,
-                    style = MillenniumIconButtonStyle.Quiet
-                ) {
-                    AppIcon(
-                        Iconsax.IconsaxArrowDown4,
-                        contentDescription = stringResource(Res.string.player_collapse_content_description)
-                    )
-                }
-                Text(
-                    text = stringResource(Res.string.player_now_playing),
-                    style = root.headerStyle,
-                    modifier = Modifier.weight(1f),
-                    textAlign = TextAlign.Center,
-                    maxLines = 1
-                )
-                MillenniumIconButton(
-                    onClick = playerOptionsViewModel::showMoreOptionsSheet,
-                    style = MillenniumIconButtonStyle.Quiet
-                ) {
-                    AppIcon(Iconsax.Iconsax3DotsMore, contentDescription = stringResource(Res.string.player_options_content_description))
-                }
-            }
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(art.padding),
-                contentAlignment = Alignment.Center
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(art.widthFraction)
-                        .aspectRatio(1f)
-                        .then(albumArtModifier)
-                        .clip(art.shape)
-                        .background(art.background)
-                ) {
-                    AsyncImage(
-                        model = coverModel,
-                        contentDescription = playerUiState.title,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
-                    )
-                }
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(info.rowPadding),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+        ExpandedPlayerContent(
+            playerUiState = playerUiState,
+            coverColor = expandedPlayerUiState.coverColor,
+            lyrics = lyricsUiState.expandedPlayerLyrics(),
+            controlsEnabled = !isJamGuest,
+            albumArtModifier = albumArtModifier,
+            onCollapse = onCollapse,
+            onQueue = onQueue,
+            onMoreOptions = playerOptionsViewModel::showMoreOptionsSheet,
+            onPlayPause = ::onPlayPause,
+            onSkipPrevious = ::onSkipPrevious,
+            onSkipNext = ::onSkipNext,
+            onShuffleToggle = ::onShuffleToggle,
+            onLoopToggle = ::onLoopToggle,
+            onSeek = ::onSeek,
+            onArtistClick = { artistId ->
+                navigationCommands.navigateTo(Routes.Artist(artistId))
+                // The page opens beneath the player, so get out of the way
+                onCollapse()
+            },
+            onCoverLoaded = expandedPlayerViewModel::onCoverLoaded,
+            onExpandLyrics = onExpandLyrics,
+            onLyricLineClick = lyricsViewModel::seekToLine,
+            heartButton = {
                 PlayerHeartButton(
                     audioPlayerQueue = audioPlayerQueue,
-                    savedTracksViewModel = savedTracksViewModel
+                    savedTracksViewModel = savedTracksViewModel,
+                    style = MillenniumIconButtonStyle.Quiet
                 )
-                Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = playerUiState.title,
-                        style = info.titleStyle,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
-                    )
-                    PlayerArtistsText(
-                        artists = playerUiState.artistList,
-                        onArtistClick = { artistId ->
-                            navigationCommands.navigateTo(Routes.Artist(artistId))
-                            // The page opens beneath the player, so get out of the way
-                            onCollapse()
-                        },
-                        style = info.artistStyle,
-                        color = info.artistStyle.color,
-                        textAlign = TextAlign.Center
-                    )
-                }
-                MillenniumIconButton(
-                    onClick = onQueue,
-                    style = MillenniumIconButtonStyle.Secondary
-                ) {
-                    AppIcon(Iconsax.IconsaxMusicFilter, contentDescription = stringResource(Res.string.queue_title))
-                }
             }
-
-            Column(modifier = Modifier.padding(transport.seekPadding)) {
-                MillenniumSlider(
-                    value = if (isSeeking) seekProgress else playerUiState.progress,
-                    onValueChange = {
-                        seekProgress = it
-                        isSeeking = true
-                    },
-                    onValueChangeFinished = {
-                        isSeeking = false
-                        onSeekFinished()
-                    },
-                    enabled = playerUiState.seekDuration.inWholeMilliseconds > 0L,
-                    label = stringResource(Res.string.player_seek_label),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(transport.timePadding),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = formatPlayerTime(playerUiState.position),
-                        style = transport.timeStyle
-                    )
-                    Text(
-                        text = formatPlayerTime(playerUiState.displayDuration),
-                        style = transport.timeStyle
-                    )
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(transport.controlsPadding),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    MillenniumIconButton(
-                        onClick = ::onShuffleToggle,
-                        enabled = !isJamGuest,
-                        style = MillenniumIconButtonStyle.Quiet
-                    ) {
-                        AppIcon(
-                            Iconsax.IconsaxShuffle,
-                            contentDescription = stringResource(if (playerUiState.isShuffling) Res.string.player_disable_shuffle_content_description else Res.string.player_enable_shuffle_content_description),
-                            tint = if (playerUiState.isShuffling) transport.activeTint else transport.inactiveTint
-                        )
-                    }
-                    MillenniumIconButton(
-                        onClick = ::onSkipPrevious,
-                        enabled = !isJamGuest,
-                        style = MillenniumIconButtonStyle.Quiet
-                    ) {
-                        AppIcon(Iconsax.IconsaxPrevious, contentDescription = stringResource(Res.string.player_previous_content_description))
-                    }
-                    MillenniumIconButton(
-                        onClick = ::onPlayPause,
-                        style = MillenniumIconButtonStyle.Primary
-                    ) {
-                        AppIcon(
-                            if (playerUiState.isPlaying) Iconsax.IconsaxPause else Iconsax.IconsaxPlay,
-                            contentDescription = stringResource(if (playerUiState.isPlaying) Res.string.player_pause_content_description else Res.string.player_play_content_description),
-                            modifier = Modifier.size(transport.playIconSize),
-                            tint = LocalTextStyle.current.color
-                        )
-                    }
-                    MillenniumIconButton(
-                        onClick = ::onSkipNext,
-                        enabled = !isJamGuest,
-                        style = MillenniumIconButtonStyle.Quiet
-                    ) {
-                        AppIcon(Iconsax.IconsaxNext, contentDescription = stringResource(Res.string.player_next_content_description))
-                    }
-                    MillenniumIconButton(
-                        onClick = ::onLoopToggle,
-                        enabled = !isJamGuest,
-                        style = MillenniumIconButtonStyle.Quiet
-                    ) {
-                        AppIcon(
-                            imageVector = when (playerUiState.loopState) {
-                                LoopState.NONE -> Iconsax.IconsaxRepeateMusic
-                                LoopState.ONE -> Iconsax.IconsaxRepeateOne
-                                LoopState.ALL -> Iconsax.IconsaxRepeatMusic
-                            },
-                            contentDescription = stringResource(when (playerUiState.loopState) { LoopState.NONE -> Res.string.player_loop_mode_none; LoopState.ONE -> Res.string.player_loop_mode_one; LoopState.ALL -> Res.string.player_loop_mode_all }),
-                            tint = if (playerUiState.loopState == LoopState.NONE) transport.inactiveTint else transport.activeTint
-                        )
-                    }
-                }
-            }
-
-            LyricsPreviewCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(AppComponents.slot(PlayersSlots.ExpandedPlayerLyrics)[AppState.Default].outerPadding),
-                onExpand = onExpandLyrics
-            )
-        }
+        )
 
         MillenniumSnackbarHost(
             hostState = snackbarHostState,
@@ -643,56 +410,6 @@ private fun rememberSharedAlbumArtModifier(
         return Modifier.sharedElement(
             sharedContentState = rememberSharedContentState(key = "player_album_art"),
             animatedVisibilityScope = animatedVisibilityScope
-        )
-    }
-}
-
-@Composable
-private fun LyricsPreviewCard(
-    modifier: Modifier = Modifier,
-    onExpand: () -> Unit,
-    viewModel: LyricsViewModel = koinViewModel()
-) {
-    val uiState by viewModel.uiState.collectAsState()
-    val syncedLyrics = uiState.syncedLyrics ?: emptyList()
-    val isLoading = uiState.isLoading
-    if (syncedLyrics.isEmpty() || isLoading) return
-
-    val lyrics = AppComponents.slot(PlayersSlots.ExpandedPlayerLyrics)[AppState.Default]
-    MillenniumCard(
-        modifier = modifier.clickable(onClick = onExpand),
-        contentPadding = lyrics.contentPadding,
-        contentSpacing = lyrics.contentSpacing,
-        shadowElevation = lyrics.shadowElevation
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = stringResource(Res.string.player_lyrics),
-                style = lyrics.titleStyle
-            )
-            MillenniumIconButton(
-                onClick = onExpand,
-                style = MillenniumIconButtonStyle.Quiet
-            ) {
-                AppIcon(
-                    Iconsax.IconsaxArrowSquareUp,
-                    contentDescription = stringResource(Res.string.player_expand_lyrics_content_description),
-                    tint = lyrics.iconTint
-                )
-            }
-        }
-
-        // Passive preview: no onLineClick, so lines never seek playback.
-        SyncedLyricsList(
-            lines = syncedLyrics,
-            currentIndex = uiState.currentIndex,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(lyrics.previewHeight)
         )
     }
 }

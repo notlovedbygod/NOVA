@@ -55,6 +55,7 @@ import org.spotube.spotube.core.ui.theming.AppIcon
 import org.spotube.spotube.core.ui.theming.AppTheme
 import org.spotube.spotube.core.ui.theming.isLightAppearance
 import org.spotube.spotube.modules.settings.SettingsViewModel
+import org.spotube.spotube.modules.settings.PlayerBackground
 import org.spotube.spotube.modules.settings.Theme
 import org.spotube.spotube.modules.settings.UserSettings
 import org.spotube.spotube.modules.settings.components.SelectionSettingCard
@@ -62,6 +63,7 @@ import org.spotube.spotube.modules.settings.components.SettingCardItem
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxColorSwatch
 import org.spotube.spotube.resources.iconsax.IconsaxHome
+import org.spotube.spotube.resources.iconsax.IconsaxMusicPlay
 import org.koin.compose.koinInject
 import org.spotube.spotube.resources.iconsax.IconsaxMagic
 import org.jetbrains.compose.resources.stringResource
@@ -112,7 +114,10 @@ internal fun LazyListScope.appearanceSection(
     if (includeHeader) {
         settingsSectionHeader(Res.string.settings_section_appearance)
     }
-    settingsSectionCard(items = listOf({ ThemeModeCard(settings, settingsViewModel) }, { HomeSectionsSettingRow() }))
+    settingsSectionCard(items = listOf(
+        { ThemeModeCard(settings, settingsViewModel) },
+        { HomeSectionsSettingRow() },
+        { PlayerBackgroundSettingRow(settings, settingsViewModel) }))
     item { ThemesPanel() }
 }
 
@@ -132,6 +137,29 @@ internal fun HomeSectionsSettingRow(navigation: NavigationCommands = koinInject(
         },
         onClick = { navigation.navigateTo(Routes.HomeSections) })
 }
+
+/** Background of the phone "Now playing" screen: app background (default) or a tint from the cover. */
+@Composable
+internal fun PlayerBackgroundSettingRow(settings: UserSettings, settingsViewModel: SettingsViewModel) {
+    val title = stringResource(Res.string.settings_player_background_title)
+    SelectionSettingCard(
+        title = title,
+        subtitle = stringResource(Res.string.settings_subtitle_current, settings.playerBackground.displayLabel()),
+        icon = { SettingsItemIcon(Iconsax.IconsaxMusicPlay, title) },
+        selectedOption = settings.playerBackground,
+        options = PlayerBackground.entries,
+        optionLabel = { it.displayLabel() },
+        onOptionSelected = { background -> settingsViewModel.updateSettings { copy(playerBackground = background) } }
+    )
+}
+
+@Composable
+internal fun PlayerBackground.displayLabel(): String = stringResource(
+    when (this) {
+        PlayerBackground.Plain -> Res.string.settings_player_background_plain
+        PlayerBackground.Cover -> Res.string.settings_player_background_cover
+    }
+)
 
 /** The Light / Dark / System choice as one segmented control. Inline on large screens, on top of the Appearance page on compact ones. */
 @Composable

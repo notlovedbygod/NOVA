@@ -29,6 +29,12 @@ enum class Theme {
     LIGHT, DARK, SYSTEM
 }
 
+/** Background of the phone "Now playing" screen: the app background, or a tint taken from the cover. */
+@Serializable
+enum class PlayerBackground {
+    Plain, Cover
+}
+
 @Serializable
 enum class DownloadFolderLocation {
     PUBLIC,
@@ -63,6 +69,7 @@ data class UserSettings(
     val hiddenHomeSections: List<String> = emptyList(),
     val showHomeCarousel: Boolean = true,
     val showHomeGenres: Boolean = true,
+    val playerBackground: PlayerBackground = PlayerBackground.Plain,
 
     // Playback
     val streamingMusicFormat: AudioFormat = defaultStreamingMusicFormat(),

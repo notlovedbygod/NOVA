@@ -1,9 +1,23 @@
-# NOVA 1.1.2
+# NOVA 1.1.3
 
 <!-- nova-summary
-en: A "Download NOVA" button in your Discord status
-ru: Кнопка «Скачать NOVA» в статусе Discord
+en: New full-screen player on phones, with lyrics below
+ru: Новый полноэкранный плеер на телефонах, с текстом песни ниже
 -->
+
+<details>
+<summary><b>NOVA 1.1.3</b></summary>
+
+* **New "Now playing" screen on phones.** The player now fills the whole screen: a large cover, the title and artists
+  with a plain heart under it, the progress bar and bigger playback buttons at the bottom. The queue opens from the
+  icon at the top, next to ⋯. When the track has lyrics, scroll down: synced lyrics follow the song (tap a line to jump
+  there), otherwise the plain text is shown; the icon in the corner opens them full screen. Without lyrics the player
+  is a single screen. Desktop is unchanged.
+* **Cover colors.** Settings → Appearance → Now playing background: "Plain" (default) or "Cover colors", which tints
+  the player and the lyrics card with the color of the current cover.
+* Local files no longer show the lyrics of the previously played track.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.1.2</b></summary>

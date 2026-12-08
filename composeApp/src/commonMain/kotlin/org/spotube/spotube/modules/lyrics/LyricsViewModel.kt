@@ -132,6 +132,10 @@ class LyricsViewModel(
                 }
                 if (trackId != null && trackId != currentTrackId) {
                     loadLyrics()
+                } else if (trackId == null) {
+                    // Local files have no lyrics source: don't keep showing the previous track's lyrics.
+                    currentTrackId = null
+                    _uiState.update { it.copy(syncedLyrics = null, plainLyrics = null, isLoading = false, error = null) }
                 }
             }
         }
