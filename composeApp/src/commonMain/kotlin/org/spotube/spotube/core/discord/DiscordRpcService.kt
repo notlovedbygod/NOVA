@@ -28,6 +28,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import org.spotube.spotube.core.branding.AppIdentity
+import org.spotube.spotube.core.i18n.getString
+import spotube.composeapp.generated.resources.Res
+import spotube.composeapp.generated.resources.discord_download_button
 import org.koin.core.component.KoinComponent
 import uniffi.compose_app.DiscordRpcClient
 import kotlin.time.Clock
@@ -69,7 +73,7 @@ class DiscordRpcService(
         }
     }
 
-    private fun handleStateChange(state: DiscordRpcState) {
+    private suspend fun handleStateChange(state: DiscordRpcState) {
         if (!state.enabled) {
             disconnectClient()
             return
@@ -145,11 +149,14 @@ class DiscordRpcService(
         }
     }
 
+    /** "Download NOVA" in the app's language (Discord allows at most 32 characters). */
+    private suspend fun downloadButtonLabel(): String = getString(Res.string.discord_download_button).take(32)
+
     private fun currentTimeMillis(): Long {
         return Clock.System.now().toEpochMilliseconds()
     }
 
-    private fun updatePresence(
+    private suspend fun updatePresence(
         title: String,
         artist: String,
         album: String,
@@ -164,7 +171,9 @@ class DiscordRpcService(
                 album = album,
                 coverUrl = coverUrl,
                 positionMs = positionMs,
-                durationMs = durationMs)
+                durationMs = durationMs,
+                buttonLabel = downloadButtonLabel(),
+                buttonUrl = AppIdentity.DOWNLOAD_PAGE_URL)
         } catch (e: Exception) {
             rpcClient = null
             connectionFailed = true

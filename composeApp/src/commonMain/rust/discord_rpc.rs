@@ -1,4 +1,4 @@
-use discord_rich_presence::activity::{Activity, ActivityType, Assets, Timestamps};
+use discord_rich_presence::activity::{Activity, ActivityType, Assets, Button, Timestamps};
 use discord_rich_presence::{DiscordIpc, DiscordIpcClient};
 use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -70,6 +70,8 @@ impl DiscordRpcClient {
         cover_url: String,
         position_ms: i64,
         duration_ms: i64,
+        button_label: String,
+        button_url: String,
     ) -> Result<(), DiscordRpcError> {
         let mut client_guard = self.client.lock().unwrap();
         let client = client_guard
@@ -110,6 +112,11 @@ impl DiscordRpcClient {
             activity = activity.assets(assets);
         } else if !cover_url.is_empty() {
             activity = activity.assets(Assets::new().large_image(&cover_url));
+        }
+
+        // Shown to people looking at this status (Discord hides your own buttons from you).
+        if !button_label.is_empty() && !button_url.is_empty() {
+            activity = activity.buttons(vec![Button::new(&button_label, &button_url)]);
         }
 
         client

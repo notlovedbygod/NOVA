@@ -85,3 +85,7 @@ that produced this fork (see TEST_RESULTS.md).
 21. Bottom bar (phone): mini player and tabs form one panel at the bottom edge, with the progress line between them;
     only the current tab shows its name; tapping/swiping up the mini player opens the full player; the last item of
     long lists isn't hidden behind the panel; the panel sits correctly above gesture and 3-button navigation.
+
+22. Discord (Windows): with Settings → Desktop → Discord Rich Presence on, play a track; seen from another Discord
+    account, the "Listening to NOVA" status has a "Download NOVA" button (Russian UI: "Скачать NOVA") that opens
+    https://notlovedbygod.github.io/NOVA/. Your own client doesn't show your buttons (Discord's rule).

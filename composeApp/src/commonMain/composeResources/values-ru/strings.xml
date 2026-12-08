@@ -259,6 +259,7 @@
 
     <string name="settings_blacklist_title">Чёрный список</string>
     <string name="settings_blacklist_subtitle">Управление заблокированными треками и исполнителями</string>
+    <string name="discord_download_button">Скачать NOVA</string>
     <string name="settings_home_sections_title">Главный экран</string>
     <string name="settings_home_sections_subtitle">Порядок разделов Главной: переставить, скрыть, вернуть</string>
     <string name="home_sections_carousel">Карусель вверху</string>

@@ -28,6 +28,9 @@ object AppIdentity {
     const val DIRECTORY_NAME = "NOVA"
 
     const val REPOSITORY_URL = "https://github.com/notlovedbygod/NOVA"
+
+    /** Download page for new users (`site/`, published by `site.yml`). */
+    const val DOWNLOAD_PAGE_URL = "https://notlovedbygod.github.io/NOVA/"
     const val UPSTREAM_NAME = "Spotube"
     const val UPSTREAM_REPOSITORY_URL = "https://github.com/team-spotube/spotube"
 }
