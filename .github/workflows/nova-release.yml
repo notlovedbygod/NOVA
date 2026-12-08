@@ -197,11 +197,13 @@ jobs:
           # Nucleus lists GraalVM CE releases through the GitHub API; unauthenticated calls hit 60/hour.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # bash: PowerShell mangles -Dname.with.dots=value arguments
-        shell: bash
+        # cmd, not bash: Git Bash puts its own /usr/bin/link ahead of MSVC's link.exe, which breaks Rust linking
+        # whenever the Rust library isn't served from the build cache.
+        shell: cmd
         run: >
-          ./gradlew :composeApp:packageGraalvmExe
+          gradlew.bat :composeApp:packageGraalvmExe
           --no-daemon
-          -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+          "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g"
           -Pkotlin.compiler.execution.strategy=in-process
 
       - name: Collect Windows artifacts
