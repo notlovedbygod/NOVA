@@ -67,3 +67,12 @@ their variable is set, as upstream.
 
 Items 3–6 need a Spotify account; 9–10 and 12 need a device / Windows machine. Neither was available in the environment
 that produced this fork (see TEST_RESULTS.md).
+
+18. Listening history: play a track for over 30 s → it appears in Library → History under Today with the time;
+    skipping after 10 s or seeking ahead doesn't add it; repeat-one doesn't fill the list with copies; tapping a row
+    plays it; the filter finds by title/artist/album; "Clear history" asks, then empties the list; with Settings →
+    Playback → "Save listening history" off nothing new is added; the list survives an app restart.
+
+19. Launch screen: a cold start shows the NOVA logo with a spinner for up to 3 s (Android: dark system splash before
+    it), then Home/Library load without "log in" flashes or a Spotify 401; with Spotify signed out it still opens after
+    3 s; returning from the background doesn't show it again; first install goes straight to onboarding.

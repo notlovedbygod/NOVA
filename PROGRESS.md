@@ -41,3 +41,4 @@
 * 2026-12-06 — 1.0.5: customizable Android widgets (Mini/Square/Now playing/Cover, size-based layouts, per-widget settings screen); collection Pause fixed; queue notices; card "…" menu with Remove from library.
 * 2026-12-07 — Owner report: Library failed with Spotify `401 … expired access token` after idle. Plugin patch 0003 (renew on demand + retry once on 401), plugin 1.1.2; NOVA 1.0.8.
 * 2026-12-07 — 1.0.9: Android update download continues in the background (`AppUpdateDownloadService`, dataSync foreground service, progress/cancel/tap-to-install notifications); versioning rule: 1.0.9 → 1.1.0, 1.9.9 → 2.0.0.
+* 2026-12-08 — 1.1.0 (one release for everything agreed in the discussion): listening history (`modules/library/history`, play counting shared with scrobbling in `ListenSession`), launch screen (`modules/startup/StartupGate`, 3 s cap) and a dark Android launch theme.

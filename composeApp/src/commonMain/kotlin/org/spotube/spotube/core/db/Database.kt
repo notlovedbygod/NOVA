@@ -88,6 +88,13 @@ class Database(val paths: Paths) {
         )
     }
 
+    /** On-device listening history ([org.spotube.spotube.modules.library.history.ListeningHistoryRepository]). */
+    val listeningHistoryDataStore: DataStore<Preferences> by lazy {
+        PreferenceDataStoreFactory.createWithPath(
+            produceFile = { dropIfOversized("${paths.getApplicationDataDirPath()}/spotube_listening_history.preferences_pb".toPath()) }
+        )
+    }
+
     /**
      * Cached GitHub API answers and rate-limit state ([org.spotube.spotube.core.network.github.GitHubClient]), so
      * discovery and update checks don't spend the 60-requests-an-hour unauthenticated limit again after a restart.
@@ -140,5 +147,6 @@ object DatabaseKeys {
     val LOCAL_MEDIA_CACHE_STATE_KEY = stringPreferencesKey("local_media_cache_state")
     val LOCAL_MEDIA_LAST_SCAN_AT_KEY = longPreferencesKey("local_media_last_scan_at")
     val LOCAL_PLAYLISTS_STATE_KEY = stringPreferencesKey("local_playlists_state")
+    val LISTENING_HISTORY_STATE_KEY = stringPreferencesKey("listening_history_state")
     val WINDOW_STATE_KEY = stringPreferencesKey("window_state")
 }

@@ -1,9 +1,26 @@
-# NOVA 1.0.9
+# NOVA 1.1.0
 
 <!-- nova-summary
-en: Android downloads app updates in the background, with a notification
-ru: Android скачивает обновление приложения в фоне, с уведомлением
+en: Listening history in the Library and a short launch screen while Spotify signs in
+ru: История прослушивания в Библиотеке и короткий экран запуска, пока Spotify входит в аккаунт
 -->
+
+<details>
+<summary><b>NOVA 1.1.0</b></summary>
+
+* **Listening history.** Library → History lists the tracks you played, newest first, grouped by day (Today,
+  Yesterday, then dates) with the time of each play. A track counts once you have actually heard 30 seconds of it
+  (pauses and skipping ahead don't count; for tracks shorter than that, most of the track). Playing the same track
+  again right away updates its time instead of adding a copy. Tap a track to play it again; the search button filters
+  by title, artist or album; "Clear history" removes everything after a confirmation. Up to 500 plays are kept.
+  The history stays on this device and is never sent anywhere. Settings → Playback → "Save listening history" turns
+  it off (on by default).
+* **Launch screen.** On start NOVA shows its logo for a moment while the Spotify plugin restores your sign-in
+  (at most 3 seconds), so the Library and Home no longer ask Spotify for data before the session is ready. On Android
+  the system launch screen is now dark instead of white. If Spotify itself rejects the saved session, sign out and in
+  again in Settings → Plugins.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.0.9</b></summary>

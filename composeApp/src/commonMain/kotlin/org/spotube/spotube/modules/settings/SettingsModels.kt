@@ -63,6 +63,8 @@ data class UserSettings(
     val cacheFolder: String? = null,
     val cacheSizeLimitMB: Long = -1L,
     val enableEndlessPlayback: Boolean = true,
+    /** Keep a list of played tracks on this device (Library → Recently played). */
+    val saveListeningHistory: Boolean = true,
     val playbackProxyServerPort: Int = 14769,
 
     // Remote Control (LAN)

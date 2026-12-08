@@ -95,6 +95,7 @@ import org.spotube.spotube.modules.update.PluginUpdateService
 import org.spotube.spotube.modules.settings.SettingsProvider
 import org.spotube.spotube.modules.settings.SettingsRepository
 import org.spotube.spotube.modules.settings.UserSettingsStore
+import org.spotube.spotube.modules.library.history.RecentlyPlayedViewModel
 import org.spotube.spotube.modules.settings.UserSettingsSource
 import org.spotube.spotube.modules.settings.SettingsViewModel
 import org.spotube.spotube.modules.settings.ThemeStoreViewModel
@@ -150,6 +151,13 @@ val sharedModules = module {
     singleOf(::LocalMediaLibraryCoordinator)
     singleOf(::LocalMediaCollectionsRepository)
     single { LocalPlaylistRepository(get<Database>().localPlaylistsDataStore) }
+    single { org.spotube.spotube.modules.library.history.ListeningHistoryRepository(get<Database>().listeningHistoryDataStore) }
+    single {
+        org.spotube.spotube.modules.library.history.ListeningHistoryRecorder(
+            get(), get(), get(), get(),
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default))
+    } withOptions { createdAtStart() }
+    viewModelOf(::RecentlyPlayedViewModel)
     viewModelOf(::LibraryPlaylistsViewModel)
     viewModelOf(::LibraryAlbumsViewModel)
     viewModelOf(::LibraryArtistsViewModel)

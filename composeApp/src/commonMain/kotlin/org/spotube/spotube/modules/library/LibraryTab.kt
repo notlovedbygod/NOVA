@@ -20,6 +20,7 @@ package org.spotube.spotube.modules.library
 import androidx.compose.ui.graphics.vector.ImageVector
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxCd
+import org.spotube.spotube.resources.iconsax.InconsaxClock
 import org.spotube.spotube.resources.iconsax.IconsaxDirectboxReceive
 import org.spotube.spotube.resources.iconsax.IconsaxMusicDashboard
 import org.spotube.spotube.resources.iconsax.IconsaxMusicLibrary
@@ -31,6 +32,7 @@ enum class LibraryTab(val icon: ImageVector) {
     Playlists(Iconsax.IconsaxMusicDashboard),
     Albums(Iconsax.IconsaxCd),
     Artists(Iconsax.User),
+    RecentlyPlayed(Iconsax.InconsaxClock),
     LocalTracks(Iconsax.IconsaxMusicLibrary),
     Downloads(Iconsax.IconsaxDirectboxReceive);
 
@@ -39,6 +41,7 @@ enum class LibraryTab(val icon: ImageVector) {
             Playlists -> Res.string.library_tab_playlists
             Albums -> Res.string.library_tab_albums
             Artists -> Res.string.library_tab_artists
+            RecentlyPlayed -> Res.string.library_tab_history
             LocalTracks -> Res.string.library_tab_local_tracks
             Downloads -> Res.string.library_tab_downloads
         }
@@ -48,6 +51,7 @@ enum class LibraryTab(val icon: ImageVector) {
             Playlists -> Res.string.library_filter_playlists
             Albums -> Res.string.library_filter_albums
             Artists -> Res.string.library_filter_artists
+            RecentlyPlayed -> Res.string.library_filter_history
             LocalTracks -> Res.string.library_filter_local_tracks
             Downloads -> Res.string.search_filter_placeholder
         }

@@ -156,6 +156,7 @@ fun LibraryScreen(libraryState: LibraryState = koinInject()) {
 
                 LibraryTab.Albums -> LibraryAlbumsScreen(viewMode = viewMode)
                 LibraryTab.Artists -> LibraryArtistsScreen(viewMode = viewMode)
+                LibraryTab.RecentlyPlayed -> org.spotube.spotube.modules.library.history.RecentlyPlayedScreen()
                 LibraryTab.LocalTracks -> LibraryLocalTracksScreen(
                     viewModel = requireNotNull(localTracksViewModel), fileActionsInAppBar = fileActionsInAppBar
                 )

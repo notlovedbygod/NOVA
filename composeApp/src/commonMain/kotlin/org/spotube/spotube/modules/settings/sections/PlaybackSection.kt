@@ -39,6 +39,7 @@ import org.spotube.spotube.modules.settings.components.SelectionSettingCard
 import org.spotube.spotube.modules.settings.components.SettingCardItem
 import org.spotube.spotube.modules.settings.components.SwitchSettingCard
 import org.spotube.spotube.modules.settings.components.TextInputSettingCard
+import org.spotube.spotube.resources.iconsax.InconsaxClock
 import org.spotube.spotube.resources.iconsax.CustomServer
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxForbidden
@@ -117,6 +118,19 @@ internal fun LazyListScope.playbackSection(
                     settingsViewModel.updateSettings {
                         copy(enableEndlessPlayback = enabled)
                     }
+                }
+            )
+        }
+        add {
+            SwitchSettingCard(
+                title = stringResource(Res.string.settings_listening_history_title),
+                subtitle = stringResource(Res.string.settings_listening_history_subtitle),
+                icon = {
+                    SettingsItemIcon(Iconsax.InconsaxClock, stringResource(Res.string.settings_listening_history_title))
+                },
+                checked = settings.saveListeningHistory,
+                onCheckedChange = { enabled ->
+                    settingsViewModel.updateSettings { copy(saveListeningHistory = enabled) }
                 }
             )
         }

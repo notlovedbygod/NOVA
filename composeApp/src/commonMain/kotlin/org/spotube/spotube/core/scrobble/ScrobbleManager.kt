@@ -21,6 +21,9 @@ import org.spotube.plugin_interfaces.plugin_apis.metadata.track.MetadataTrack
 import org.spotube.plugin_interfaces.plugin_apis.scrobble.ScrobbleTrack
 import org.spotube.spotube.core.audioplayer.AudioPlayerInterface
 import org.spotube.spotube.core.audioplayer.AudioPlayerQueue
+import org.spotube.spotube.core.audioplayer.ListenSession
+import org.spotube.spotube.core.audioplayer.metadataDurationMs
+import org.spotube.spotube.core.audioplayer.trackKey
 import org.spotube.spotube.core.audioplayer.PlayerState
 import org.spotube.spotube.core.audioplayer.QueueEntry
 import org.spotube.spotube.core.di.injectLogger
@@ -56,11 +59,7 @@ class ScrobbleManager(
 
     private val logger by injectLogger<ScrobbleManager>()
 
-    private var activeTrackKey: String? = null
-    private var playbackStartedAtEpochSeconds: Long? = null
-    private var listenedMs: Long = 0L
-    private var lastPositionMs: Long? = null
-    private var scrobbled = false
+    private val session = ListenSession()
 
     init {
         scope.launch {
@@ -80,50 +79,12 @@ class ScrobbleManager(
 
     private fun onPlaybackSnapshot(snapshot: PlaybackSnapshot) {
         val entry = snapshot.entry
-        if (entry == null) {
-            clearSession()
-            return
-        }
+        if (!session.update(entry?.trackKey(), snapshot.playerState, snapshot.positionMs)) return
+        if (entry == null || session.counted) return
 
-        val trackKey = entry.trackKey()
-        if (trackKey != activeTrackKey) {
-            beginSession(trackKey, snapshot.positionMs)
-            return
-        }
-
-        val previousPositionMs = lastPositionMs
-        lastPositionMs = snapshot.positionMs
-
-        if (snapshot.playerState != PlayerState.PLAYING) return
-        if (previousPositionMs == null) {
-            playbackStartedAtEpochSeconds = playbackStartedAtEpochSeconds ?: nowEpochSeconds()
-            return
-        }
-
-        if (playbackStartedAtEpochSeconds == null) {
-            playbackStartedAtEpochSeconds = nowEpochSeconds()
-        }
-
-        val deltaMs = snapshot.positionMs - previousPositionMs
-        if (deltaMs < 0) {
-            // A backward seek to the very beginning means the play started over
-            // (e.g. repeat one), so allow it to be scrobbled again.
-            if (snapshot.positionMs <= RESTART_POSITION_THRESHOLD_MS) {
-                restartSession(snapshot.positionMs)
-            }
-            return
-        }
-
-        // A jump larger than a couple of position ticks is a forward seek or a
-        // buffering/app-suspension stall. Never credit unplayed audio for it.
-        if (deltaMs > MAX_COUNTED_POSITION_DELTA_MS) return
-
-        listenedMs += deltaMs
-        if (scrobbled) return
-
-        val durationMs = entry.durationMs().takeIf { it > 0 } ?: snapshot.playerDurationMs
+        val durationMs = entry.metadataDurationMs().takeIf { it > 0 } ?: snapshot.playerDurationMs
         val thresholdMs = scrobbleThresholdMs(durationMs) ?: return
-        if (listenedMs < thresholdMs) return
+        if (session.listenedMs < thresholdMs) return
 
         if (scrobblePluginSource.selectedScrobblePlugin.value == null) {
             // No scrobble plugin selected yet: keep the session hot so it can be
@@ -131,9 +92,9 @@ class ScrobbleManager(
             return
         }
 
-        scrobbled = true
+        session.counted = true
         val track = entry.toScrobbleTrack(
-            timestamp = playbackStartedAtEpochSeconds ?: nowEpochSeconds(),
+            timestamp = session.startedAtEpochSeconds ?: nowEpochSeconds(),
             durationMs = durationMs)
         scope.launch { submitScrobble(track) }
     }
@@ -150,37 +111,7 @@ class ScrobbleManager(
         }
     }
 
-    private fun beginSession(trackKey: String, positionMs: Long) {
-        activeTrackKey = trackKey
-        restartSession(positionMs)
-    }
-
-    private fun restartSession(positionMs: Long) {
-        listenedMs = 0L
-        playbackStartedAtEpochSeconds = null
-        lastPositionMs = positionMs
-        scrobbled = false
-    }
-
-    private fun clearSession() {
-        activeTrackKey = null
-        listenedMs = 0L
-        playbackStartedAtEpochSeconds = null
-        lastPositionMs = null
-        scrobbled = false
-    }
-
     private fun nowEpochSeconds(): Long = Clock.System.now().epochSeconds
-
-    private fun QueueEntry.trackKey(): String = when (this) {
-        is QueueEntry.StreamingTrack -> track.id
-        is QueueEntry.LocalTrack -> url
-    }
-
-    private fun QueueEntry.durationMs(): Long = when (this) {
-        is QueueEntry.StreamingTrack -> track.durationMs
-        is QueueEntry.LocalTrack -> duration
-    }
 
     private fun QueueEntry.toScrobbleTrack(timestamp: Long, durationMs: Long): ScrobbleTrack {
         return when (this) {
@@ -247,12 +178,6 @@ class ScrobbleManager(
 
         /** Listening threshold is capped at four minutes (Last.fm rule). */
         private const val MAX_SCROBBLE_THRESHOLD_MS = 4 * 60 * 1000L
-
-        /** Largest position delta credited as listening, covers position polling jitter. */
-        private const val MAX_COUNTED_POSITION_DELTA_MS = 2_000L
-
-        /** Positions at or below this are treated as the start of a fresh play. */
-        private const val RESTART_POSITION_THRESHOLD_MS = 5_000L
 
         private const val UNKNOWN_PROVIDER = "unknown"
         private const val LOCAL_PROVIDER = "local"
