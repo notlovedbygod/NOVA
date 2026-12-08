@@ -17,6 +17,7 @@
 
 package org.spotube.spotube
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.Box
@@ -52,6 +53,8 @@ import org.spotube.spotube.modules.shell.AppShell
 import org.spotube.spotube.modules.support.LocalSupportPrompt
 import org.spotube.spotube.modules.support.SupportDialog
 import org.spotube.spotube.modules.support.SupportReminderIntervalMillis
+import org.spotube.spotube.modules.startup.LaunchScreen
+import org.spotube.spotube.modules.startup.StartupGate
 import org.spotube.spotube.modules.update.AppUpdateDialog
 import org.spotube.spotube.modules.update.AppUpdateService
 import org.spotube.spotube.modules.plugin.components.PluginPermissionDialog
@@ -180,6 +183,7 @@ fun App(
 
     val welcomeRepository: WelcomeRepository = koinInject()
     val showOnboarding by welcomeRepository.shouldShowOnboarding.collectAsStateWithLifecycle()
+    val startupReady by koinInject<StartupGate>().ready.collectAsStateWithLifecycle()
 
     var showSupportDialog by remember { mutableStateOf(false) }
     var supportDialogIsReminder by remember { mutableStateOf(false) }
@@ -233,32 +237,37 @@ fun App(
                 supportDialogIsReminder = false
                 showSupportDialog = true
             }) {
-                Box(modifier = Modifier.fillMaxSize()) {
-                    val currentRoute =
-                        navigationState.backStacks[navigationState.topLevelRoute]?.last()
+                // Screens are composed only once the metadata plugin is ready, so none asks it for data too early.
+                // Onboarding (first install) has nothing to wait for.
+                Crossfade(targetState = showOnboarding || startupReady) { ready ->
+                    if (!ready) LaunchScreen() else
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        val currentRoute =
+                            navigationState.backStacks[navigationState.topLevelRoute]?.last()
 
-                    Box(Modifier.fillMaxSize()) {
-                        AppShell(navigator, navigationState) {
-                            SharedTransitionLayout {
-                                CompositionLocalProvider(
-                                    LocalSharedTransitionScope provides this@SharedTransitionLayout
-                                ) {
-                                    Column {
-                                        NavDisplay(
-                                            modifier = Modifier.fillMaxSize(),
-                                            onBack = navigator::pop,
-                                            entries = navigationState.toEntries(koinEntryProvider()),
-                                            transitionSpec = navPushTransitionSpec,
-                                            popTransitionSpec = navPopTransitionSpec,
-                                            predictivePopTransitionSpec = navPredictivePopTransitionSpec
-                                        )
+                        Box(Modifier.fillMaxSize()) {
+                            AppShell(navigator, navigationState) {
+                                SharedTransitionLayout {
+                                    CompositionLocalProvider(
+                                        LocalSharedTransitionScope provides this@SharedTransitionLayout
+                                    ) {
+                                        Column {
+                                            NavDisplay(
+                                                modifier = Modifier.fillMaxSize(),
+                                                onBack = navigator::pop,
+                                                entries = navigationState.toEntries(koinEntryProvider()),
+                                                transitionSpec = navPushTransitionSpec,
+                                                popTransitionSpec = navPopTransitionSpec,
+                                                predictivePopTransitionSpec = navPredictivePopTransitionSpec
+                                            )
+                                        }
                                     }
                                 }
                             }
-                        }
-                        when (currentRoute) {
-                            Routes.WebView -> WebViewScreen(koinInject())
-                            else -> {}
+                            when (currentRoute) {
+                                Routes.WebView -> WebViewScreen(koinInject())
+                                else -> {}
+                            }
                         }
                     }
                 }

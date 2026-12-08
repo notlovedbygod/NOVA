@@ -178,6 +178,12 @@ val sharedModules = module {
     single { org.spotube.spotube.modules.plugin.BundledPluginInstaller(get(), get()) } withOptions { createdAtStart() }
     viewModelOf(::PluginViewModel)
     viewModelOf(::MetadataPluginGuardViewModel)
+    // Created at start so the launch screen's time limit counts from process start, not from the first frame.
+    single {
+        org.spotube.spotube.modules.startup.StartupGate(
+            org.spotube.spotube.modules.startup.StartupGate.signals(get()),
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default))
+    } withOptions { createdAtStart() }
 
     // Settings
     singleOf(::SettingsRepository) {
