@@ -55,7 +55,8 @@ fun AppBottombar(
                             tint = LocalTextStyle.current.color
                         )
                     },
-                    label = { Text(title) },
+                    // Only the current tab is named: the icons alone keep the bar calm.
+                    label = if (selected) ({ Text(title) }) else null,
                     badge = if (tab.route == Routes.Library) {
                         libraryBadge
                     } else {

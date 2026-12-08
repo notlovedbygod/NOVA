@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://docs.spotube.org/schemas/theme/1.4.0.json",
+  "$id": "https://docs.spotube.org/schemas/theme/1.5.0.json",
   "title": "Spotube theme (theme.json)",
-  "description": "Theme format 1.4.0. Semver: a theme of the same major always loads; a newer minor loads with its newer parts ignored. Latest 1.x: https://docs.spotube.org/schemas/theme/1.json",
-  "x-schemaVersion": "1.4.0",
+  "description": "Theme format 1.5.0. Semver: a theme of the same major always loads; a newer minor loads with its newer parts ignored. Latest 1.x: https://docs.spotube.org/schemas/theme/1.json",
+  "x-schemaVersion": "1.5.0",
   "type": "object",
   "required": [
     "schema",
@@ -20,7 +20,7 @@
     "schema": {
       "type": "string",
       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
-      "description": "The theme schema version this theme is written for (semver), for example \"1.4.0\"."
+      "description": "The theme schema version this theme is written for (semver), for example \"1.5.0\"."
     },
     "id": {
       "type": "string",
@@ -8232,6 +8232,12 @@
         "placeholderTint": {
           "$ref": "#/$defs/color"
         },
+        "plainControls": {
+          "$ref": "#/$defs/bool"
+        },
+        "progressAtBottom": {
+          "$ref": "#/$defs/bool"
+        },
         "progressHeight": {
           "$ref": "#/$defs/number"
         },
@@ -8279,6 +8285,12 @@
         },
         "horizontalMargin": {
           "$ref": "#/$defs/number"
+        },
+        "plainControls": {
+          "$ref": "#/$defs/bool"
+        },
+        "progressAtBottom": {
+          "$ref": "#/$defs/bool"
         },
         "progressHeight": {
           "$ref": "#/$defs/number"

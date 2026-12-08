@@ -259,6 +259,19 @@
 
     <string name="settings_blacklist_title">Чёрный список</string>
     <string name="settings_blacklist_subtitle">Управление заблокированными треками и исполнителями</string>
+    <string name="settings_home_sections_title">Главный экран</string>
+    <string name="settings_home_sections_subtitle">Порядок разделов Главной: переставить, скрыть, вернуть</string>
+    <string name="home_sections_carousel">Карусель вверху</string>
+    <string name="home_sections_genres">Категории</string>
+    <string name="home_sections_shown">Показаны</string>
+    <string name="home_sections_hidden">Скрыты</string>
+    <string name="home_sections_hide">Скрыть</string>
+    <string name="home_sections_show">Вернуть</string>
+    <string name="home_sections_none_hidden">Ничего не скрыто</string>
+    <string name="home_sections_reorder">Перетащите, чтобы изменить порядок</string>
+    <string name="home_sections_reset">Сбросить</string>
+    <string name="home_sections_retry">Повторить</string>
+    <string name="home_sections_unavailable">Разделы появятся здесь, когда вы войдёте в музыкальный сервис и Главная загрузится.</string>
 
     <string name="settings_desktop_minimize_title">Сворачивать в трей</string>
     <string name="settings_desktop_minimize_subtitle">Оставлять NOVA в системном трее при сворачивании окна.</string>

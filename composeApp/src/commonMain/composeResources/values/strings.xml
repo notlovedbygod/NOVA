@@ -451,6 +451,19 @@
 
     <string name="settings_blacklist_title">Blacklist</string>
     <string name="settings_blacklist_subtitle">Manage blacklisted tracks and artists</string>
+    <string name="settings_home_sections_title">Home screen</string>
+    <string name="settings_home_sections_subtitle">Order, hide or bring back Home sections</string>
+    <string name="home_sections_carousel">Featured carousel</string>
+    <string name="home_sections_genres">Categories</string>
+    <string name="home_sections_shown">Shown</string>
+    <string name="home_sections_hidden">Hidden</string>
+    <string name="home_sections_hide">Hide</string>
+    <string name="home_sections_show">Add back</string>
+    <string name="home_sections_none_hidden">Nothing hidden</string>
+    <string name="home_sections_reorder">Drag to reorder</string>
+    <string name="home_sections_reset">Reset</string>
+    <string name="home_sections_retry">Try again</string>
+    <string name="home_sections_unavailable">Home sections appear here once the music service is signed in and Home has loaded.</string>
 
     <string name="settings_desktop_minimize_title">Minimize to tray</string>
     <string name="settings_desktop_minimize_subtitle">Keep NOVA running in the system tray when the window is minimized.</string>

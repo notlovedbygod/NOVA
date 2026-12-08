@@ -21,6 +21,7 @@ import androidx.navigation3.runtime.NavKey
 import org.spotube.spotube.modules.album.AlbumScreen
 import org.spotube.spotube.modules.artist.ArtistScreen
 import org.spotube.spotube.modules.blacklist.BlacklistScreen
+import org.spotube.spotube.modules.home.HomeSectionsScreen
 import org.spotube.spotube.modules.devices.DevicesScreen
 import org.spotube.spotube.modules.devices.RemoteControlScreen
 import org.spotube.spotube.modules.jam.JamScreen
@@ -101,6 +102,9 @@ sealed interface Routes : NavKey {
 
     @Serializable
     data object Blacklist : Routes
+
+    @Serializable
+    data object HomeSections : Routes
 
     @Serializable
     data object RemoteControl : Routes
@@ -236,6 +240,9 @@ val navigationModule = module {
     }
     navigation<Routes.Blacklist> {
         BlacklistScreen()
+    }
+    navigation<Routes.HomeSections> {
+        HomeSectionsScreen()
     }
     navigation<Routes.Devices> {
         DevicesScreen()

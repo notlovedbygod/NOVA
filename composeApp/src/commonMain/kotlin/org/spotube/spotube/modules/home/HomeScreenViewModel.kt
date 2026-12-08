@@ -29,7 +29,12 @@ import org.spotube.spotube.modules.plugin.PluginManager
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import org.spotube.spotube.modules.settings.UserSettings
+import org.spotube.spotube.modules.settings.UserSettingsSource
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
@@ -76,12 +81,18 @@ sealed interface HomeScreenState {
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeScreenViewModel(
-    private val repository: HomeScreenRepository, private val pluginManager: PluginManager
+    private val repository: HomeScreenRepository,
+    private val pluginManager: PluginManager,
+    settingsSource: UserSettingsSource,
 ) : ViewModel(), KoinComponent {
     private val logger by injectLogger<HomeScreenViewModel>()
 
     private val state = MutableStateFlow<HomeScreenState>(HomeScreenState.Loading)
-    val uiState = state.asStateFlow()
+
+    /** What Home shows: the loaded data with the user's section order, hidden rows and switches applied. */
+    val uiState: StateFlow<HomeScreenState> = combine(state, settingsSource.userSettings) { current, settings ->
+        current.arrangedFor(settings)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, state.value.arrangedFor(settingsSource.userSettings.value))
 
     private val greetingState = MutableStateFlow(HomeGreeting.now())
 
@@ -175,5 +186,29 @@ class HomeScreenViewModel(
             repository.invalidateCaches()
             loadInitialData()
         }
+    }
+}
+
+/**
+ * Applies the Home settings: the user's order and hidden rows to the first chip ("All", the plugin's own Home;
+ * other chips are category pages with their own rows), and the carousel / chips switches.
+ */
+internal fun HomeScreenState.arrangedFor(settings: UserSettings): HomeScreenState {
+    if (this !is HomeScreenState.Data) return this
+    val homeGenreId = genres.firstOrNull()?.id
+    val sections = browseSections.mapValues { (genreId, list) ->
+        if (genreId == homeGenreId && list != null) {
+            arrangeHomeSections(list, settings.homeSectionOrder, settings.hiddenHomeSections)
+        } else list
+    }
+    val featured = if (settings.showHomeCarousel) featuredItems else emptyList()
+    val shownGenres = if (settings.showHomeGenres) genres else emptyList()
+    // With the chips hidden there is no way back from a category page, so Home shows its own rows.
+    val selected = if (settings.showHomeGenres) selectedGenreId else homeGenreId
+    return when (this) {
+        is HomeScreenState.Data.Loaded ->
+            copy(featuredItems = featured, genres = shownGenres, selectedGenreId = selected, browseSections = sections)
+        is HomeScreenState.Data.LoadingMore ->
+            copy(featuredItems = featured, genres = shownGenres, selectedGenreId = selected, browseSections = sections)
     }
 }

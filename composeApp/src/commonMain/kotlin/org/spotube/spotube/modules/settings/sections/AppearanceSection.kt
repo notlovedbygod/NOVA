@@ -61,6 +61,8 @@ import org.spotube.spotube.modules.settings.components.SelectionSettingCard
 import org.spotube.spotube.modules.settings.components.SettingCardItem
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxColorSwatch
+import org.spotube.spotube.resources.iconsax.IconsaxHome
+import org.koin.compose.koinInject
 import org.spotube.spotube.resources.iconsax.IconsaxMagic
 import org.jetbrains.compose.resources.stringResource
 import org.spotube.millennium.composables.MillenniumButton
@@ -110,8 +112,25 @@ internal fun LazyListScope.appearanceSection(
     if (includeHeader) {
         settingsSectionHeader(Res.string.settings_section_appearance)
     }
-    settingsSectionCard(items = listOf { ThemeModeCard(settings, settingsViewModel) })
+    settingsSectionCard(items = listOf({ ThemeModeCard(settings, settingsViewModel) }, { HomeSectionsSettingRow() }))
     item { ThemesPanel() }
+}
+
+/** Opens Settings → Home screen (order, hide and bring back Home's sections). */
+@Composable
+internal fun HomeSectionsSettingRow(navigation: NavigationCommands = koinInject()) {
+    val title = stringResource(Res.string.settings_home_sections_title)
+    SettingCardItem(
+        title = title,
+        subtitle = stringResource(Res.string.settings_home_sections_subtitle),
+        icon = { SettingsItemIcon(Iconsax.IconsaxHome, title) },
+        trailingContent = {
+            AppIcon(
+                imageVector = FeatherIcons.ChevronRight,
+                contentDescription = null,
+                tint = AppTheme.colors.onSurfaceVariant)
+        },
+        onClick = { navigation.navigateTo(Routes.HomeSections) })
 }
 
 /** The Light / Dark / System choice as one segmented control. Inline on large screens, on top of the Appearance page on compact ones. */

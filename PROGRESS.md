@@ -42,3 +42,4 @@
 * 2026-12-07 — Owner report: Library failed with Spotify `401 … expired access token` after idle. Plugin patch 0003 (renew on demand + retry once on 401), plugin 1.1.2; NOVA 1.0.8.
 * 2026-12-07 — 1.0.9: Android update download continues in the background (`AppUpdateDownloadService`, dataSync foreground service, progress/cancel/tap-to-install notifications); versioning rule: 1.0.9 → 1.1.0, 1.9.9 → 2.0.0.
 * 2026-12-08 — 1.1.0 (one release for everything agreed in the discussion): listening history (`modules/library/history`, play counting shared with scrobbling in `ListenSession`), launch screen (`modules/startup/StartupGate`, 3 s cap) and a dark Android launch theme.
+* 2026-12-08 — 1.1.1: Home sections settings (`modules/home/HomeSectionLayout`, `HomeSectionsScreen`, keys = section `moreLink`); phone bottom bar redesigned as one panel (NOVA theme JSON, theme format 1.5.0 `progressAtBottom`/`plainControls`, label only on the current tab).

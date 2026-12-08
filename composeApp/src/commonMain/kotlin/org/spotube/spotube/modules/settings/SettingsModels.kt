@@ -56,6 +56,14 @@ data class UserSettings(
     /** The user's values for each theme's parameters, keyed `"<themeId>.<parameter>"`; absent means the theme's default. */
     val themeParameters: Map<String, String> = emptyMap(),
 
+    // Home screen (Settings → Appearance → Home screen)
+    /** Keys of Home rows (see `homeSectionKey`) in the order the user arranged; rows not listed follow in plugin order. */
+    val homeSectionOrder: List<String> = emptyList(),
+    /** Keys of Home rows the user hid. */
+    val hiddenHomeSections: List<String> = emptyList(),
+    val showHomeCarousel: Boolean = true,
+    val showHomeGenres: Boolean = true,
+
     // Playback
     val streamingMusicFormat: AudioFormat = defaultStreamingMusicFormat(),
     val streamingMusicQuality: AudioQuality = AudioQuality.Lossy(bitrate = 256_000),

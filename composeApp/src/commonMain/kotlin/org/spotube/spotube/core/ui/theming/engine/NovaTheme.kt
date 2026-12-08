@@ -53,7 +53,7 @@ internal fun deepMerge(base: JsonObject, override: JsonObject): JsonObject {
 
 internal const val NOVA_OVERRIDES_JSON = """
 {
-  "schema": "1.4.0",
+  "schema": "1.5.0",
   "id": "nova",
   "name": "NOVA",
   "version": "1.0.0",
@@ -228,17 +228,17 @@ internal const val NOVA_OVERRIDES_JSON = """
       "variants": {
         "main": {
           "base": {
-            "background": ["alpha", "{vars.raised}", 0.96], "shape": "{vars.rXl}", "borderWidth": 1, "borderColor": "{vars.border}",
-            "margin": [12, 0, 12, 10], "insetsInsideSurface": false, "minimumHeight": 64, "contentPadding": [6, 6], "itemSpacing": 4,
+            "background": "{vars.raised}", "shape": 0, "borderWidth": 0, "shadowElevation": 0,
+            "margin": 0, "insetsInsideSurface": true, "minimumHeight": 56, "contentPadding": [4, 4], "itemSpacing": 0,
             "overlayBrush": "{vars.none}"
           }
         },
         "item": {
-          "base": { "shape": "{vars.rLg}", "foreground": "{vars.mutedFg}", "labelStyle": { "fontSize": 11, "fontWeight": 500 } },
+          "base": { "shape": "{vars.rLg}", "foreground": "{vars.mutedFg}", "minimumHeight": 48, "labelStyle": { "fontSize": 11, "fontWeight": 500 } },
           "states": {
             "hovered":  { "background": "{vars.wash}", "foreground": "{vars.fg}" },
             "pressed":  { "background": "{vars.wash}", "foreground": "{vars.fg}" },
-            "selected": { "background": "{vars.primarySoft}", "foreground": "{vars.primary}", "labelStyle": { "fontWeight": 700 } }
+            "selected": { "background": "{vars.none}", "foreground": "{vars.primary}", "labelStyle": { "fontWeight": 700 } }
           }
         }
       }
@@ -289,8 +289,8 @@ internal const val NOVA_OVERRIDES_JSON = """
       "variants": {
         "root": {
           "base": {
-            "background": "{vars.raised}", "shape": "{vars.rLg}", "borderColor": "{vars.border}", "borderWidth": 1,
-            "horizontalMargin": 12, "progressHeight": 2
+            "background": "{vars.raised}", "shape": 0, "borderWidth": 0, "shadowElevation": 0,
+            "horizontalMargin": 0, "progressHeight": 2, "progressAtBottom": true, "plainControls": true
           }
         },
         "artwork": { "base": { "shape": "{vars.rSm}", "background": "{vars.muted}" } },

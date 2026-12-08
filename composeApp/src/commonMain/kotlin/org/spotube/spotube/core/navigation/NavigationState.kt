@@ -64,6 +64,7 @@ val serializersConfig = SavedStateConfiguration {
             subclass(Routes.LocalAlbum::class, Routes.LocalAlbum.serializer())
             subclass(Routes.LocalArtist::class, Routes.LocalArtist.serializer())
             subclass(Routes.Blacklist::class, Routes.Blacklist.serializer())
+            subclass(Routes.HomeSections::class, Routes.HomeSections.serializer())
             subclass(Routes.Devices::class, Routes.Devices.serializer())
             subclass(Routes.Jam::class, Routes.Jam.serializer())
             subclass(Routes.Welcome::class, Routes.Welcome.serializer())

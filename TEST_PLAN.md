@@ -76,3 +76,12 @@ that produced this fork (see TEST_RESULTS.md).
 19. Launch screen: a cold start shows the NOVA logo with a spinner for up to 3 s (Android: dark system splash before
     it), then Home/Library load without "log in" flashes or a Spotify 401; with Spotify signed out it still opens after
     3 s; returning from the background doesn't show it again; first install goes straight to onboarding.
+
+20. Home screen settings (phone and Windows): Settings → Appearance → Home screen lists Home's sections; dragging one by
+    the handle changes its place on Home; "Hide" removes it from Home and lists it under Hidden; "Add back" puts it
+    back where it was; the carousel and Categories switches hide those; "Reset" restores Spotify's order; category
+    chips (Music, Podcasts…) still show their own rows; the order survives a restart.
+
+21. Bottom bar (phone): mini player and tabs form one panel at the bottom edge, with the progress line between them;
+    only the current tab shows its name; tapping/swiping up the mini player opens the full player; the last item of
+    long lists isn't hidden behind the panel; the panel sits correctly above gesture and 3-button navigation.

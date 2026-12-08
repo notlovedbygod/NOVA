@@ -1,9 +1,24 @@
-# NOVA 1.1.0
+# NOVA 1.1.1
 
 <!-- nova-summary
-en: Listening history in the Library and a short launch screen while Spotify signs in
-ru: История прослушивания в Библиотеке и короткий экран запуска, пока Spotify входит в аккаунт
+en: Arrange the Home screen sections and a calmer bottom bar on phones
+ru: Порядок разделов Главной в настройках и новая нижняя панель на телефонах
 -->
+
+<details>
+<summary><b>NOVA 1.1.1</b></summary>
+
+* **Arrange Home.** Settings → Appearance → Home screen lists Home's sections in their current order. Drag a section
+  by its handle to move it, "Hide" removes it from Home, and the hidden ones are listed below with "Add back" (a section
+  comes back at its old place). Two switches hide the carousel at the top and the category chips. "Reset" restores
+  Spotify's own order. Sections Spotify adds later appear at the end. The order applies to Home itself ("All"); category
+  pages keep Spotify's order. Same page on Android, iPhone and Windows.
+* **New bottom bar on phones.** The mini player and the navigation now form one solid panel along the bottom edge:
+  no frames or floating cards, a thin progress line between the player and the tabs, plain heart and play/pause
+  icons, and only the current tab is named. The panel is lower, so more of the page is visible. Desktop is unchanged.
+* Themes: format 1.5.0 adds `floatingPlayer.root.progressAtBottom` and `plainControls` (themes/README.md).
+
+</details>
 
 <details>
 <summary><b>NOVA 1.1.0</b></summary>

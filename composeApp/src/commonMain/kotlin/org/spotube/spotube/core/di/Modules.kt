@@ -58,6 +58,7 @@ import org.spotube.spotube.modules.downloads.DownloadManager
 import org.spotube.spotube.modules.downloads.DownloadsViewModel
 import org.spotube.spotube.modules.home.HomeScreenRepository
 import org.spotube.spotube.modules.home.HomeScreenViewModel
+import org.spotube.spotube.modules.home.HomeSectionsViewModel
 import org.spotube.spotube.modules.plugin.MetadataAuthViewModel
 import org.spotube.spotube.modules.library.LibraryCollectionActions
 import org.spotube.spotube.modules.library.LibraryRepository
@@ -135,6 +136,7 @@ val sharedModules = module {
     // Home
     singleOf(::HomeScreenRepository)
     viewModelOf(::HomeScreenViewModel)
+    viewModelOf(::HomeSectionsViewModel)
     viewModelOf(::MetadataAuthViewModel)
 
     // Search

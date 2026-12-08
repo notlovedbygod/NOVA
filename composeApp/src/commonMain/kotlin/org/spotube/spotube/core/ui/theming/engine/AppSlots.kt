@@ -96,6 +96,10 @@ data class FloatingPlayerRootProps(
     val progressSpacing: Dp,
     /** Space between the heart button and the play/pause button. */
     val controlsSpacing: Dp,
+    /** Draws the progress line along the bottom edge (above the navigation bar) instead of the top edge. (1.5.0) */
+    val progressAtBottom: Boolean = false,
+    /** Heart and play/pause as plain icons instead of framed buttons. (1.5.0) */
+    val plainControls: Boolean = false,
 )
 
 @Immutable
@@ -224,6 +228,8 @@ object AppSlots {
                 progressHeight = r.dp("progressHeight", p.progressHeight),
                 progressSpacing = r.dp("progressSpacing", p.progressSpacing),
                 controlsSpacing = r.dp("controlsSpacing", p.controlsSpacing),
+                progressAtBottom = r.bool("progressAtBottom", p.progressAtBottom),
+                plainControls = r.bool("plainControls", p.plainControls),
             )
         },
     )

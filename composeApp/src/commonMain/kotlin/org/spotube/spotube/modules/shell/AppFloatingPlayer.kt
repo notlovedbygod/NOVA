@@ -51,6 +51,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import org.spotube.spotube.core.audioplayer.AudioPlayerQueue
@@ -115,10 +116,11 @@ fun AppFloatingPlayer(
         modifier = modifier,
         albumArtModifier = albumArtModifier,
         onPlayPause = ::onPlayPause,
-        heartButton = {
+        heartButton = { style ->
             PlayerHeartButton(
                 audioPlayerQueue = audioPlayerQueue,
-                savedTracksViewModel = savedTracksViewModel
+                savedTracksViewModel = savedTracksViewModel,
+                style = style
             )
         }
     )
@@ -130,7 +132,7 @@ internal fun FloatingPlayerContent(
     modifier: Modifier = Modifier,
     albumArtModifier: Modifier = Modifier,
     onPlayPause: () -> Unit,
-    heartButton: @Composable () -> Unit
+    heartButton: @Composable (MillenniumIconButtonStyle) -> Unit
 ) {
     val coverModel = playerUiState.coverModel
     val root = AppComponents.slot(AppSlots.FloatingPlayerRoot)[AppState.Default]
@@ -156,16 +158,14 @@ internal fun FloatingPlayerContent(
                 // Only the surface extends beneath the navigation bar, not the controls.
                 .padding(bottom = FloatingPlayerBottomBleed)
         ) {
-            MillenniumProgress(
-                progress = playerUiState.progress,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(root.progressHeight)
-            )
-            Spacer(modifier = Modifier.height(root.progressSpacing))
+            if (!root.progressAtBottom) {
+                FloatingPlayerProgress(playerUiState.progress, root.progressHeight)
+                Spacer(modifier = Modifier.height(root.progressSpacing))
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .weight(1f)
                     .padding(root.contentPadding),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -210,13 +210,15 @@ internal fun FloatingPlayerContent(
                     }
                 }
 
+                val controlStyle =
+                    if (root.plainControls) MillenniumIconButtonStyle.Quiet else MillenniumIconButtonStyle.Secondary
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    heartButton()
+                    heartButton(controlStyle)
                     Spacer(modifier = Modifier.size(root.controlsSpacing))
                     MillenniumIconButton(
                         onClick = onPlayPause,
                         enabled = playerUiState.queue.isNotEmpty(),
-                        style = MillenniumIconButtonStyle.Secondary
+                        style = controlStyle
                     ) {
                         AppIcon(
                             if (playerUiState.isPlaying) Iconsax.IconsaxPause else Iconsax.IconsaxPlay,
@@ -225,8 +227,19 @@ internal fun FloatingPlayerContent(
                     }
                 }
             }
+            if (root.progressAtBottom) FloatingPlayerProgress(playerUiState.progress, root.progressHeight)
         }
     }
+}
+
+@Composable
+private fun FloatingPlayerProgress(progress: Float, height: Dp) {
+    MillenniumProgress(
+        progress = progress,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(height)
+    )
 }
 
 @OptIn(ExperimentalSharedTransitionApi::class)
