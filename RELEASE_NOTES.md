@@ -1,9 +1,19 @@
-# NOVA 1.1.1
+# NOVA 1.1.2
 
 <!-- nova-summary
-en: Arrange the Home screen sections and a calmer bottom bar on phones
-ru: Порядок разделов Главной в настройках и новая нижняя панель на телефонах
+en: A "Download NOVA" button in your Discord status
+ru: Кнопка «Скачать NOVA» в статусе Discord
 -->
+
+<details>
+<summary><b>NOVA 1.1.2</b></summary>
+
+* **Discord: "Download NOVA" button (Windows).** With Settings → Desktop → Discord Rich Presence on, the
+  "Listening to NOVA" status now has a button that opens the download page https://notlovedbygod.github.io/NOVA/,
+  so friends who see what you listen to can get NOVA in one click. The label follows the app language
+  ("Скачать NOVA" in Russian). Discord shows the button to other people; your own client doesn't show it to you.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.1.1</b></summary>

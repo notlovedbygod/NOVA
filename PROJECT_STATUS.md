@@ -1,4 +1,4 @@
-# Project status — NOVA 1.1.1
+# Project status — NOVA 1.1.2
 
 **State:** released and in use. Android and Windows tested by the owner on their own devices (sign-in to Spotify,
 artist pages, widgets, iPhone sideload, Discord presence, in-app update on Android all reported working). Builds for
@@ -19,6 +19,7 @@ Android, Windows and iOS are produced by `.github/workflows/nova-release.yml` an
 | 1.0.9 | Android: app update downloads in the background (foreground service, progress notification, "tap to install") |
 | 1.1.0 | Listening history (Library → History, on-device only); launch screen until the Spotify plugin has restored its sign-in |
 | 1.1.1 | Settings → Appearance → Home screen (reorder, hide, bring back Home sections; carousel/chips switches); one-piece bottom bar on phones |
+| 1.1.2 | Discord Rich Presence: "Download NOVA" button opening the download page |
 
 Each release carries `NOVA-android-release.apk`, `NOVA-windows-x86_64-setup.exe`, `NOVA-ios-unsigned.ipa`,
 `altstore-source.json`, `SHA256SUMS-android.txt` and `SHA256SUMS-windows.txt`. The AAB and the iOS checksum file
@@ -33,7 +34,7 @@ stay in the workflow run's artifacts. Releases are created as drafts; the owner 
   is published; needs Settings → Pages → Source: GitHub Actions).
 
 ## Tests
-`./gradlew :composeApp:jvmTest`: 493 / 493 passed locally for 1.1.1 (the widget's rules are in `WidgetStyleTest`; the
+`./gradlew :composeApp:jvmTest`: 493 / 493 passed locally for 1.1.2 (the widget's rules are in `WidgetStyleTest`; the
 Android rendering itself is checked on a device, TEST_PLAN.md §3 item 12). The manual checklist is TEST_PLAN.md §3.
 
 ## Known limitations
