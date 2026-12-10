@@ -17,6 +17,7 @@
 
 package org.spotube.spotube.core.di
 
+import org.spotube.spotube.modules.profile.ProfileViewModel
 import org.koin.core.module.dsl.onClose
 import org.spotube.spotube.core.network.HttpClientFactory
 import co.touchlab.kermit.Logger
@@ -140,6 +141,12 @@ val sharedModules = module {
     viewModelOf(::HomeScreenViewModel)
     viewModelOf(::HomeSectionsViewModel)
     viewModelOf(::MetadataAuthViewModel)
+    single {
+        org.spotube.spotube.modules.profile.CurrentAccount(
+            get(),
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default))
+    }
+    viewModelOf(::ProfileViewModel)
 
     // Search
     singleOf(::SearchRepository)

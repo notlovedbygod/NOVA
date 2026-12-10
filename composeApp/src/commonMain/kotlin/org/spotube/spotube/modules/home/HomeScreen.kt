@@ -90,12 +90,12 @@ import org.spotube.spotube.resources.iconsax.IconsaxMirroringScreen
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import spotube.composeapp.generated.resources.Res
+import org.koin.compose.viewmodel.koinViewModel
+import org.spotube.spotube.modules.profile.ProfileHeaderTitle
+import org.spotube.spotube.modules.profile.ProfileSheet
+import org.spotube.spotube.modules.profile.ProfileViewModel
 import spotube.composeapp.generated.resources.support_button_label
 import spotube.composeapp.generated.resources.devices_title
-import spotube.composeapp.generated.resources.home_greeting_afternoon
-import spotube.composeapp.generated.resources.home_greeting_evening
-import spotube.composeapp.generated.resources.home_greeting_morning
-import spotube.composeapp.generated.resources.home_greeting_night
 import spotube.composeapp.generated.resources.jam_screen_title
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -106,6 +106,7 @@ import org.spotube.spotube.resources.iconsax.IconsaxMirrorScreenRegular
 @Composable
 fun HomeScreen(viewModel: HomeScreenViewModel) {
     val navigationCommands = koinInject<NavigationCommands>()
+    val profileViewModel = koinViewModel<ProfileViewModel>()
     val openSupport = LocalSupportPrompt.current
     val isSmallScreen = currentWindowWidthBreakpoint() isBelow WindowBreakpoints.Medium
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -116,7 +117,6 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
         else -> null
     }
 
-    LaunchedEffect(Unit) { viewModel.refreshGreeting() }
 
     LaunchedEffect(selectedGenreId) {
         listState.scrollToItem(0)
@@ -149,20 +149,20 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
         ApplicationMainBar(
             backButton = false,
             title = {
-                val greeting by viewModel.greeting.collectAsStateWithLifecycle()
-                Text(
-                    stringResource(
-                        when (greeting) {
-                            HomeGreeting.Morning -> Res.string.home_greeting_morning
-                            HomeGreeting.Afternoon -> Res.string.home_greeting_afternoon
-                            HomeGreeting.Evening -> Res.string.home_greeting_evening
-                            HomeGreeting.Night -> Res.string.home_greeting_night
-                        }
-                    ),
-                    style = if (isSmallScreen) AppTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold)
-                    else AppTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = AppTheme.colors.onSurface
-                )
+                val profile by profileViewModel.uiState.collectAsStateWithLifecycle()
+                ProfileHeaderTitle(profile.account, onClick = profileViewModel::openSheet, large = isSmallScreen)
+                if (profile.isSheetOpen) {
+                    ProfileSheet(
+                        state = profile,
+                        onDismiss = profileViewModel::closeSheet,
+                        onSignIn = profileViewModel::signIn,
+                        onSignOut = profileViewModel::signOut,
+                        onSelectService = profileViewModel::selectService,
+                        onAddService = {
+                            profileViewModel.closeSheet()
+                            navigationCommands.navigateTo(Routes.Plugins)
+                        })
+                }
             },
             actions = {
                 if (isSmallScreen) {

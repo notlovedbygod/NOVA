@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -63,19 +64,8 @@ class MetadataAuthViewModel(
         MetadataAuthUiState(loginRequired = loginRequired, pluginName = name, isLoggingIn = loggingIn)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MetadataAuthUiState())
 
-    private fun loginRequiredFlow(service: org.spotube.spotube.core.zipline.PluginService): Flow<Boolean> = flow {
-        val requiresAuth = try {
-            service.use { coreAPI.requiresAuthentication }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            false
-        }
-        if (!requiresAuth) {
-            emit(false)
-        } else {
-            service.loggedInFlow.collect { emit(!it) }
-        }
-    }
+    private fun loginRequiredFlow(service: org.spotube.spotube.core.zipline.PluginService): Flow<Boolean> =
+        service.authStateFlow().map { it.requiresAuth && !it.isLoggedIn }
 
     fun login() {
         if (isLoggingIn.value) return

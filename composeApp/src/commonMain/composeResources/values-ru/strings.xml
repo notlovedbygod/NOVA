@@ -1035,4 +1035,12 @@
     <string name="widget_config_show_shuffle_repeat">Перемешивание и повтор</string>
     <string name="widget_config_show_shuffle_repeat_subtitle">На больших размерах; кнопки, которые не помещаются, скрываются</string>
     <string name="widget_config_save">Сохранить</string>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_open">Открыть профиль</string>
+    <string name="profile_app_name">NOVA</string>
+    <string name="profile_signed_out">Вход не выполнен</string>
+    <string name="profile_no_service">Сервис не выбран</string>
+    <string name="profile_services_title">Сервисы</string>
+    <string name="profile_services_caption">Откуда NOVA берёт музыку, поиск и рекомендации. Активен один сервис.</string>
+    <string name="profile_add_service">Добавить сервис</string>
 </resources>

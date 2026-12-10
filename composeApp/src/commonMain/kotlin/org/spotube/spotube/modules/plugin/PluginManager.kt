@@ -149,6 +149,12 @@ class PluginManager(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + pluginExceptionHandler)
     private val pluginsDir = "${paths.getApplicationDataDirPath()}/plugins".toPath()
     val pluginsDirPath: Path get() = pluginsDir
+
+    /** The installed plugin's own logo file, or null when it ships none. */
+    fun logoPath(pluginId: String): Path? {
+        val path = pluginsDirPath / pluginId.toPath() / "logo.png".toPath()
+        return if (FileSystem.SYSTEM.exists(path)) path else null
+    }
     private val httpClient get() = httpClientFactory.default
 
     enum class InstallPromptKind {

@@ -1,9 +1,21 @@
-# NOVA 1.1.4
+# NOVA 1.1.5
 
 <!-- nova-summary
-en: The seek bar no longer gets stuck at a wrong place
-ru: Полоса перемотки больше не застревает не на своём месте
+en: Your account name on Home and a Profile with your music services
+ru: Имя аккаунта на главной и «Профиль» с музыкальными сервисами
 -->
+
+<details>
+<summary><b>NOVA 1.1.5</b></summary>
+
+* **Your name instead of "Good afternoon".** The top of Home now shows the name and picture of the account you are
+  signed in with; signed out (or with no music service), it says NOVA.
+* **Profile.** Tap your name or picture: the Profile shows who is signed in to which service, with Log in / Log out,
+  and every installed music service. Tap one to make it the active service (NOVA uses one at a time); "Add a service"
+  opens Plugins, where services such as YouTube Music or SoundCloud can be installed from community plugins. Those
+  plugins are made by other people, not by NOVA, so how well they work depends on them.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.1.4</b></summary>

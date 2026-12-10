@@ -99,3 +99,6 @@ that produced this fork (see TEST_RESULTS.md).
 25. Seek bar: in the phone player, start a swipe down (close) or up (scroll to lyrics) with the finger on the right part
     of the seek bar; let the track play: the bar follows the time and the track didn't jump. Dragging the bar and
     tapping it still seek.
+26. Home heading: signed in to Spotify, the top of Home shows your Spotify name and picture; after Log out it shows
+    NOVA. Tap it: the Profile opens with the account, Log in / Log out works, the installed services are listed with a
+    tick on the active one; tapping another service switches to it; "Add a service" opens Plugins.

@@ -52,6 +52,23 @@ data class PluginAuthState(
     val requiresAuth: Boolean = false,
     val isLoggedIn: Boolean = false)
 
+/**
+ * Whether this running plugin needs an account and is signed in. Falls back to "no account" when the service
+ * is stopped while asking (the selection changed); the next service emission brings the real state.
+ */
+fun PluginService.authStateFlow(): Flow<PluginAuthState> = flow {
+    val requiresAuth = try {
+        use { coreAPI.requiresAuthentication }
+    } catch (e: Exception) {
+        if (e is CancellationException) throw e
+        false
+    }
+    emit(PluginAuthState(requiresAuth = requiresAuth, isLoggedIn = false))
+    if (requiresAuth) {
+        loggedInFlow.collect { loggedIn -> emit(PluginAuthState(requiresAuth = true, isLoggedIn = loggedIn)) }
+    }
+}
+
 data class PluginListItem(
     val plugin: PluginEntry,
     val isSelected: Boolean,
@@ -301,32 +318,10 @@ class PluginViewModel(
                 ?.key
             ability?.let { services?.get(it) }
         }.distinctUntilChanged()
-            .flatMapLatest { service ->
-                if (service == null) return@flatMapLatest flowOf(PluginAuthState())
-                flow {
-                    val requiresAuth = try {
-                        service.use { coreAPI.requiresAuthentication }
-                    } catch (e: Exception) {
-                        if (e is CancellationException) throw e
-                        // Service may have been stopped/closed concurrently when the
-                        // plugin selection changed. Fall back to a default state and wait
-                        // for the next service emission.
-                        false
-                    }
-                    emit(PluginAuthState(requiresAuth = requiresAuth, isLoggedIn = false))
-                    if (requiresAuth) {
-                        service.loggedInFlow.collect { loggedIn ->
-                            emit(PluginAuthState(requiresAuth = true, isLoggedIn = loggedIn))
-                        }
-                    }
-                }
-            }
+            .flatMapLatest { service -> service?.authStateFlow() ?: flowOf(PluginAuthState()) }
     }
 
-    private fun getLogoPath(pluginId: String): Path? {
-        val path = pluginManager.pluginsDirPath / pluginId.toPath() / "logo.png".toPath()
-        return if (FileSystem.SYSTEM.exists(path)) path else null
-    }
+    private fun getLogoPath(pluginId: String): Path? = pluginManager.logoPath(pluginId)
 
     private fun findAbilityForPlugin(pluginId: String): PluginAbility? {
         val state = pluginManagerSnapshot.value.state as? PluginManagerStates.Data

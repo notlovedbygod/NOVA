@@ -1021,10 +1021,14 @@
 
     <!-- Home -->
     <string name="home_title_browse">Browse</string>
-    <string name="home_greeting_morning">Good morning</string>
-    <string name="home_greeting_afternoon">Good afternoon</string>
-    <string name="home_greeting_evening">Good evening</string>
-    <string name="home_greeting_night">Good night</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_open">Open profile</string>
+    <string name="profile_app_name">NOVA</string>
+    <string name="profile_signed_out">Not signed in</string>
+    <string name="profile_no_service">No service selected</string>
+    <string name="profile_services_title">Services</string>
+    <string name="profile_services_caption">Where NOVA gets music, search and recommendations. One service is active at a time.</string>
+    <string name="profile_add_service">Add a service</string>
 
     <!-- Lyrics -->
     <string name="lyrics_mode_synced">Synced</string>
