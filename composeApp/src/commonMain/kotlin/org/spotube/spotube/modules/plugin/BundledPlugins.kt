@@ -40,11 +40,17 @@ import spotube.composeapp.generated.resources.Res
 data class BundledPlugin(
     /** Compose resource path of the archive, e.g. `files/plugins/spotify.smplug`. */
     val resourcePath: String,
+    /** May become the metadata service on a fresh install; only one bundled plugin should say so. */
+    val defaultForMetadata: Boolean = false,
 )
 
 /** Plugins NOVA ships with. Their source, version and local patches are recorded in PLUGIN_INTEGRATION.md. */
 val BUNDLED_PLUGINS = listOf(
-    BundledPlugin(resourcePath = "files/plugins/spotify.smplug"),
+    // First: on a fresh install it becomes the active metadata service. The others are only installed, ready to
+    // pick (and sign in to) from the Profile.
+    BundledPlugin(resourcePath = "files/plugins/spotify.smplug", defaultForMetadata = true),
+    BundledPlugin(resourcePath = "files/plugins/youtube-music.smplug"),
+    BundledPlugin(resourcePath = "files/plugins/soundcloud.smplug"),
 )
 
 /** What to do with one bundled plugin at start-up. */
@@ -70,11 +76,13 @@ fun decideBundledPluginAction(
     installed: PluginEntry?,
     seededVersion: String?,
     metadataProviderSelected: Boolean,
+    defaultForMetadata: Boolean = true,
 ): BundledPluginAction {
     if (installed == null) {
         if (seededVersion != null) return BundledPluginAction.Skip
         return BundledPluginAction.Install(
-            selectForMetadata = !metadataProviderSelected && PluginAbility.METADATA in bundled.abilities)
+            selectForMetadata = defaultForMetadata && !metadataProviderSelected &&
+                PluginAbility.METADATA in bundled.abilities)
     }
     val bundledVersion = bundled.version.toSemVerOrNull() ?: return BundledPluginAction.Skip
     val installedVersion = installed.version.toSemVerOrNull() ?: return BundledPluginAction.Skip
@@ -121,6 +129,7 @@ class BundledPluginInstaller(
             installed = state.plugins.firstOrNull { it.id == entry.id },
             seededVersion = seeded[entry.id],
             metadataProviderSelected = PluginAbility.METADATA in state.selectedPlugins,
+            defaultForMetadata = bundled.defaultForMetadata,
         )
         logger.i { "Bundled plugin ${entry.name} ${entry.version}: $action" }
         when (action) {

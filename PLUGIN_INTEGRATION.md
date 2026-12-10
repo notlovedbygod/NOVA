@@ -85,3 +85,33 @@ Known limitations and risks (from reading the plugin source):
   is updated by shipping a new `spotify.smplug` with NOVA. A copy the user installed from elsewhere (another
   version) still gets upstream updates.
 * Metadata only: playback depends on the audio plugin finding a matching stream.
+
+# YouTube Music and SoundCloud plugins (bundled since 1.1.6)
+
+| | YouTube Music | SoundCloud |
+|---|---|---|
+| Source | [piper-plumber/spotube-plugin-youtube-music](https://github.com/piper-plumber/spotube-plugin-youtube-music) | [artemkaVG/spotube-plugin-soundcloud](https://github.com/artemkaVG/spotube-plugin-soundcloud) |
+| Commit | `0e706ce4a500025a4cb7fd08ca4f3b5b0097cccd` (0.2.1) | `9e425792c581294ded7b169a4f2235e90bc7f2b9` (0.1.0) |
+| License | AGPL-3.0-or-later | AGPL-3.0-or-later |
+| Plugin API | 0.1.0 (accepted by host 0.2.0) | 0.1.0 |
+| Capabilities | `persistent_storage`, `network_requests`, `webview` | `network_requests` |
+| Cookie domains | `music.youtube.com`, `accounts.google.com` | none |
+| Account | required (Google sign-in in the app's WebView) | none (`requiresAuthentication = false`) |
+| Archive | `files/plugins/youtube-music.smplug` | `files/plugins/soundcloud.smplug` |
+
+Both are metadata providers only; audio still comes from the audio plugin (NewPipe by default).
+
+NOVA patch `tools/nova/youtube-music-plugin-patches/0001-no-session-logging-no-upstream-updates.patch`: upstream
+logs the whole stored session (Google cookies, dataSyncId, visitorData) and every login URL to the console, which
+reaches the app log; the patch removes those values from the messages. It also returns no update from
+`checkPluginUpdates`, so the patched build is never replaced by an unpatched upstream release (NOVA ships updates).
+SoundCloud is built unchanged (it has no update check and logs no credentials).
+
+Build: `tools/nova/build-extra-plugins.sh` (pinned commits, patch, placeholder test-only BuildKonfig values for
+YouTube Music, production task, copies both archives into the resources). Installed by `BundledPluginInstaller`
+like Spotify, but never selected automatically: only the Spotify entry has `defaultForMetadata = true`
+(`BundledPluginArchivesTest` checks the archives and that rule). The Profile's "Log in" selects the service and
+starts its sign-in once it has started (after a 1 s grace period, so a restored session isn't asked again).
+
+SHA-256 (1.1.6): YouTube Music `1e40087583f0f54cfd7f52c30ad1d2f788f0f9f56d35a00b491153d8a97d3f75`,
+SoundCloud `3f0edd4f0e95dd64872b93c3182f4ea76e8c4ea79a8bdfb5953aea993ce4846b`.

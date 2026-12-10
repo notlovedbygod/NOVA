@@ -1,9 +1,23 @@
-# NOVA 1.1.5
+# NOVA 1.1.6
 
 <!-- nova-summary
-en: Your account name on Home, a Profile with your music services, updates that download by themselves
-ru: Имя аккаунта на главной, «Профиль» с музыкальными сервисами, обновления скачиваются сами
+en: YouTube Music and SoundCloud built in: pick them in the Profile and sign in right away
+ru: YouTube Music и SoundCloud встроены: выберите в «Профиле» и сразу входите
 -->
+
+<details>
+<summary><b>NOVA 1.1.6</b></summary>
+
+* **YouTube Music and SoundCloud out of the box.** Both now come with NOVA, next to Spotify. Open the Profile (your
+  name at the top of Home): YouTube Music has "Log in", which makes it the active service and opens Google's sign-in
+  page right away; SoundCloud has "Use" (it needs no account: charts, search, artists, albums, playlists). Spotify
+  stays the default; switching back is one tap. Nothing to install or set up.
+* Both are community plugins (AGPL), shipped as pinned builds. NOVA's YouTube Music build never writes your Google
+  session to the app log and takes its updates from NOVA releases only.
+* If Google refuses the sign-in inside the app ("This browser or app may not be secure"), that is Google's rule for
+  embedded browsers and NOVA can't change it.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.1.5</b></summary>

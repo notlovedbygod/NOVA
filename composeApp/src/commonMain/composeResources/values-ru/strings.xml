@@ -1049,5 +1049,6 @@
     <string name="profile_no_service">Сервис не выбран</string>
     <string name="profile_services_title">Сервисы</string>
     <string name="profile_services_caption">Откуда NOVA берёт музыку, поиск и рекомендации. Активен один сервис.</string>
+    <string name="profile_use_service">Выбрать</string>
     <string name="profile_add_service">Добавить сервис</string>
 </resources>

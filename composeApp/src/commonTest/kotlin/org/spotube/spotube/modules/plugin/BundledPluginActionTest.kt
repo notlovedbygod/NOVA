@@ -75,4 +75,13 @@ class BundledPluginActionTest {
     fun unparsableVersionsAreSkipped() {
         assertEquals(BundledPluginAction.Skip, decideBundledPluginAction(spotify("dev"), spotify("1.0.0"), null, true))
     }
+
+    @Test
+    fun onlyTheDefaultBundledPluginIsSelected() {
+        assertEquals(
+            BundledPluginAction.Install(selectForMetadata = false),
+            decideBundledPluginAction(
+                spotify(), installed = null, seededVersion = null, metadataProviderSelected = false,
+                defaultForMetadata = false))
+    }
 }

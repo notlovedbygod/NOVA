@@ -1035,6 +1035,7 @@
     <string name="profile_no_service">No service selected</string>
     <string name="profile_services_title">Services</string>
     <string name="profile_services_caption">Where NOVA gets music, search and recommendations. One service is active at a time.</string>
+    <string name="profile_use_service">Use</string>
     <string name="profile_add_service">Add a service</string>
 
     <!-- Lyrics -->

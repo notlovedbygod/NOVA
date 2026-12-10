@@ -107,3 +107,6 @@ that produced this fork (see TEST_RESULTS.md).
     Install updates over the old version with data kept; Windows: Restart installs without the wizard and NOVA opens
     again; Later, then close NOVA: the next start is the new version. Settings → Updates → Download updates
     automatically off: only the old dialog appears.
+28. Profile → YouTube Music → Log in: it becomes the active service and Google's sign-in opens; after sign-in Home
+    shows your YouTube Music name and content. SoundCloud → Use: charts/search work without an account. Spotify →
+    Log in/✓ switches back. On a fresh install Spotify is still the active service.

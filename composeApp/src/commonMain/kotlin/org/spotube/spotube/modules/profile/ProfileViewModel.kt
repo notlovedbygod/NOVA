@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
@@ -33,13 +34,17 @@ import okio.Path
 import org.spotube.spotube.core.webview.WebViewController
 import org.spotube.spotube.modules.plugin.PluginAbility
 import org.spotube.spotube.modules.plugin.PluginAuthState
+import org.spotube.spotube.modules.plugin.PluginCapability
 import org.spotube.spotube.modules.plugin.PluginEntry
 import org.spotube.spotube.modules.plugin.PluginManager
 import org.spotube.spotube.modules.plugin.PluginManagerStates
 import org.spotube.spotube.modules.plugin.authStateFlow
 
 /** One installed music service (metadata plugin) in the profile sheet. */
-data class ProfileService(val plugin: PluginEntry, val logoPath: Path?, val isActive: Boolean)
+data class ProfileService(val plugin: PluginEntry, val logoPath: Path?, val isActive: Boolean) {
+    /** Services that sign in through a web page (WebView) say "Log in"; the others just get picked. */
+    val signsIn: Boolean get() = PluginCapability.WEBVIEW in plugin.capabilities
+}
 
 data class ProfileUiState(
     val account: ProfileAccount? = null,
@@ -70,13 +75,16 @@ internal fun profileUiState(
     isSheetOpen = isSheetOpen)
 
 /** The Home header's account button and its profile sheet: who is signed in, and which service NOVA uses. */
-@OptIn(ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalCoroutinesApi::class, kotlinx.coroutines.FlowPreview::class)
 class ProfileViewModel(
     private val pluginManager: PluginManager,
     private val webViewController: WebViewController,
     currentAccount: CurrentAccount,
 ) : ViewModel() {
     private val authBusy = MutableStateFlow(false)
+
+    /** A service picked from the sheet whose sign-in should start as soon as it is running. */
+    private var signInAfterSelect: String? = null
     private val sheetOpen = MutableStateFlow(false)
 
     private val activePlugin = combine(pluginManager.state, pluginManager.metadataPlugins) { state, plugins ->
@@ -96,8 +104,32 @@ class ProfileViewModel(
 
     fun closeSheet() = sheetOpen.update { false }
 
+    init {
+        // Picking a service that needs an account goes straight on to its sign-in page once it has started.
+        viewModelScope.launch {
+            combine(pluginManager.state, authState) { state, auth ->
+                (state as? PluginManagerStates.Data)?.selectedPlugins?.get(PluginAbility.METADATA)?.id to auth
+            }
+                // A just-started plugin restores its saved session in the background: give it a moment, so a
+                // service that is already signed in doesn't open its login page again.
+                .debounce(1_000)
+                .collect { (activeId, auth) ->
+                val pending = signInAfterSelect ?: return@collect
+                if (activeId != pending || !auth.requiresAuth) return@collect
+                signInAfterSelect = null
+                if (!auth.isLoggedIn) signIn()
+            }
+        }
+    }
+
+    /** Makes [plugin] the active service and, when it needs an account and isn't signed in, opens its sign-in. */
     fun selectService(plugin: PluginEntry) {
-        if (uiState.value.services.any { it.isActive && it.plugin.id == plugin.id }) return
+        val active = uiState.value.services.any { it.isActive && it.plugin.id == plugin.id }
+        if (active) {
+            if (uiState.value.canSignIn && !uiState.value.isSignedIn) signIn()
+            return
+        }
+        signInAfterSelect = plugin.id.takeIf { PluginCapability.WEBVIEW in plugin.capabilities }
         pluginManager.setSelectedPlugin(PluginAbility.METADATA, plugin)
     }
 

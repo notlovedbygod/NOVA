@@ -10,18 +10,19 @@ import org.spotube.spotube.core.ui.theming.ThemeGallery
 import org.spotube.spotube.core.ui.theming.appBackground
 import org.spotube.spotube.core.ui.theming.engine.BuiltInThemes
 import org.spotube.spotube.modules.plugin.PluginAbility
+import org.spotube.spotube.modules.plugin.PluginCapability
 import org.spotube.spotube.modules.plugin.PluginEntry
 import java.io.File
 import kotlin.test.Test
 
 /** Renders the Home account heading and the profile sheet (NOVA theme) as PNGs in build/profile for review. */
 class ProfileGalleryTest {
-    private fun plugin(name: String) = PluginEntry(
+    private fun plugin(name: String, signsIn: Boolean = true) = PluginEntry(
         name = name, version = "1.0.0", apiVersion = "2.0.0", description = "", author = "someone",
-        capabilities = emptyList(), abilities = listOf(PluginAbility.METADATA), contact = "", repository = "",
+        capabilities = if (signsIn) listOf(PluginCapability.WEBVIEW) else emptyList(), abilities = listOf(PluginAbility.METADATA), contact = "", repository = "",
         bugs = "", license = "")
 
-    private val services = listOf(plugin("Spotify"), plugin("YouTube Music"), plugin("SoundCloud"))
+    private val services = listOf(plugin("Spotify"), plugin("YouTube Music"), plugin("SoundCloud", signsIn = false))
 
     @Test
     fun renderProfile() {

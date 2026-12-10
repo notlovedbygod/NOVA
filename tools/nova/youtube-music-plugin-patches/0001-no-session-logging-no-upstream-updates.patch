@@ -1,0 +1,92 @@
+diff --git a/spotube_plugin_youtube_music/src/commonMain/kotlin/io/github/piper_plumber/spotube_plugin_youtube_music/metadata/RealCoreAPI.kt b/spotube_plugin_youtube_music/src/commonMain/kotlin/io/github/piper_plumber/spotube_plugin_youtube_music/metadata/RealCoreAPI.kt
+index 7cfa55f..69edad6 100644
+--- a/spotube_plugin_youtube_music/src/commonMain/kotlin/io/github/piper_plumber/spotube_plugin_youtube_music/metadata/RealCoreAPI.kt
++++ b/spotube_plugin_youtube_music/src/commonMain/kotlin/io/github/piper_plumber/spotube_plugin_youtube_music/metadata/RealCoreAPI.kt
+@@ -60,7 +60,6 @@ class RealCoreAPI(
+         val sessionData = SessionData(cookieHeaderStr, dataSyncId, visitorData)
+         val sessionDataStr = Json.encodeToString(sessionData)
+ 
+-        logger.d { "Session data to store: $sessionDataStr" }
+         storage.putString("youtube_music_session_data", sessionDataStr)
+ 
+         youTube.cookie = sessionData.cookies
+@@ -77,7 +76,7 @@ class RealCoreAPI(
+         }
+         val sessionData = Json.decodeFromString<SessionData>(sessionDataStr)
+ 
+-        logger.d { "Restoring session data: $sessionData" }
++        logger.d { "Restoring session data" }
+ 
+         youTube.cookie = sessionData.cookies
+         youTube.dataSyncId = sessionData.dataSyncId
+@@ -90,46 +89,8 @@ class RealCoreAPI(
+ 
+     override val requiresAuthentication = true
+ 
+-    override suspend fun checkPluginUpdates(currentVersion: SemVer): PluginUpdateInfo? {
+-        return try {
+-            val response = youTube.innerTube.httpClientAPI.request(
+-                method = HttpMethod.Get,
+-                url = LATEST_RELEASE_URL,
+-                requestHeaders = mapOf(
+-                    "Accept" to "application/vnd.github+json",
+-                    "User-Agent" to "spotube-plugin-youtube-music",
+-                ),
+-                body = null,
+-            )
+-            if (response.statusCode != 200 || response.body == null) {
+-                logger.d { "Update check failed with HTTP ${response.statusCode}" }
+-                return null
+-            }
+-
+-            val release = Json.parseToJsonElement(response.body!!).jsonObject
+-            val tag = release["tag_name"]?.jsonPrimitive?.contentOrNull ?: return null
+-            val latest = SemVer.parse(tag.trim().removePrefix("v").removePrefix("V"))
+-
+-            if (latest <= currentVersion) {
+-                logger.d { "Plugin is up to date ($currentVersion >= $latest)" }
+-                return null
+-            }
+-
+-            val assets = release["assets"]?.jsonArray.orEmpty().map { it.jsonObject }
+-            val asset = assets.firstOrNull { it["name"]?.jsonPrimitive?.contentOrNull == "plugin.smplug" }
+-                ?: assets.firstOrNull { it["name"]?.jsonPrimitive?.contentOrNull?.endsWith(".smplug") == true }
+-                ?: return null
+-
+-            PluginUpdateInfo(
+-                latestVersion = latest.toString(),
+-                directDownloadUrl = asset["browser_download_url"]!!.jsonPrimitive.content,
+-                releaseNotes = release["body"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+-            )
+-        } catch (e: Exception) {
+-            logger.d { "Update check failed: ${e.message}" }
+-            null
+-        }
+-    }
++    // NOVA ships this plugin with its own patches; updates come with NOVA releases, not from upstream.
++    override suspend fun checkPluginUpdates(currentVersion: SemVer): PluginUpdateInfo? = null
+ 
+     override fun supportMarkdownText(currentVersion: SemVer): String {
+         return "PLS SUPPORT THIS PLUGIN"
+@@ -146,7 +107,7 @@ class RealCoreAPI(
+                 logger.d { "Webview created, waiting for URL change..." }
+                 webViewAPI.urlChangeFlow()
+             }.onEach {
+-                logger.d { "URL changed: $it" }
++                logger.d { "URL changed" }
+                 if (it.startsWith("https://music.youtube.com")) {
+                     logger.d { "Login page loaded, waiting for cookies..." }
+                     val cookies = webViewAPI.getCookies("https://music.youtube.com")
+@@ -160,10 +121,10 @@ class RealCoreAPI(
+                     val visitorData =
+                         webViewAPI.evaluateJavaScript("window.yt.config_.VISITOR_DATA")
+                     if (dataSyncId == null || visitorData == null) {
+-                        logger.d { "dataSyncId=$dataSyncId or visitorData=$visitorData. But one is null, waiting for next URL change..." }
++                        logger.d { "dataSyncId or visitorData missing, waiting for next URL change..." }
+                         return@onEach
+                     }
+-                    logger.d { "dataSyncId=$dataSyncId, visitorData=$visitorData. Storing session data..." }
++                    logger.d { "Got dataSyncId and visitorData. Storing session data..." }
+ 
+                     webViewAPI.exitWebView()
+                     storeSession(cookies, dataSyncId, visitorData)

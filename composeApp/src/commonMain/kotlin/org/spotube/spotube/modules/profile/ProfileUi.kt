@@ -67,6 +67,7 @@ import spotube.composeapp.generated.resources.profile_services_caption
 import spotube.composeapp.generated.resources.profile_services_title
 import spotube.composeapp.generated.resources.profile_signed_out
 import spotube.composeapp.generated.resources.profile_title
+import spotube.composeapp.generated.resources.profile_use_service
 
 /** Home's heading: the account's picture and name (or "NOVA" when signed out); opens the profile sheet. */
 @Composable
@@ -234,6 +235,12 @@ private fun ServiceRow(service: ProfileService, onClick: () -> Unit) {
                 contentDescription = null,
                 modifier = Modifier.size(22.dp),
                 tint = AppTheme.colors.primary)
+        } else {
+            MillenniumButton(onClick = onClick, style = MillenniumButtonStyle.Secondary) {
+                Text(
+                    stringResource(if (service.signsIn) Res.string.plugin_action_login else Res.string.profile_use_service),
+                    style = AppTheme.typography.labelLarge)
+            }
         }
     }
 }
