@@ -39,6 +39,12 @@ internal expect object AppUpdatePlatform {
      * service (progress notification, cancel, "tap to install"); elsewhere the process keeps running anyway.
      */
     fun onDownloadStarted()
+
+    /** Whether a downloaded update can be installed quietly when NOVA quits ([installOnExit]). */
+    val installsOnExit: Boolean
+
+    /** Arranges for [file] to be installed quietly when NOVA quits. Only called where [installsOnExit]. */
+    fun installOnExit(file: Path)
 }
 
 /**
@@ -49,7 +55,8 @@ internal fun isAppUpdateDialogShown(
     update: AvailableAppUpdate?,
     state: AppUpdateInstallState,
     sentToBackground: Boolean): Boolean =
-    update != null && !(sentToBackground && state is AppUpdateInstallState.Downloading)
+    update != null &&
+        !(sentToBackground && (state is AppUpdateInstallState.Downloading || state is AppUpdateInstallState.Ready))
 
 /** The parts of a release a platform needs, picked from the GitHub release JSON. Pure, so it is unit-testable. */
 internal data class UpdateDownload(val asset: GitHubReleaseAsset, val checksums: GitHubReleaseAsset)

@@ -72,6 +72,11 @@ internal actual object AppUpdatePlatform {
         }
     }
 
+    // Android installs only after the user taps Install: a silent update would restart NOVA mid-song.
+    actual val installsOnExit: Boolean = false
+
+    actual fun installOnExit(file: Path) = Unit
+
     actual fun onDownloadStarted() {
         val context = GlobalContext.get().get<Context>()
         try {

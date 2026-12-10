@@ -17,6 +17,7 @@
 
 package org.spotube.spotube.modules.update
 
+import okio.Path.Companion.toPath
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -49,5 +50,12 @@ class AppUpdateDialogVisibilityTest {
         assertTrue(isAppUpdateDialogShown(update, AppUpdateInstallState.Installing, sentToBackground = true))
         assertTrue(isAppUpdateDialogShown(update, AppUpdateInstallState.Failed("x"), sentToBackground = true))
         assertTrue(isAppUpdateDialogShown(update, AppUpdateInstallState.Idle, sentToBackground = true))
+    }
+
+    @Test
+    fun readyUpdateShowsUntilPostponed() {
+        val ready = AppUpdateInstallState.Ready("/tmp/nova.apk".toPath())
+        assertTrue(isAppUpdateDialogShown(update, ready, sentToBackground = false))
+        assertFalse(isAppUpdateDialogShown(update, ready, sentToBackground = true))
     }
 }

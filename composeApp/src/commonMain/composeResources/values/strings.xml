@@ -780,6 +780,13 @@
     <string name="app_update_installing">Installing… Confirm the installation if the system asks. NOVA may close to finish the update.</string>
     <string name="app_update_action_open_page">Open download page</string>
     <string name="app_update_action_background">In background</string>
+    <string name="app_update_ready">The update is downloaded. Install it now? Playback stops for a moment while NOVA restarts.</string>
+    <string name="app_update_ready_on_exit">The update is downloaded. Restart NOVA now, or it installs by itself the next time you close NOVA.</string>
+    <string name="app_update_action_later">Later</string>
+    <string name="app_update_action_install">Install</string>
+    <string name="app_update_action_restart">Restart</string>
+    <string name="settings_auto_download_updates_title">Download updates automatically</string>
+    <string name="settings_auto_download_updates_subtitle">New versions download in the background; you choose when to install. On Windows they also install when you close NOVA.</string>
     <string name="notification_update_channel_name">App updates</string>
     <string name="notification_update_channel_description">Progress of NOVA update downloads</string>
     <string name="notification_update_downloading">Downloading NOVA %1$s</string>

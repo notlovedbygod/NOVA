@@ -110,6 +110,15 @@ class AppUpdateDownloadService : Service(), KoinComponent {
                     this, getString(Res.string.notification_update_failed), end.message,
                     AppUpdateNotifications.openApp(this)))
         }
+        // Downloaded in the background: tapping opens NOVA with the update dialog and its Install button.
+        if (end is AppUpdateInstallState.Ready && !isAppInForeground()) {
+            AppUpdateNotifications.notify(
+                manager, AppUpdateNotifications.RESULT_ID,
+                AppUpdateNotifications.result(
+                    this, getString(Res.string.notification_update_ready, version),
+                    getString(Res.string.notification_update_tap_to_install),
+                    AppUpdateNotifications.openApp(this)))
+        }
         stopSelf()
     }
 

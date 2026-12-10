@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import org.spotube.spotube.core.ui.theming.ThemeGallery
 import org.spotube.spotube.core.ui.theming.appBackground
 import org.spotube.spotube.core.ui.theming.engine.BuiltInThemes
+import okio.Path.Companion.toPath
 import java.io.File
 import kotlin.test.Test
 
@@ -42,13 +43,14 @@ class AppUpdateDialogGalleryTest {
         listOf(
             "idle" to AppUpdateInstallState.Idle,
             "downloading" to AppUpdateInstallState.Downloading(0.42f),
+            "ready" to AppUpdateInstallState.Ready("nova.apk".toPath()),
         ).forEach { (name, state) ->
             for (dark in listOf(true, false)) {
                 ThemeGallery.renderContent(
                     theme, dark, File("build/update-dialog/$name-${if (dark) "dark" else "light"}.png"),
                     width = 420, height = 860) {
                     Box(Modifier.fillMaxSize().appBackground()) {
-                        AppUpdateDialog(update, state, {}, {}, {}, {}, {}, {})
+                        AppUpdateDialog(update, state, {}, {}, {}, {}, {}, {}, {})
                     }
                 }
             }

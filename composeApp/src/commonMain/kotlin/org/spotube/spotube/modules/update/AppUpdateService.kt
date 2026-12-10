@@ -43,6 +43,7 @@ import okio.FileSystem
 import okio.HashingSink
 import okio.Path
 import okio.Path.Companion.toPath
+import okio.blackholeSink
 import okio.buffer
 import okio.use
 import org.koin.core.component.KoinComponent
@@ -71,13 +72,17 @@ data class AvailableAppUpdate(
     /** The release page, opened where NOVA can't install the update itself. */
     val pageUrl: String,
     /** True when this platform downloads and installs the update in the app. */
-    val installsInApp: Boolean)
+    val installsInApp: Boolean,
+    /** True when a downloaded update is installed quietly once NOVA quits (Windows). */
+    val installsOnExit: Boolean = false)
 
 /** Progress of an in-app update, shown in the update dialog. */
 sealed interface AppUpdateInstallState {
     data object Idle : AppUpdateInstallState
     /** [fraction] is null while the size is unknown. */
     data class Downloading(val fraction: Float?) : AppUpdateInstallState
+    /** Downloaded and verified in the background; installs when the user says so (or, on Windows, on exit). */
+    data class Ready(val file: Path) : AppUpdateInstallState
     /** Handed to the system installer (Android asks for confirmation; Windows NOVA closes). */
     data object Installing : AppUpdateInstallState
     data class Failed(val message: String) : AppUpdateInstallState
@@ -142,14 +147,17 @@ class AppUpdateService(
 
     init {
         scope.launch {
-            // A download cut short when the process died, or an installer that already ran: no longer needed.
-            runCatching { fileSystem.deleteRecursively(updatesDir) }
-                .onFailure { logger.w(it) { "Couldn't clear old update downloads" } }
             try {
                 // Read directly from DataStore so the check honors persisted preferences,
                 // rather than the repository StateFlow's default value during startup.
                 val settings = settingsRepository.getCurrentSettings()
-                if (settings.autoCheckForUpdates) findUpdate(manual = false, ignoredTag = settings.ignoredAppUpdateVersion)
+                val update = if (settings.autoCheckForUpdates) {
+                    findUpdate(manual = false, ignoredTag = settings.ignoredAppUpdateVersion)
+                } else null
+                // Nothing newer: an installer left from an earlier update is no longer needed. A newer one is kept,
+                // so a postponed update isn't downloaded again on every start.
+                if (update == null) clearDownloads()
+                else if (settings.autoDownloadUpdates && update.installsInApp) downloadInBackground()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -202,7 +210,8 @@ class AppUpdateService(
             currentVersion = AppBuildInfo.VERSION,
             highlights = AppReleaseNotes.highlights(release.body.orEmpty(), getString(Res.string.app_update_summary_lang)),
             pageUrl = release.htmlUrl ?: "${AppBuildInfo.REPOSITORY_URL}/releases/tag/${release.tagName}",
-            installsInApp = download != null)
+            installsInApp = download != null,
+            installsOnExit = download != null && AppUpdatePlatform.installsOnExit)
         _availableUpdate.value = update
         return update
     }
@@ -243,7 +252,7 @@ class AppUpdateService(
 
     /**
      * Downloads, verifies and installs the update where the platform supports it; otherwise (or with no matching
-     * asset in the release) opens the release page.
+     * asset in the release) opens the release page. An update already downloaded in the background installs at once.
      */
     fun update() {
         val update = _availableUpdate.value ?: return
@@ -254,32 +263,74 @@ class AppUpdateService(
         }
         if (installJob?.isActive == true) return
         sentToBackground.value = false
+        val ready = _installState.value as? AppUpdateInstallState.Ready
         installJob = scope.launch {
-            try {
-                _installState.value = AppUpdateInstallState.Downloading(null)
-                AppUpdatePlatform.onDownloadStarted()
-                val file = try {
-                    downloadVerified(target)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: UpdateException) {
-                    throw e
-                } catch (e: Exception) {
-                    // Network / disk failures: report them as a download problem, not an installer one.
-                    throw UpdateException(getString(Res.string.app_update_error_download), e)
-                }
+            runUpdateStep(update) {
+                val file = ready?.file ?: fetch(target)
                 _installState.value = AppUpdateInstallState.Installing
                 AppUpdatePlatform.install(file)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: UpdateException) {
-                logger.w(e) { "App update to ${update.tag} failed" }
-                _installState.value = AppUpdateInstallState.Failed(e.message.orEmpty())
-            } catch (e: Exception) {
-                logger.w(e) { "App update to ${update.tag} failed" }
-                _installState.value = AppUpdateInstallState.Failed(getString(Res.string.app_update_error_install))
             }
         }
+    }
+
+    /**
+     * The automatic path: downloads the update quietly (Android shows its progress notification), then offers it with
+     * the dialog's Install / Restart. On Windows it is also installed quietly when NOVA quits.
+     */
+    private fun downloadInBackground() {
+        val update = _availableUpdate.value ?: return
+        val target = download ?: return
+        if (installJob?.isActive == true) return
+        sentToBackground.value = true
+        installJob = scope.launch {
+            runUpdateStep(update) {
+                val file = fetch(target)
+                if (update.installsOnExit) AppUpdatePlatform.installOnExit(file)
+                _installState.value = AppUpdateInstallState.Ready(file)
+                sentToBackground.value = false
+            }
+        }
+    }
+
+    /** Downloads and verifies [target], reporting progress; network and disk failures become a download error. */
+    private suspend fun fetch(target: UpdateDownload): Path {
+        _installState.value = AppUpdateInstallState.Downloading(null)
+        AppUpdatePlatform.onDownloadStarted()
+        return try {
+            downloadVerified(target)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: UpdateException) {
+            throw e
+        } catch (e: Exception) {
+            throw UpdateException(getString(Res.string.app_update_error_download), e)
+        }
+    }
+
+    private suspend fun runUpdateStep(update: AvailableAppUpdate, step: suspend () -> Unit) {
+        try {
+            step()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: UpdateException) {
+            logger.w(e) { "App update to ${update.tag} failed" }
+            sentToBackground.value = false
+            _installState.value = AppUpdateInstallState.Failed(e.message.orEmpty())
+        } catch (e: Exception) {
+            logger.w(e) { "App update to ${update.tag} failed" }
+            sentToBackground.value = false
+            _installState.value = AppUpdateInstallState.Failed(getString(Res.string.app_update_error_install))
+        }
+    }
+
+    private fun clearDownloads() {
+        runCatching { fileSystem.deleteRecursively(updatesDir) }
+            .onFailure { logger.w(it) { "Couldn't clear old update downloads" } }
+    }
+
+    /** Hides a downloaded update's dialog; it stays ready (and installs on exit where the platform does that). */
+    fun later() {
+        if (_installState.value is AppUpdateInstallState.Ready) sentToBackground.value = true
     }
 
     /** Hides the dialog while the download goes on; it comes back when the download ends. */
@@ -331,10 +382,13 @@ class AppUpdateService(
         val expected = AppUpdateAssets.checksumFor(sums, target.asset.name)
             ?: throw UpdateException(getString(Res.string.app_update_error_checksum))
 
-        val dir = updatesDir
-        fileSystem.deleteRecursively(dir)
-        fileSystem.createDirectories(dir)
+        // One folder per build (named by its checksum), so a newer release never reuses an older installer.
+        val dir = updatesDir / expected.take(16)
         val file = dir / target.asset.name
+        // Downloaded on an earlier start and postponed: use it again if it is still intact.
+        if (fileSystem.exists(file) && sha256(file) == expected) return file
+        clearDownloads()
+        fileSystem.createDirectories(dir)
         val actual = downloadClient.prepareGet(target.asset.downloadUrl).execute { response ->
             if (!response.status.isSuccess()) throw UpdateException(getString(Res.string.app_update_error_download))
             val total = target.asset.size.takeIf { it > 0 }
@@ -366,6 +420,12 @@ class AppUpdateService(
         }
         return file
     }
+
+    private fun sha256(file: Path): String =
+        HashingSink.sha256(blackholeSink()).use { sink ->
+            fileSystem.source(file).buffer().use { it.readAll(sink) }
+            sink.hash.hex()
+        }
 
     fun ignoreUpdate() {
         val update = _availableUpdate.value ?: return

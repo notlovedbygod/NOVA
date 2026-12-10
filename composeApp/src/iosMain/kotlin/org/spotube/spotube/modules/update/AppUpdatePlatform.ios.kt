@@ -26,5 +26,9 @@ internal actual object AppUpdatePlatform {
         throw UnsupportedOperationException("iOS updates come from AltStore / SideStore")
     }
 
+    actual val installsOnExit: Boolean = false
+
+    actual fun installOnExit(file: Path) = Unit
+
     actual fun onDownloadStarted() = Unit // iOS never downloads updates in the app.
 }

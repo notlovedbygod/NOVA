@@ -431,6 +431,13 @@
     <string name="app_update_installing">Установка… Подтвердите её, если система спросит. NOVA может закрыться, чтобы завершить обновление.</string>
     <string name="app_update_action_open_page">Открыть страницу загрузки</string>
     <string name="app_update_action_background">В фоне</string>
+    <string name="app_update_ready">Обновление скачано. Установить сейчас? Музыка ненадолго остановится, пока NOVA перезапускается.</string>
+    <string name="app_update_ready_on_exit">Обновление скачано. Перезапустите NOVA сейчас, или оно установится само, когда вы закроете NOVA.</string>
+    <string name="app_update_action_later">Позже</string>
+    <string name="app_update_action_install">Установить</string>
+    <string name="app_update_action_restart">Перезапустить</string>
+    <string name="settings_auto_download_updates_title">Скачивать обновления автоматически</string>
+    <string name="settings_auto_download_updates_subtitle">Новые версии скачиваются в фоне, а когда устанавливать — решаете вы. На Windows они также ставятся при закрытии NOVA.</string>
     <string name="notification_update_channel_name">Обновления приложения</string>
     <string name="notification_update_channel_description">Ход загрузки обновлений NOVA</string>
     <string name="notification_update_downloading">Загрузка NOVA %1$s</string>

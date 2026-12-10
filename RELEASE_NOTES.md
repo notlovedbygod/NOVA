@@ -1,8 +1,8 @@
 # NOVA 1.1.5
 
 <!-- nova-summary
-en: Your account name on Home and a Profile with your music services
-ru: Имя аккаунта на главной и «Профиль» с музыкальными сервисами
+en: Your account name on Home, a Profile with your music services, updates that download by themselves
+ru: Имя аккаунта на главной, «Профиль» с музыкальными сервисами, обновления скачиваются сами
 -->
 
 <details>
@@ -14,6 +14,12 @@ ru: Имя аккаунта на главной и «Профиль» с муз�
   and every installed music service. Tap one to make it the active service (NOVA uses one at a time); "Add a service"
   opens Plugins, where services such as YouTube Music or SoundCloud can be installed from community plugins. Those
   plugins are made by other people, not by NOVA, so how well they work depends on them.
+* **Updates without reinstalling (Android, Windows).** When a new version is out, NOVA downloads it in the background
+  and then asks: Android shows "Install" (and a notification if NOVA is closed), and the new version installs over
+  the old one, keeping your settings and sign-in; from the second update on Android 12+ it usually needs no extra
+  confirmation. On Windows, "Restart" installs it quietly without the setup wizard and opens NOVA again; "Later"
+  installs it quietly the next time you close NOVA, like Discord. Turn it off in Settings → Updates → Download
+  updates automatically. Starts working with the update after 1.1.5 (1.1.5 itself still installs the old way).
 
 </details>
 

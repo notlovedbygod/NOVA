@@ -42,6 +42,11 @@ import spotube.composeapp.generated.resources.settings_about_version_title
 import spotube.composeapp.generated.resources.settings_section_updates
 import spotube.composeapp.generated.resources.settings_updates_auto_check_subtitle
 import spotube.composeapp.generated.resources.settings_updates_auto_check_title
+import spotube.composeapp.generated.resources.settings_auto_download_updates_subtitle
+import spotube.composeapp.generated.resources.settings_auto_download_updates_title
+import org.spotube.spotube.modules.update.AppUpdatePlatform
+import androidx.compose.runtime.Composable
+import org.spotube.spotube.resources.iconsax.IconsaxImportArrow2
 
 internal fun LazyListScope.updatesSection(
     settings: UserSettings,
@@ -51,7 +56,7 @@ internal fun LazyListScope.updatesSection(
         settingsSectionHeader(Res.string.settings_section_updates)
     }
     settingsSectionCard(
-        items = listOf({
+        items = listOfNotNull<@Composable () -> Unit>({
             val info = settingsViewModel.appVersion
             SettingCardItem(
                 title = stringResource(Res.string.settings_about_version_title),
@@ -93,7 +98,20 @@ internal fun LazyListScope.updatesSection(
                     }
                 }
             )
-        })
+        }, if (AppUpdatePlatform.assetName == null) null else ({
+            SwitchSettingCard(
+                title = stringResource(Res.string.settings_auto_download_updates_title),
+                subtitle = stringResource(Res.string.settings_auto_download_updates_subtitle),
+                icon = {
+                    SettingsItemIcon(
+                        Iconsax.IconsaxImportArrow2,
+                        stringResource(Res.string.settings_auto_download_updates_title))
+                },
+                checked = settings.autoDownloadUpdates,
+                onCheckedChange = { enabled ->
+                    settingsViewModel.updateSettings { copy(autoDownloadUpdates = enabled) }
+                })
+        }))
     )
 }
 

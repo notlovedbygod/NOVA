@@ -54,6 +54,11 @@ import spotube.composeapp.generated.resources.app_update_dialog_whats_new
 import spotube.composeapp.generated.resources.app_update_downloading
 import spotube.composeapp.generated.resources.app_update_downloading_percent
 import spotube.composeapp.generated.resources.app_update_installing
+import spotube.composeapp.generated.resources.app_update_ready
+import spotube.composeapp.generated.resources.app_update_ready_on_exit
+import spotube.composeapp.generated.resources.app_update_action_later
+import spotube.composeapp.generated.resources.app_update_action_install
+import spotube.composeapp.generated.resources.app_update_action_restart
 import spotube.composeapp.generated.resources.common_cancel
 import spotube.composeapp.generated.resources.common_close
 import spotube.composeapp.generated.resources.common_retry
@@ -74,6 +79,7 @@ fun AppUpdateDialog(
     installState: AppUpdateInstallState,
     onDismiss: () -> Unit,
     onBackground: () -> Unit,
+    onLater: () -> Unit,
     onIgnore: () -> Unit,
     onUpdate: () -> Unit,
     onOpenPage: () -> Unit,
@@ -81,7 +87,12 @@ fun AppUpdateDialog(
     MillenniumAlertDialog(
         visible = true,
         // Closing during a download keeps it going; only the Cancel button stops it.
-        onDismissRequest = if (installState is AppUpdateInstallState.Downloading) onBackground else onDismiss,
+        // A downloaded update stays ready when the dialog is closed.
+        onDismissRequest = when (installState) {
+            is AppUpdateInstallState.Downloading -> onBackground
+            is AppUpdateInstallState.Ready -> onLater
+            else -> onDismiss
+        },
         modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
         title = { UpdateHeader(update) },
         content = {
@@ -95,6 +106,11 @@ fun AppUpdateDialog(
                     if (fraction != null) {
                         MillenniumProgress(progress = fraction, modifier = Modifier.fillMaxWidth())
                     }
+                }
+                is AppUpdateInstallState.Ready -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    BodyText(stringResource(
+                        if (update.installsOnExit) Res.string.app_update_ready_on_exit else Res.string.app_update_ready))
+                    Highlights(update, onShowNotes)
                 }
                 AppUpdateInstallState.Installing -> BodyText(stringResource(Res.string.app_update_installing))
                 is AppUpdateInstallState.Failed -> BodyText(installState.message)
@@ -116,6 +132,15 @@ fun AppUpdateDialog(
                 }
                 MillenniumButton(onClick = onBackground) {
                     Text(stringResource(Res.string.app_update_action_background))
+                }
+            }
+            is AppUpdateInstallState.Ready -> {
+                MillenniumButton(onClick = onLater, style = MillenniumButtonStyle.Secondary) {
+                    Text(stringResource(Res.string.app_update_action_later))
+                }
+                MillenniumButton(onClick = onUpdate) {
+                    Text(stringResource(
+                        if (update.installsOnExit) Res.string.app_update_action_restart else Res.string.app_update_action_install))
                 }
             }
             AppUpdateInstallState.Installing -> {

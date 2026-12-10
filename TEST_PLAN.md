@@ -102,3 +102,8 @@ that produced this fork (see TEST_RESULTS.md).
 26. Home heading: signed in to Spotify, the top of Home shows your Spotify name and picture; after Log out it shows
     NOVA. Tap it: the Profile opens with the account, Log in / Log out works, the installed services are listed with a
     tick on the active one; tapping another service switches to it; "Add a service" opens Plugins.
+27. Auto updates (needs a published release newer than the installed one): on start NOVA downloads it in the
+    background; Android: the dialog offers Later / Install (with NOVA in the background, a "ready" notification),
+    Install updates over the old version with data kept; Windows: Restart installs without the wizard and NOVA opens
+    again; Later, then close NOVA: the next start is the new version. Settings → Updates → Download updates
+    automatically off: only the old dialog appears.

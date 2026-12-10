@@ -25,17 +25,37 @@ internal actual object AppUpdatePlatform {
     actual val assetName: String? = if (isWindows) "NOVA-windows-x86_64-setup.exe" else null
     actual val checksumsName: String? = if (isWindows) "SHA256SUMS-windows.txt" else null
 
-    /**
-     * Starts the setup through the shell (`start`), so Windows shows its UAC prompt when the installer needs
-     * elevation (a plain ProcessBuilder launch fails with error 740), then quits so the files can be replaced.
-     */
+    /** Set once an installer was started, so the exit hook doesn't start it a second time. */
+    private val installerStarted = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    /** Restarts into the new version: quiet setup (no wizard), NOVA opens again when it's done. */
     actual suspend fun install(file: Path) {
         check(isWindows) { "In-app install is only supported on Windows" }
-        ProcessBuilder("cmd", "/c", "start", "\"\"", file.toString())
-            .redirectErrorStream(true)
-            .start()
-            .waitFor()
+        startQuietSetup(file, relaunch = true)?.waitFor()
         exitProcess(0)
+    }
+
+    actual val installsOnExit: Boolean = isWindows
+
+    /** Quiet setup without relaunch when NOVA quits (any way that ends the process normally), like Discord. */
+    actual fun installOnExit(file: Path) {
+        Runtime.getRuntime().addShutdownHook(Thread {
+            runCatching { startQuietSetup(file, relaunch = false) }
+        })
+    }
+
+    /**
+     * electron-builder's NSIS setup: `/S` runs it without the wizard into the existing install folder, `--updated`
+     * marks it as an update, `--force-run` opens NOVA afterwards. Started through the shell (`start`) so Windows can
+     * still show its UAC prompt if the install folder needs elevation (a plain launch fails with error 740).
+     */
+    private fun startQuietSetup(file: Path, relaunch: Boolean): Process? {
+        if (!installerStarted.compareAndSet(false, true)) return null
+        val args = buildList {
+            addAll(listOf("cmd", "/c", "start", "\"\"", file.toString(), "--updated", "/S"))
+            if (relaunch) add("--force-run")
+        }
+        return ProcessBuilder(args).redirectErrorStream(true).start()
     }
 
     actual fun onDownloadStarted() = Unit // The desktop app keeps running with its window hidden or minimized.

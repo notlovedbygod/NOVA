@@ -281,6 +281,7 @@ fun App(
                         installState = appUpdateInstallState,
                         onDismiss = appUpdateService::dismissUpdate,
                         onBackground = appUpdateService::continueInBackground,
+                        onLater = appUpdateService::later,
                         onIgnore = appUpdateService::ignoreUpdate,
                         onUpdate = appUpdateService::update,
                         onOpenPage = appUpdateService::openReleasePage,

@@ -118,6 +118,8 @@ data class UserSettings(
 
     // Updates
     val autoCheckForUpdates: Boolean = true,
+    /** Download a found app update in the background and offer Install / Restart (Android, Windows). */
+    val autoDownloadUpdates: Boolean = true,
     val ignoredAppUpdateVersion: String? = null,
     val ignoredPluginUpdateVersions: Map<String, String> = emptyMap(),
     /** Theme id -> the update version the user chose to ignore. */
