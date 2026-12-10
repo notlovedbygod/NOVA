@@ -1,0 +1,41 @@
+diff --git a/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/Models.kt b/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/Models.kt
+index 4a40d73..1a85c09 100644
+--- a/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/Models.kt
++++ b/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/Models.kt
+@@ -147,7 +147,8 @@ data class ArtistProfile(
+ 
+ @Serializable
+ data class ArtistBiography(
+-    val text: String,
++    // Spotify sends null for artists without a biography.
++    val text: String? = null,
+ )
+ 
+ @Serializable
+diff --git a/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/SpotifyGQLBaseClient.kt b/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/SpotifyGQLBaseClient.kt
+index 8e0af39..5e8c31d 100644
+--- a/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/SpotifyGQLBaseClient.kt
++++ b/spotify_gql_client/src/commonMain/kotlin/io/github/sonic_liberation/spotify_gql_client/gql/SpotifyGQLBaseClient.kt
+@@ -52,6 +52,9 @@ abstract class SpotifyGQLBaseClient(protected val client: HttpClientAPI) {
+         val json = Json {
+             ignoreUnknownKeys = true
+             encodeDefaults = true
++            // A null for a field with a default (e.g. a missing name) falls back to the default instead of failing
++            // the whole response.
++            coerceInputValues = true
+             classDiscriminator = "__typename"
+             serializersModule = SerializersModule {
+                 polymorphic(ResponseWrapper::class) {
+diff --git a/spotube_plugin_spotify/build.gradle.kts b/spotube_plugin_spotify/build.gradle.kts
+index d1dd2b2..549aba5 100644
+--- a/spotube_plugin_spotify/build.gradle.kts
++++ b/spotube_plugin_spotify/build.gradle.kts
+@@ -35,7 +35,7 @@ plugins {
+ 
+ spotubePlugin {
+     name = "Spotify"
+-    version = "1.1.0"
++    version = "1.1.1" // NOVA: 1.1.0 + patches; a higher version lets existing installs upgrade silently
+     apiVersion = "0.1.0"
+     description = "Spotify plugin for Spotube metadata fetching"
+     author = "Sonic Liberation"

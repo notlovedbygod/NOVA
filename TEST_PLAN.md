@@ -1,0 +1,101 @@
+# Test plan
+
+Results of each run are recorded in TEST_RESULTS.md; nothing is marked passed without a run.
+
+## 1. Automated (every CI run, `./gradlew :composeApp:jvmTest`)
+Upstream's suite (common + JVM tests: theme engine, plugin security, safe zip, cookie policy, Jam sync, local
+library, strings, …) plus NOVA's tests:
+
+| Test | Covers |
+|---|---|
+| `BundledPluginActionTest` (commonTest) | install on first run; select only when no metadata provider is selected; never reinstall after removal; silent upgrade only without new capabilities / cookie domains; no downgrade |
+| `NovaThemeTest` (jvmTest) | NOVA compiles with **zero warnings** for every accent × radius × density, dark and light, compact and wide; accents change the primary color; flat interaction; NOVA is the default selection; `deepMerge` semantics |
+| `ThemeSelectionTest` (edited) | unset selection → NOVA; legacy ids → Millennium; explicit NOVA kept |
+| `BuiltInThemesTest`, `ThemeGalleryTest`, `StringsXmlEscapesTest` (upstream) | built-in theme validity, gallery renders, string resources still valid after the rename |
+
+Integration tests that need external services (`JAM_TEST_URL`, `THEME_BENCH`, `THEMES_DIR`) are skipped unless
+their variable is set, as upstream.
+
+## 2. Build verification
+| Target | Command | Where |
+|---|---|---|
+| Android debug APK | `:composeApp:assembleStableDebug` | local + CI |
+| Android release APK / AAB | `:composeApp:assembleStableRelease :composeApp:bundleStableRelease` | CI |
+| Windows installer | `:composeApp:packageGraalvmExe` | CI (`windows-latest`) |
+| Spotify plugin | `tools/nova/build-spotify-plugin.sh` | local |
+
+## 3. Manual checklist (device / desktop)
+1. Fresh install: app name NOVA, NOVA icon, NOVA theme (dark by default on a dark system).
+2. Settings → Plugins: Spotify listed, version 1.1.2, selected for metadata; NewPipe selected for audio.
+3. Sign in to Spotify through the WebView; Home loads sections; search returns tracks/albums/artists/playlists.
+   Open an artist that has no biography (fixed crash: `biography.text` null).
+4. Open an album, artist and playlist; play a track (audio via NewPipe); queue, seek, next/previous, shuffle, repeat.
+5. Lyrics view shows synced lyrics (LRCLib).
+6. Library: liked songs, saved albums/artists/playlists, local files tab.
+7. Settings → Appearance: switch accent / radius / density; switch to Millennium and back; light/dark/system.
+8. Remove the Spotify plugin, restart: it is not reinstalled.
+9. Android: notification controls, background playback, rotation, phone and tablet layouts.
+10. Windows: tray icon tooltip "NOVA", media keys, window resize from compact to wide.
+11. Offline start: app opens, shows the error/empty states instead of crashing.
+12. Android widgets: the picker shows four NOVA widgets (Mini player 4×1, Square 2×2, Now playing 4×2, Cover 4×4).
+    Idle: "Nothing playing", any tap opens the app. While playing: cover, title, artist; the buttons control
+    playback and the play icon follows the state. Resize one through all sizes: the layout changes and buttons that
+    don't fit disappear. Long-press → reconfigure (Android 12+; before that, the settings open on add): every
+    background, opacity 0–100, each accent (Cover follows the track, Material You the wallpaper), each corner style,
+    cover as background, album, like (signed in: the heart fills and the track appears in Liked tracks), shuffle and
+    repeat (repeat-one icon). "Save" applies; backing out keeps the widget. Swiping NOVA out of recents returns all to
+    idle.
+13. Support: sidebar/home "Support NOVA", Settings → Support and the weekly reminder open
+    https://dalink.to/notlovedbygod.
+
+14. In-app update (needs a published release newer than the installed one): the update dialog appears on start;
+    "Update" shows download progress; Android asks to install and updates in place (data kept); Windows starts the
+    setup and NOVA closes; a corrupted download is rejected ("didn't match its checksum"); no network → error with
+    "Retry" / "Open download page"; iOS: AltStore/SideStore with the NOVA source offers the update.
+    Background download (Android): during the download tap "In background" (or Back), go to the home screen: the
+    notification shows progress; its Cancel stops the download; tapping it reopens the window; when done outside the
+    app a "Tap to install" notification opens the installer; with notifications denied the download still finishes.
+
+15. Collections: on a playing playlist / album page "Pause" pauses and "Play" resumes (no restart); same on a card's
+    button. "+" shows "N tracks added to the queue" and the page of the added collection does not switch to "Pause"
+    while another track plays. A card's "…" menu: Play next, Add to queue, and for saved items Remove from library
+    (the card disappears from the Library tab, a notice confirms).
+16. Settings (phone): the list shows the sections with a summary; each opens as a page with a back button; the system
+    back gesture returns to the list (and a second back leaves Settings); Plugins and Group Jam open their own screens;
+    rotating the phone inside a section keeps it open.
+17. Seek bar: let a track end on its own; in the next track the thumb and the time (e.g. 00:06 / 02:06) stay in step.
+
+Items 3–6 need a Spotify account; 9–10 and 12 need a device / Windows machine. Neither was available in the environment
+that produced this fork (see TEST_RESULTS.md).
+
+18. Listening history: play a track for over 30 s → it appears in Library → History under Today with the time;
+    skipping after 10 s or seeking ahead doesn't add it; repeat-one doesn't fill the list with copies; tapping a row
+    plays it; the filter finds by title/artist/album; "Clear history" asks, then empties the list; with Settings →
+    Playback → "Save listening history" off nothing new is added; the list survives an app restart.
+
+19. Launch screen: a cold start shows the NOVA logo with a spinner for up to 3 s (Android: dark system splash before
+    it), then Home/Library load without "log in" flashes or a Spotify 401; with Spotify signed out it still opens after
+    3 s; returning from the background doesn't show it again; first install goes straight to onboarding.
+
+20. Home screen settings (phone and Windows): Settings → Appearance → Home screen lists Home's sections; dragging one by
+    the handle changes its place on Home; "Hide" removes it from Home and lists it under Hidden; "Add back" puts it
+    back where it was; the carousel and Categories switches hide those; "Reset" restores Spotify's order; category
+    chips (Music, Podcasts…) still show their own rows; the order survives a restart.
+
+21. Bottom bar (phone): mini player and tabs form one panel at the bottom edge, with the progress line between them;
+    only the current tab shows its name; tapping/swiping up the mini player opens the full player; the last item of
+    long lists isn't hidden behind the panel; the panel sits correctly above gesture and 3-button navigation.
+
+22. Discord (Windows): with Settings → Desktop → Discord Rich Presence on, play a track; seen from another Discord
+    account, the "Listening to NOVA" status has a "Download NOVA" button (Russian UI: "Скачать NOVA") that opens
+    https://notlovedbygod.github.io/NOVA/. Your own client doesn't show your buttons (Discord's rule).
+23. Phone "Now playing": the player fills the screen with no empty area at the bottom (also on a small phone); the
+    queue icon at the top opens the queue; swiping down from the top still closes the player. With a track that has
+    synced lyrics, scrolling down shows them following the song, tapping a line jumps there, the corner icon opens
+    them full screen; with plain lyrics the text is shown; without lyrics nothing scrolls. A local file doesn't show
+    the previous track's lyrics.
+24. Settings → Appearance → Now playing background → "Cover colors": the player and the lyrics card take the cover's
+    color and change with the next track; "Plain" brings back the app background.
+25. Seek bar: in the phone player, start a swipe down (close) or up (scroll to lyrics) with the finger on the right part
+    of the seek bar; let the track play: the bar follows the time and the track didn't jump. Dragging the bar and
+    tapping it still seek.

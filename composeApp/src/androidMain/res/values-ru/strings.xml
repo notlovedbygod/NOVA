@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_now_playing_label">NOVA · Сейчас играет</string>
+    <string name="widget_now_playing_description">Обложка, трек и управление воспроизведением</string>
+    <string name="widget_mini_player_label">NOVA · Мини-плеер</string>
+    <string name="widget_mini_player_description">Компактный плеер в одну строку</string>
+    <string name="widget_eyebrow">СЕЙЧАС ИГРАЕТ</string>
+    <string name="widget_idle_title">Сейчас ничего не играет</string>
+    <string name="widget_idle_subtitle">Нажмите, чтобы открыть NOVA</string>
+    <string name="widget_play">Воспроизвести</string>
+    <string name="widget_pause">Пауза</string>
+    <string name="widget_next">Следующий трек</string>
+    <string name="widget_previous">Предыдущий трек</string>
+    <string name="widget_square_label">NOVA · Квадрат</string>
+    <string name="widget_square_description">Маленький квадратный плеер</string>
+    <string name="widget_cover_label">NOVA · Обложка</string>
+    <string name="widget_cover_description">Большой плеер на фоне обложки</string>
+    <string name="widget_shuffle">Перемешать</string>
+    <string name="widget_repeat">Повтор</string>
+    <string name="widget_like">Нравится</string>
+</resources>

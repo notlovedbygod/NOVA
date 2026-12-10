@@ -1,0 +1,350 @@
+# NOVA: builds and tests the Android app and the Windows installer (and, on manual dispatch, an unsigned iOS IPA).
+# Runs on pushes/PRs (build + tests, artifacts kept 14 days) and on demand (workflow_dispatch) to draft a release.
+# Upstream's spotube-*.yml workflows are kept untouched for merges but only run on manual dispatch.
+name: NOVA build
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      draft_release:
+        description: "Create a draft GitHub release with the artifacts"
+        type: boolean
+        default: false
+      ios_only:
+        description: "Build only the iOS IPA (to iterate on iOS without spending Android/Windows minutes)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Same pin as upstream's release workflow: dev.nucleusframework:composewebview 0.1.0-SNAPSHOT is not published.
+  COMPOSE_WEBVIEW_REPO: KRTirtho/ComposeNativeWebview
+  COMPOSE_WEBVIEW_COMMIT: b11ac748de1219f9432338c067a2c5dafef3072a
+
+jobs:
+  android:
+    name: Android (tests, APK, AAB)
+    if: ${{ !inputs.ios_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.COMPOSE_WEBVIEW_REPO }}
+          ref: ${{ env.COMPOSE_WEBVIEW_COMMIT }}
+          path: compose-webview
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # ubuntu-latest ships the Android SDK (upstream's Android job relies on it too).
+      - uses: dtolnay/rust-toolchain@1.99.1
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Private-repo runners are small (2 cores, ~7-8 GB). Gradle (6 GB) + Kotlin daemon (3 GB) from gradle.properties
+      # don't fit: the runner gets killed. Smaller Gradle heap, in-process Kotlin, extra swap.
+      - name: Fit the build into a small runner
+        run: |
+          # Disk is tight too (Rust for 7 Android ABIs + Gradle caches): drop toolchains this build never uses.
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          df -h /
+          sudo fallocate -l 4G /swapfile-nova && sudo chmod 600 /swapfile-nova
+          sudo mkswap /swapfile-nova && sudo swapon /swapfile-nova
+          mkdir -p ~/.gradle
+          printf 'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g\nkotlin.compiler.execution.strategy=in-process\n' >> ~/.gradle/gradle.properties
+
+      # Android and the JVM tests don't load the desktop WebView natives; the iOS modules are only built on macOS.
+      - name: Publish compose-webview to mavenLocal
+        working-directory: compose-webview
+        run: |
+          chmod +x gradlew
+          ./gradlew :webview-compose:publishToMavenLocal -x :webview-compose:buildNativeLinux -x :webview-compose:verifyPublicationCoordinates
+
+      # AudioPlayerTest plays real files through vlcj: it needs libVLC and five audio files, which upstream
+      # doesn't ship. Short generated tones are enough.
+      - name: Audio test fixtures
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libvlc5 vlc-plugin-base ffmpeg
+          for i in 1 2 3 4 5; do
+            ffmpeg -loglevel error -y -f lavfi -i "sine=frequency=$((220*i)):duration=20" -ac 2 -ar 44100 \
+              "composeApp/src/jvmTest/resources/test-audio/tone$i.wav"
+          done
+
+      - name: Unit tests (JVM)
+        run: ./gradlew :composeApp:jvmTest --continue
+
+      - name: Configure release signing (only when secrets exist)
+        id: signing
+        env:
+          KEYSTORE: ${{ secrets.NOVA_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.NOVA_KEYSTORE_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.NOVA_KEYSTORE_KEY_ALIAS }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.NOVA_KEYSTORE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::notice::No NOVA_KEYSTORE secret: the release APK/AAB are built unsigned (not installable as-is)."
+            exit 0
+          fi
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/nova-release.jks"
+          {
+            echo "release.signing.storeFile=$RUNNER_TEMP/nova-release.jks"
+            echo "release.signing.storePassword=$KEYSTORE_PASSWORD"
+            echo "release.signing.keyAlias=$KEYSTORE_KEY_ALIAS"
+            echo "release.signing.keyPassword=$KEYSTORE_KEY_PASSWORD"
+          } >> composeApp/local.properties
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      # A signed release APK installs anywhere; the debug APK (same id, debug keystore) is only built when there is no
+      # signing key, so unsigned CI runs still produce something installable. Each build compiles Rust for 7 ABIs.
+      - name: Build release APK and AAB (and debug APK when unsigned)
+        env:
+          SIGNED: ${{ steps.signing.outputs.signed }}
+        run: |
+          tasks=":composeApp:assembleStableRelease :composeApp:bundleStableRelease"
+          [ "$SIGNED" = true ] || tasks="$tasks :composeApp:assembleStableDebug"
+          ./gradlew $tasks
+
+      - name: Collect Android artifacts
+        run: |
+          mkdir -p out
+          if [ -d composeApp/build/outputs/apk/stable/debug ]; then
+            find composeApp/build/outputs/apk/stable/debug -name '*.apk' -exec cp {} out/NOVA-android-debug.apk \;
+          fi
+          find composeApp/build/outputs/apk/stable/release -name '*.apk' -exec cp {} out/NOVA-android-release.apk \;
+          find composeApp/build/outputs/bundle/stableRelease -name '*.aab' -exec cp {} out/NOVA-android-release.aab \;
+          (cd out && sha256sum * > SHA256SUMS-android.txt && cat SHA256SUMS-android.txt)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nova-android
+          path: out/
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: nova-android-test-reports
+          path: composeApp/build/reports/tests/
+          retention-days: 14
+
+  windows:
+    name: Windows (installer)
+    if: ${{ !inputs.ios_only }}
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.COMPOSE_WEBVIEW_REPO }}
+          ref: ${{ env.COMPOSE_WEBVIEW_COMMIT }}
+          path: compose-webview
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: dtolnay/rust-toolchain@1.99.1
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Private-repo runners have 2 cores / ~8 GB; native-image alone wants more. Grow the pagefile and leave the RAM
+      # to native-image (small single-use Gradle, in-process Kotlin), as upstream does on its small macOS runner.
+      - uses: al-cheb/configure-pagefile-action@v1.4
+        with:
+          minimum-size: 16GB
+          maximum-size: 24GB
+          disk-root: "C:"
+
+      # native-image and the WebView2 backend link with MSVC
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build WebView native library (Windows)
+        working-directory: compose-webview
+        shell: cmd
+        run: webview-compose\src\jvmMain\native\windows\build.bat
+
+      - name: Publish compose-webview to mavenLocal
+        working-directory: compose-webview
+        shell: bash
+        run: ./gradlew :webview-compose:publishToMavenLocal -x :webview-compose:verifyPublicationCoordinates
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.gradle/nucleus/graalvm
+          key: graalvm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml', 'composeApp/build.gradle.kts') }}
+          restore-keys: graalvm-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Package installer (GraalVM native image, EXE)
+        env:
+          # Nucleus lists GraalVM CE releases through the GitHub API; unauthenticated calls hit 60/hour.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # bash: PowerShell mangles -Dname.with.dots=value arguments
+        # cmd, not bash: Git Bash puts its own /usr/bin/link ahead of MSVC's link.exe, which breaks Rust linking
+        # whenever the Rust library isn't served from the build cache.
+        shell: cmd
+        run: >
+          gradlew.bat :composeApp:packageGraalvmExe
+          --no-daemon
+          "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g"
+          -Pkotlin.compiler.execution.strategy=in-process
+
+      - name: Collect Windows artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          $exe = Get-ChildItem composeApp/build/compose/binaries/main/graalvm-exe -Filter *.exe |
+            Where-Object { $_.Name -notlike '__*' } | Select-Object -First 1
+          Copy-Item $exe.FullName out/NOVA-windows-x86_64-setup.exe
+          Get-FileHash out/* -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
+            Set-Content out/SHA256SUMS-windows.txt
+          Get-Content out/SHA256SUMS-windows.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nova-windows
+          path: out/
+          retention-days: 14
+
+  ios:
+    name: iOS (unsigned IPA)
+    # macOS minutes cost 10x on private repositories: only built on manual dispatch (releases).
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: macos-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.COMPOSE_WEBVIEW_REPO }}
+          ref: ${{ env.COMPOSE_WEBVIEW_COMMIT }}
+          path: compose-webview
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: dtolnay/rust-toolchain@1.99.1
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Linking the release iOS framework (Kotlin/Native, in the Gradle JVM) ran out of a 4 GB heap. The macOS runner
+      # has ~7 GB RAM and grows swap on demand: give Gradle 6 GB and run one heavy task at a time.
+      - name: Fit the build into a small runner
+        run: |
+          mkdir -p ~/.gradle
+          printf 'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g\nkotlin.compiler.execution.strategy=in-process\norg.gradle.workers.max=1\n' >> ~/.gradle/gradle.properties
+
+      # compose-webview is a common dependency, so its iOS klibs must be in mavenLocal. The desktop natives aren't needed.
+      - name: Publish compose-webview to mavenLocal
+        working-directory: compose-webview
+        run: |
+          chmod +x gradlew
+          ./gradlew :webview-compose:publishToMavenLocal -x :webview-compose:buildNativeMacos -x :webview-compose:verifyPublicationCoordinates
+
+      - uses: actions/cache@v6
+        with:
+          path: iosApp/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('iosApp/Podfile.lock') }}
+
+      # MobileVLCKit (audio) comes from CocoaPods. Not --deployment: it fails whenever the runner's CocoaPods differs
+      # from the one that wrote Podfile.lock; a plain install still uses the pinned versions.
+      - name: Install CocoaPods dependencies
+        run: pod install --project-directory=iosApp
+
+      - name: Read version
+        id: v
+        run: |
+          echo "version=$(sed -n 's/^val version = "\(.*\)"/\1/p' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+          echo "build=$(sed -n 's/^val buildNumber = \([0-9]*\)/\1/p' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+
+      # Unsigned: no Apple developer account. AltStore / SideStore / Sideloadly re-sign it with the user's Apple ID.
+      # The Xcode build phase runs Gradle (:composeApp:embedAndSignAppleFrameworkForXcode).
+      - name: Build unsigned app
+        run: >
+          xcodebuild
+          -workspace iosApp/iosApp.xcworkspace
+          -scheme iosApp
+          -configuration Release
+          -sdk iphoneos
+          -destination 'generic/platform=iOS'
+          -derivedDataPath build/ios
+          MARKETING_VERSION=${{ steps.v.outputs.version }}
+          CURRENT_PROJECT_VERSION=${{ steps.v.outputs.build }}
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          CODE_SIGN_IDENTITY=""
+          DEVELOPMENT_TEAM=""
+          build
+
+      - name: Package IPA
+        run: |
+          APP=$(find build/ios/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" -type d | head -1)
+          [ -n "$APP" ] || { echo "no .app produced" >&2; exit 1; }
+          mkdir -p Payload out
+          cp -R "$APP" Payload/
+          zip -qry out/NOVA-ios-unsigned.ipa Payload
+          (cd out && shasum -a 256 NOVA-ios-unsigned.ipa > SHA256SUMS-ios.txt && cat SHA256SUMS-ios.txt)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nova-ios
+          path: out/
+          retention-days: 14
+
+  release:
+    name: Draft release
+    # iOS is best effort: a failed iOS build doesn't hold back the Android and Windows release.
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.draft_release && needs.android.result == 'success' && needs.windows.result == 'success' }}
+    needs: [android, windows, ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Read version
+        id: v
+        run: |
+          echo "version=$(grep -oP '^val version = "\K[^"]+' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+          echo "build=$(grep -oP '^val buildNumber = \K[0-9]+' composeApp/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+      - name: AltStore / SideStore source
+        if: ${{ hashFiles('dist/NOVA-ios-unsigned.ipa') != '' }}
+        run: python3 tools/nova/altstore_source.py dist/NOVA-ios-unsigned.ipa "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" "${{ github.repository }}" dist/altstore-source.json
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          name: NOVA ${{ steps.v.outputs.version }}
+          draft: true
+          body_path: RELEASE_NOTES.md
+          # Only what users and the updaters need. The AAB (Google Play only) and the iOS checksum file stay in the
+          # run's artifacts.
+          files: |
+            dist/*.apk
+            dist/*.exe
+            dist/*.ipa
+            dist/SHA256SUMS-android.txt
+            dist/SHA256SUMS-windows.txt
+            dist/altstore-source.json
