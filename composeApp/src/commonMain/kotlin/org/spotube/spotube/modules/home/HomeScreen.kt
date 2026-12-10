@@ -110,6 +110,7 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
     val openSupport = LocalSupportPrompt.current
     val isSmallScreen = currentWindowWidthBreakpoint() isBelow WindowBreakpoints.Medium
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val headerButtons by viewModel.headerButtons.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
 
     val selectedGenreId = when (val s = state) {
@@ -150,7 +151,7 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
             backButton = false,
             title = {
                 val profile by profileViewModel.uiState.collectAsStateWithLifecycle()
-                ProfileHeaderTitle(profile.account, onClick = profileViewModel::openSheet, large = isSmallScreen)
+                ProfileHeaderTitle(profile.account, profile.activeService, onClick = profileViewModel::openSheet, large = isSmallScreen)
                 if (profile.isSheetOpen) {
                     ProfileSheet(
                         state = profile,
@@ -166,7 +167,7 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
             },
             actions = {
                 if (isSmallScreen) {
-                    MillenniumIconButton(
+                    if (headerButtons.devices) MillenniumIconButton(
                         onClick = { navigationCommands.navigateTo(Routes.Devices) },
                         style = MillenniumIconButtonStyle.Quiet
                     ) {
@@ -175,7 +176,7 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
                             contentDescription = stringResource(Res.string.devices_title)
                         )
                     }
-                    MillenniumIconButton(
+                    if (headerButtons.jam) MillenniumIconButton(
                         onClick = { navigationCommands.navigateTo(Routes.Jam) },
                         style = MillenniumIconButtonStyle.Quiet
                     ) {

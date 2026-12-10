@@ -38,6 +38,7 @@ import org.spotube.spotube.core.ui.theming.AppTheme
 import org.spotube.spotube.openUrlInBrowser
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxHeart2
+import org.spotube.spotube.resources.iconsax.User
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.spotube.millennium.composables.MillenniumButton
@@ -51,6 +52,8 @@ import spotube.composeapp.generated.resources.support_dialog_reminder_hint
 import spotube.composeapp.generated.resources.support_dialog_title
 import spotube.composeapp.generated.resources.support_donationalerts_subtitle
 import spotube.composeapp.generated.resources.support_donationalerts_title
+import spotube.composeapp.generated.resources.support_nova_ceo_subtitle
+import spotube.composeapp.generated.resources.support_nova_ceo_title
 
 /** A single donation destination offered across the app. */
 data class DonationOption(
@@ -68,7 +71,13 @@ val donationOptions: List<DonationOption> = listOf(
         title = Res.string.support_donationalerts_title,
         subtitle = Res.string.support_donationalerts_subtitle,
         url = "https://dalink.to/notlovedbygod",
-        icon = Iconsax.IconsaxHeart2))
+        icon = Iconsax.IconsaxHeart2),
+    DonationOption(
+        id = "nova-ceo",
+        title = Res.string.support_nova_ceo_title,
+        subtitle = Res.string.support_nova_ceo_subtitle,
+        url = "https://notlovedbygod.github.io/bio/",
+        icon = Iconsax.User))
 
 const val SupportReminderIntervalMillis: Long = 7L * 24 * 60 * 60 * 1000
 

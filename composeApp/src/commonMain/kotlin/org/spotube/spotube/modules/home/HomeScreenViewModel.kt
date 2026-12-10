@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.spotube.spotube.modules.settings.UserSettings
 import org.spotube.spotube.modules.settings.UserSettingsSource
@@ -93,6 +94,12 @@ class HomeScreenViewModel(
     val uiState: StateFlow<HomeScreenState> = combine(state, settingsSource.userSettings) { current, settings ->
         current.arrangedFor(settings)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, state.value.arrangedFor(settingsSource.userSettings.value))
+
+    /** Which optional shortcuts the phone header shows (Support is always there). */
+    val headerButtons: StateFlow<HomeHeaderButtons> = settingsSource.userSettings
+        .map { HomeHeaderButtons(devices = it.showHomeDevicesButton, jam = it.showHomeJamButton) }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, HomeHeaderButtons())
 
     init {
         viewModelScope.launch {
@@ -179,6 +186,8 @@ class HomeScreenViewModel(
         }
     }
 }
+
+data class HomeHeaderButtons(val devices: Boolean = false, val jam: Boolean = false)
 
 /**
  * Applies the Home settings: the user's order and hidden rows to the first chip ("All", the plugin's own Home;

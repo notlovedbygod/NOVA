@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -69,9 +70,9 @@ import spotube.composeapp.generated.resources.profile_signed_out
 import spotube.composeapp.generated.resources.profile_title
 import spotube.composeapp.generated.resources.profile_use_service
 
-/** Home's heading: the account's picture and name (or "NOVA" when signed out); opens the profile sheet. */
+/** Home's heading: the active service's logo and the account name (or "NOVA" when signed out); opens the profile sheet. */
 @Composable
-fun ProfileHeaderTitle(account: ProfileAccount?, onClick: () -> Unit, large: Boolean) {
+fun ProfileHeaderTitle(account: ProfileAccount?, service: ProfileService?, onClick: () -> Unit, large: Boolean) {
     val label = stringResource(Res.string.profile_open)
     Row(
         modifier = Modifier
@@ -81,7 +82,8 @@ fun ProfileHeaderTitle(account: ProfileAccount?, onClick: () -> Unit, large: Boo
             .padding(end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        ProfileAvatar(account, size = if (large) 36.dp else 30.dp)
+        val size = if (large) 36.dp else 30.dp
+        if (service != null) ServiceLogo(service, size, CircleShape) else ProfileAvatar(account, size)
         Text(
             account?.name ?: stringResource(Res.string.profile_app_name),
             style = (if (large) AppTheme.typography.headlineSmall else AppTheme.typography.titleLarge)
@@ -110,6 +112,27 @@ fun ProfileAvatar(account: ProfileAccount?, size: Dp) {
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize())
         }
+    }
+}
+
+/** A service's logo (built-in, from its package, or its first letter) on a bevelled tile. */
+@Composable
+fun ServiceLogo(service: ProfileService, size: Dp, shape: Shape) {
+    Box(
+        Modifier.size(size).clip(shape).background(appBevelBrush()),
+        contentAlignment = Alignment.Center) {
+        PluginLogo(
+            plugin = service.plugin,
+            logoPath = service.logoPath,
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            fallback = {
+                Text(
+                    service.plugin.name.take(1).uppercase(),
+                    style = AppTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = AppTheme.colors.onSurfaceVariant)
+            })
     }
 }
 
@@ -206,22 +229,7 @@ private fun AccountCard(state: ProfileUiState, onSignIn: () -> Unit, onSignOut: 
 @Composable
 private fun ServiceRow(service: ProfileService, onClick: () -> Unit) {
     SheetRow(onClick) {
-        Box(
-            Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(appBevelBrush()),
-            contentAlignment = Alignment.Center) {
-            PluginLogo(
-                plugin = service.plugin,
-                logoPath = service.logoPath,
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                fallback = {
-                    Text(
-                        service.plugin.name.take(1).uppercase(),
-                        style = AppTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = AppTheme.colors.onSurfaceVariant)
-                })
-        }
+        ServiceLogo(service, 36.dp, RoundedCornerShape(10.dp))
         Text(
             service.plugin.name,
             modifier = Modifier.weight(1f),

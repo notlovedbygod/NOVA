@@ -50,6 +50,8 @@ data class ProfileUiState(
     val account: ProfileAccount? = null,
     /** Name of the active service, null when none is selected. */
     val activeServiceName: String? = null,
+    /** The service NOVA uses now; its logo is the Home header's picture. */
+    val activeService: ProfileService? = null,
     val services: List<ProfileService> = emptyList(),
     /** The active service has accounts: show Log in / Log out. */
     val canSignIn: Boolean = false,
@@ -65,14 +67,18 @@ internal fun profileUiState(
     isAuthBusy: Boolean,
     isSheetOpen: Boolean,
     logoPath: (String) -> Path?,
-): ProfileUiState = ProfileUiState(
-    account = account.takeIf { auth.isLoggedIn },
-    activeServiceName = active?.name,
-    services = plugins.map { ProfileService(it, logoPath(it.id), isActive = it.id == active?.id) },
-    canSignIn = active != null && auth.requiresAuth,
-    isSignedIn = auth.requiresAuth && auth.isLoggedIn,
-    isAuthBusy = isAuthBusy,
-    isSheetOpen = isSheetOpen)
+): ProfileUiState {
+    val services = plugins.map { ProfileService(it, logoPath(it.id), isActive = it.id == active?.id) }
+    return ProfileUiState(
+        account = account.takeIf { auth.isLoggedIn },
+        activeServiceName = active?.name,
+        activeService = services.firstOrNull { it.isActive },
+        services = services,
+        canSignIn = active != null && auth.requiresAuth,
+        isSignedIn = auth.requiresAuth && auth.isLoggedIn,
+        isAuthBusy = isAuthBusy,
+        isSheetOpen = isSheetOpen)
+}
 
 /** The Home header's account button and its profile sheet: who is signed in, and which service NOVA uses. */
 @OptIn(ExperimentalCoroutinesApi::class, kotlinx.coroutines.FlowPreview::class)

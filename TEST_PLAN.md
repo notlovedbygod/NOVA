@@ -110,3 +110,7 @@ that produced this fork (see TEST_RESULTS.md).
 28. Profile → YouTube Music → Log in: it becomes the active service and Google's sign-in opens; after sign-in Home
     shows your YouTube Music name and content. SoundCloud → Use: charts/search work without an account. Spotify →
     Log in/✓ switches back. On a fresh install Spotify is still the active service.
+29. Home (phone): the picture next to the name is the active service's logo (Spotify / YouTube Music / SoundCloud),
+    it changes when another service is picked in the Profile. Only the Support (heart) button is at the top right;
+    Settings → Appearance → Home screen → Header buttons turns Devices and Group Jam on/off, and "Reset" turns them off.
+30. Support window and Settings → Support: "NOVA CEO" opens https://notlovedbygod.github.io/bio/ in the browser.

@@ -100,6 +100,8 @@ internal object ThemeGallery {
         parameters: Map<String, String> = emptyMap(),
         width: Int = 1360,
         height: Int = 820,
+        /** Extra wall-clock time for async content (Coil images) to arrive before the snapshot. */
+        settleMillis: Long = 0,
         content: @Composable () -> Unit,
     ) {
         out.parentFile.mkdirs()
@@ -110,7 +112,11 @@ internal object ThemeGallery {
             }
         }.use { scene ->
             repeat(4) { scene.render(it * 16_000_000L) }
-            val bytes = scene.render(100_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes
+            repeat((settleMillis / 50).toInt()) { i ->
+                Thread.sleep(50)
+                scene.render(64_000_000L + i * 16_000_000L)
+            }
+            val bytes = scene.render(100_000_000L + settleMillis * 1_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes
             out.writeBytes(bytes)
         }
     }

@@ -45,6 +45,7 @@ class ProfileStateTest {
         assertEquals("me", state.account?.name)
         assertEquals("Spotify", state.activeServiceName)
         assertEquals(listOf(true, false), state.services.map { it.isActive })
+        assertEquals("Spotify", state.activeService?.plugin?.name)
         assertTrue(state.canSignIn)
         assertTrue(state.isSignedIn)
     }
@@ -64,6 +65,7 @@ class ProfileStateTest {
     fun noServiceSelected() {
         val state = profileUiState(null, emptyList(), null, PluginAuthState(), false, false) { null }
         assertNull(state.activeServiceName)
+        assertNull(state.activeService)
         assertFalse(state.canSignIn)
     }
 }

@@ -39,6 +39,8 @@ data class HomeSectionsUiState(
     val hidden: List<HomeSectionEntry> = emptyList(),
     val showCarousel: Boolean = true,
     val showGenres: Boolean = true,
+    val showDevicesButton: Boolean = false,
+    val showJamButton: Boolean = false,
     /** Whether anything differs from the plugin's default arrangement. */
     val customized: Boolean = false,
 )
@@ -69,8 +71,11 @@ class HomeSectionsViewModel(
                 hidden = layout.hidden,
                 showCarousel = settings.showHomeCarousel,
                 showGenres = settings.showHomeGenres,
+                showDevicesButton = settings.showHomeDevicesButton,
+                showJamButton = settings.showHomeJamButton,
                 customized = settings.homeSectionOrder.isNotEmpty() || settings.hiddenHomeSections.isNotEmpty() ||
-                    !settings.showHomeCarousel || !settings.showHomeGenres,
+                    !settings.showHomeCarousel || !settings.showHomeGenres ||
+                    settings.showHomeDevicesButton || settings.showHomeJamButton,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeSectionsUiState())
 
@@ -119,8 +124,14 @@ class HomeSectionsViewModel(
 
     fun setShowGenres(show: Boolean) = update { copy(showHomeGenres = show) }
 
+    fun setShowDevicesButton(show: Boolean) = update { copy(showHomeDevicesButton = show) }
+
+    fun setShowJamButton(show: Boolean) = update { copy(showHomeJamButton = show) }
+
     fun reset() = update {
-        copy(homeSectionOrder = emptyList(), hiddenHomeSections = emptyList(), showHomeCarousel = true, showHomeGenres = true)
+        copy(
+            homeSectionOrder = emptyList(), hiddenHomeSections = emptyList(), showHomeCarousel = true, showHomeGenres = true,
+            showHomeDevicesButton = false, showHomeJamButton = false)
     }
 
     private fun update(transform: UserSettings.() -> UserSettings) {

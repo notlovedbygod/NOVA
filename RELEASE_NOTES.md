@@ -1,9 +1,21 @@
-# NOVA 1.1.6
+# NOVA 1.1.7
 
 <!-- nova-summary
-en: YouTube Music and SoundCloud built in: pick them in the Profile and sign in right away
-ru: YouTube Music и SoundCloud встроены: выберите в «Профиле» и сразу входите
+en: Home header shows your music service's logo; Devices and Jam buttons are optional; NOVA CEO link in Support
+ru: В шапке главной — логотип вашего сервиса; кнопки «Устройства» и Jam по желанию; ссылка NOVA CEO в поддержке
 -->
+
+<details>
+<summary><b>NOVA 1.1.7</b></summary>
+
+* **Your service's logo at the top of Home.** The picture next to your name is now the logo of the music service NOVA
+  uses (Spotify, YouTube Music, SoundCloud…), so you can see at a glance where the music comes from. Tap it to open
+  the Profile, as before.
+* **Fewer buttons at the top of Home (phones).** By default only the Support button is there. Devices and Group Jam
+  can be turned back on in Settings → Appearance → Home screen → Header buttons.
+* **NOVA CEO in Support.** The Support window and Settings → Support now also link to the developer's page.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.1.6</b></summary>

@@ -69,6 +69,9 @@ data class UserSettings(
     val hiddenHomeSections: List<String> = emptyList(),
     val showHomeCarousel: Boolean = true,
     val showHomeGenres: Boolean = true,
+    /** Phone Home header: optional shortcuts next to the always-shown Support button (off by default). */
+    val showHomeDevicesButton: Boolean = false,
+    val showHomeJamButton: Boolean = false,
     val playerBackground: PlayerBackground = PlayerBackground.Plain,
 
     // Playback

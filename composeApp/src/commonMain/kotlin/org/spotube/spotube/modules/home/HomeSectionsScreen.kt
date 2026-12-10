@@ -61,6 +61,10 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.home_sections_carousel
+import spotube.composeapp.generated.resources.home_sections_header_buttons
+import spotube.composeapp.generated.resources.home_sections_header_buttons_hint
+import spotube.composeapp.generated.resources.devices_title
+import spotube.composeapp.generated.resources.jam_screen_title
 import spotube.composeapp.generated.resources.home_sections_genres
 import spotube.composeapp.generated.resources.home_sections_hidden
 import spotube.composeapp.generated.resources.home_sections_hide
@@ -96,6 +100,8 @@ fun HomeSectionsScreen(viewModel: HomeSectionsViewModel = koinViewModel()) {
             onShow = viewModel::show,
             onShowCarousel = viewModel::setShowCarousel,
             onShowGenres = viewModel::setShowGenres,
+            onShowDevicesButton = viewModel::setShowDevicesButton,
+            onShowJamButton = viewModel::setShowJamButton,
             onRetry = viewModel::load)
     }
 }
@@ -110,6 +116,8 @@ internal fun HomeSectionsContent(
     onShow: (String) -> Unit,
     onShowCarousel: (Boolean) -> Unit,
     onShowGenres: (Boolean) -> Unit,
+    onShowDevicesButton: (Boolean) -> Unit,
+    onShowJamButton: (Boolean) -> Unit,
     onRetry: () -> Unit,
 ) {
     val bottomInset = LocalAppShellBottomInset.current
@@ -137,6 +145,24 @@ internal fun HomeSectionsContent(
                             title = stringResource(Res.string.home_sections_genres),
                             checked = state.showGenres,
                             onCheckedChange = onShowGenres)
+                    },
+                ))
+            item(key = "header:buttons") { SettingsSectionLabel(Res.string.home_sections_header_buttons) }
+            settingsSectionCard(
+                items = listOf(
+                    {
+                        SwitchSettingCard(
+                            title = stringResource(Res.string.devices_title),
+                            subtitle = stringResource(Res.string.home_sections_header_buttons_hint),
+                            checked = state.showDevicesButton,
+                            onCheckedChange = onShowDevicesButton)
+                    },
+                    {
+                        SwitchSettingCard(
+                            title = stringResource(Res.string.jam_screen_title),
+                            subtitle = stringResource(Res.string.home_sections_header_buttons_hint),
+                            checked = state.showJamButton,
+                            onCheckedChange = onShowJamButton)
                     },
                 ))
             item(key = "header:shown") { SettingsSectionLabel(Res.string.home_sections_shown) }

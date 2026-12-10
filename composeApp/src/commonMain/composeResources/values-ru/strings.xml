@@ -267,6 +267,8 @@
     <string name="settings_player_background_cover">Цвета обложки</string>
     <string name="home_sections_carousel">Карусель вверху</string>
     <string name="home_sections_genres">Категории</string>
+    <string name="home_sections_header_buttons">Кнопки вверху</string>
+    <string name="home_sections_header_buttons_hint">На телефоне: рядом с кнопкой поддержки на главной</string>
     <string name="home_sections_shown">Показаны</string>
     <string name="home_sections_hidden">Скрыты</string>
     <string name="home_sections_hide">Скрыть</string>
@@ -503,6 +505,8 @@
     <string name="support_dialog_reminder_hint">Эти напоминания можно отключить в разделе «Настройки → Поддержка».</string>
     <string name="support_donationalerts_title">DonationAlerts</string>
     <string name="support_donationalerts_subtitle">Разовый донат разработчику NOVA</string>
+    <string name="support_nova_ceo_title">NOVA CEO</string>
+    <string name="support_nova_ceo_subtitle">О разработчике</string>
     <string name="support_dialog_dismiss">Может, позже</string>
     <string name="settings_support_reminders_title">Напоминания о поддержке</string>
     <string name="settings_support_reminders_subtitle">Раз в 7 дней ненавязчиво напоминать о поддержке проекта.</string>

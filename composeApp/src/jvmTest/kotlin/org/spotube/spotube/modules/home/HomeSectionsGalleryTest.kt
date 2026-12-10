@@ -46,7 +46,7 @@ class HomeSectionsGalleryTest {
                     Box(Modifier.fillMaxSize().appBackground()) {
                         HomeSectionsContent(
                             state = state, onMove = { _, _ -> }, onDragStop = {}, onHide = {}, onShow = {},
-                            onShowCarousel = {}, onShowGenres = {}, onRetry = {})
+                            onShowCarousel = {}, onShowGenres = {}, onShowDevicesButton = {}, onShowJamButton = {}, onRetry = {})
                     }
                 }
             }

@@ -459,6 +459,8 @@
     <string name="settings_player_background_cover">Cover colors</string>
     <string name="home_sections_carousel">Featured carousel</string>
     <string name="home_sections_genres">Categories</string>
+    <string name="home_sections_header_buttons">Header buttons</string>
+    <string name="home_sections_header_buttons_hint">Phones: next to the Support button on Home</string>
     <string name="home_sections_shown">Shown</string>
     <string name="home_sections_hidden">Hidden</string>
     <string name="home_sections_hide">Hide</string>
@@ -855,6 +857,8 @@
     <string name="support_dialog_reminder_hint">You can turn these reminders off in Settings → Support.</string>
     <string name="support_donationalerts_title">DonationAlerts</string>
     <string name="support_donationalerts_subtitle">One-time tip to the NOVA developer</string>
+    <string name="support_nova_ceo_title">NOVA CEO</string>
+    <string name="support_nova_ceo_subtitle">About the developer</string>
     <string name="support_dialog_dismiss">Maybe later</string>
     <string name="settings_support_reminders_title">Support reminders</string>
     <string name="settings_support_reminders_subtitle">Show a gentle reminder to support the project every 7 days.</string>
