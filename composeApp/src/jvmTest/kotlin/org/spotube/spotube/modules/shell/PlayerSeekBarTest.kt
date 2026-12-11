@@ -26,6 +26,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -46,13 +47,14 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalTestApi::class)
 class PlayerSeekBarTest {
     private var progress by mutableFloatStateOf(0.1f)
+    private var track by mutableIntStateOf(1)
     private val seeks = mutableListOf<Float>()
 
     private fun ComposeUiTest.showBar() = setContent {
         Column(Modifier.width(400.dp).height(600.dp).verticalScroll(rememberScrollState())) {
             Box(Modifier.height(300.dp))
             PlayerSeekBar(
-                progress = progress, enabled = true, label = "seek", onSeek = { seeks += it },
+                progress = progress, enabled = true, label = "seek", onSeek = { seeks += it }, resetKey = track,
                 modifier = Modifier.fillMaxWidth().testTag("bar")
             )
             Box(Modifier.height(1000.dp))
@@ -111,5 +113,52 @@ class PlayerSeekBarTest {
         progress = 0.55f
         waitForIdle()
         assertEquals(0.55f, shownValue(), 0.001f)
+    }
+
+    @Test
+    fun aScrollStartedOnTheBarDoesNotFreezeItOnTheNextTrack() = runComposeUiTest {
+        showBar()
+        // A new track re-keys the bar's drag state; the gesture watcher must follow it.
+        track = 2
+        waitForIdle()
+        onNodeWithTag("bar").performTouchInput {
+            down(Offset(width * 0.9f, centerY))
+            moveBy(Offset(0f, -40f))
+            moveBy(Offset(0f, -200f))
+            up()
+        }
+        waitForIdle()
+        progress = 0.3f
+        waitForIdle()
+        assertEquals(0.3f, shownValue(), 0.001f)
+        assertTrue(seeks.isEmpty(), "a scroll must not seek, got $seeks")
+    }
+
+    @Test
+    fun valueRules() {
+        // Finger on the bar: its place.
+        assertEquals(0.8f, seekBarValue(0.2f, fingerDown = true, dragValue = 0.8f, pendingSeek = null))
+        // Finger up with a drag the slider never finished: the playback position.
+        assertEquals(0.2f, seekBarValue(0.2f, fingerDown = false, dragValue = 0.8f, pendingSeek = null))
+        // Just sought, playback not there yet: the sought place; once there: playback.
+        assertEquals(0.8f, seekBarValue(0.2f, fingerDown = false, dragValue = null, pendingSeek = 0.8f))
+        assertEquals(0.805f, seekBarValue(0.805f, fingerDown = false, dragValue = null, pendingSeek = 0.8f))
+    }
+
+    @Test
+    fun aDragFinishedAfterTheFingerIsUpStillSeeksAndShowsTheTarget() = runComposeUiTest {
+        showBar()
+        onNodeWithTag("bar").performTouchInput {
+            down(Offset(width * 0.2f, centerY))
+            moveTo(Offset(width * 0.7f, centerY))
+            up()
+        }
+        waitForIdle()
+        assertEquals(1, seeks.size, "seeks: $seeks")
+        // Playback hasn't moved yet: the thumb waits at the target instead of jumping back.
+        assertEquals(seeks.single(), shownValue(), 0.001f)
+        progress = seeks.single()
+        waitForIdle()
+        assertEquals(seeks.single(), shownValue(), 0.001f)
     }
 }

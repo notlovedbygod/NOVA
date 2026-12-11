@@ -1,9 +1,19 @@
-# NOVA 1.1.7
+# NOVA 1.1.8
 
 <!-- nova-summary
-en: Home header shows your music service's logo; Devices and Jam buttons are optional; NOVA CEO link in Support
-ru: В шапке главной — логотип вашего сервиса; кнопки «Устройства» и Jam по желанию; ссылка NOVA CEO в поддержке
+en: Seek bar can no longer get stuck away from the playing time
+ru: Ползунок перемотки больше не застревает не на том месте
 -->
+
+<details>
+<summary><b>NOVA 1.1.8</b></summary>
+
+* **Seek bar fixed again.** The thumb could still stay at a wrong place (for example at 40 % while the time said
+  00:36 of 02:20). Now it shows where your finger is only while the finger is on the bar; the moment you let go it
+  goes to the place you sought, and otherwise always follows the playing time. A touch that turned into a scroll or a
+  swipe of the player can no longer leave it behind.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.1.7</b></summary>

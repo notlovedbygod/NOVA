@@ -114,3 +114,6 @@ that produced this fork (see TEST_RESULTS.md).
     it changes when another service is picked in the Profile. Only the Support (heart) button is at the top right;
     Settings → Appearance → Home screen → Header buttons turns Devices and Group Jam on/off, and "Reset" turns them off.
 30. Support window and Settings → Support: "NOVA CEO" opens https://notlovedbygod.github.io/bio/ in the browser.
+31. Seek bar (phone player), over several tracks in a row: touch the bar and swipe down / scroll to lyrics, tap it,
+    drag it, let tracks change on their own. After each, the thumb matches the time on the left (e.g. 00:36 of 02:20 is
+    about a quarter of the bar); after a drag it stays where you let go and the time catches up within a second.
