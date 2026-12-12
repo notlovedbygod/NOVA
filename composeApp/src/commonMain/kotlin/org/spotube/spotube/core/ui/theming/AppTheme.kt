@@ -225,6 +225,9 @@ data class AppFills(val panel: Brush? = null, val bevel: Brush? = null)
 
 val LocalAppFills = staticCompositionLocalOf { AppFills() }
 
+/** The active theme's glass material, or null (the default: no blur anywhere, no extra layers). */
+val LocalAppGlass = staticCompositionLocalOf<org.spotube.spotube.core.ui.theming.engine.AppGlass?> { null }
+
 /**
  * Fill for the app's own panels, cards and rows. Use it instead of Millennium's `millenniumPanelBrush`, which a theme
  * cannot reach.
@@ -373,6 +376,7 @@ private fun InstallCompiledTheme(
             LocalMillenniumSurfaceStyle provides compiled.surface,
             LocalAppBackground provides compiled.appBackground,
             LocalAppFills provides fills,
+            LocalAppGlass provides compiled.appGlass,
             // Icons drawn inside Millennium components (sidebar, icon buttons, ticks) go through this.
             LocalMillenniumIconResolver provides iconResolver,
             LocalMillenniumIconContent provides iconContent,

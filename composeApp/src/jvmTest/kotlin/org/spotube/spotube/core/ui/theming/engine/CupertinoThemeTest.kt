@@ -41,9 +41,10 @@ class CupertinoThemeTest {
         for (accent in listOf("pink", "blue", "indigo", "purple", "orange", "green", "teal"))
             for (radius in listOf("6", "12", "20"))
                 for (density in listOf("compact", "comfortable", "spacious"))
+                    for (material in listOf("solid", "glass"))
                     for (dark in listOf(true, false))
                         for (compact in listOf(true, false)) {
-                            val params = mapOf("accent" to accent, "radius" to radius, "density" to density)
+                            val params = mapOf("accent" to accent, "radius" to radius, "density" to density, "material" to material)
                             assertEquals(emptyList(), compile(params, dark, compact).problems, "$params dark=$dark compact=$compact")
                         }
     }
@@ -61,6 +62,21 @@ class CupertinoThemeTest {
             baseComponents = MillenniumDarkThemeComponents, parseProblems = nova.problems,
         ).colors.background
         assertEquals(false, novaAccent == compile(emptyMap(), dark = true, compact = true).colors.background)
+    }
+
+    @Test
+    fun blurIsOnlyThereWithLiquidGlass() {
+        // Solid (the default) must not ask for any blur: the shell then adds no haze layer at all.
+        assertNull(compile(emptyMap(), dark = true).appGlass)
+        assertNull(compile(mapOf("material" to "solid"), dark = false).appGlass)
+        assertEquals(true, (compile(mapOf("material" to "glass"), dark = true).appGlass?.blurRadius?.value ?: 0f) > 0f)
+        // Other built-in themes never blur.
+        val nova = BuiltInThemes.loadNova("build/tmp/builtin-cache")
+        assertNull(compileTheme(
+            doc = nova.doc, assets = nova.assets, parameters = emptyMap(), env = ThemeEnv(true, true),
+            baseColors = MillenniumColorSchemes().resolve(MillenniumPalette.Blue, true),
+            baseComponents = MillenniumDarkThemeComponents, parseProblems = nova.problems,
+        ).appGlass)
     }
 
     @Test

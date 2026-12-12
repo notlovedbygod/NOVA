@@ -40,7 +40,7 @@ internal val cupertinoThemeJson: String by lazy {
 
 internal const val CUPERTINO_OVERRIDES_JSON = """
 {
-  "schema": "1.5.0",
+  "schema": "1.6.0",
   "id": "cupertino",
   "name": "Cupertino",
   "version": "1.0.0",
@@ -58,6 +58,13 @@ internal const val CUPERTINO_OVERRIDES_JSON = """
         { "value": "orange", "label": "Orange", "color": "#FF9500" },
         { "value": "green",  "label": "Green",  "color": "#34C759" },
         { "value": "teal",   "label": "Teal",   "color": "#30B0C7" }
+      ]
+    },
+    "material": {
+      "type": "enum", "label": "Material", "default": "solid",
+      "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "glass", "label": "Liquid glass" }
       ]
     },
     "radius": { "type": "number", "label": "Corner radius", "default": 12, "min": 6, "max": 20, "step": 1 },
@@ -111,7 +118,13 @@ internal const val CUPERTINO_OVERRIDES_JSON = """
     "wash":   { "type": "color", "value": { "light": "#0000000D", "dark": "#FFFFFF14" } },
     "shadow": { "type": "color", "value": { "light": "#0000001A", "dark": "#00000099" } },
     "glowTop": { "type": "color", "value": "{vars.bg}" },
-    "bar":    { "type": "color", "value": { "light": "#F9F9FBF2", "dark": "#161618F2" } },
+    "bar":    { "type": "color", "value": ["match", "{params.material}", {
+      "solid": { "light": "#F9F9FBF2", "dark": "#161618F2" },
+      "glass": "#00000000"
+    }] },
+    "glassTint":  { "type": "color", "value": { "light": "#F7F7FA8C", "dark": "#1C1C1E8C" } },
+    "glassShine": { "type": "color", "value": { "light": "#FFFFFF73", "dark": "#FFFFFF1F" } },
+    "glassBlur": { "type": "number", "value": ["match", "{params.material}", { "solid": 0, "glass": 28 }] },
     "field":  { "type": "color", "value": { "light": "#7676801F", "dark": "#7676803D" } },
     "switchOn": { "type": "color", "value": { "light": "#34C759", "dark": "#30D158" } },
     "switchOff": { "type": "color", "value": { "light": "#78788033", "dark": "#78788052" } }
@@ -131,7 +144,8 @@ internal const val CUPERTINO_OVERRIDES_JSON = """
     "app": {
       "background": "{vars.bg}",
       "panel": "{vars.surface}",
-      "bevel": "{vars.muted}"
+      "bevel": "{vars.muted}",
+      "glass": { "blur": "{vars.glassBlur}", "tint": "{vars.glassTint}" }
     }
   },
 
@@ -191,7 +205,7 @@ internal const val CUPERTINO_OVERRIDES_JSON = """
 
     "bottomNavigationBar": {
       "variants": {
-        "main": { "base": { "background": "{vars.bar}" } },
+        "main": { "base": { "background": ["match", "{params.material}", { "solid": "{vars.bar}", "glass": ["linear", 90, "{vars.glassShine}", "#00000000"] }], "overlayBrush": "{vars.none}" } },
         "item": {
           "base": { "foreground": "{vars.mutedFg}", "labelStyle": { "fontSize": 10, "fontWeight": 500 } },
           "states": { "selected": { "foreground": "{vars.primary}", "labelStyle": { "fontWeight": 600 } } }
@@ -200,7 +214,7 @@ internal const val CUPERTINO_OVERRIDES_JSON = """
     },
 
     "floatingPlayer": {
-      "variants": { "root": { "base": { "background": "{vars.bar}" } } }
+      "variants": { "root": { "base": { "background": ["match", "{params.material}", { "solid": "{vars.bar}", "glass": ["linear", 90, "{vars.glassShine}", "#00000000"] }] } } }
     },
 
     "sidebar": {

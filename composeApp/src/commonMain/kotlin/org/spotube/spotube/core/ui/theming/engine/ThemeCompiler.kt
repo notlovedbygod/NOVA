@@ -91,6 +91,8 @@ data class CompiledTheme(
     val appPanel: Brush? = null,
     /** Fill of chips, icon boxes and placeholders (`tokens.app.bevel`, see `appBevelBrush`); null = derived. */
     val appBevel: Brush? = null,
+    /** Real backdrop blur behind the phone's bottom bar and mini player (`tokens.app.glass`); null = off, costs nothing. */
+    val appGlass: AppGlass? = null,
     /** Everything the theme author should fix; the rest of the theme still applies. */
     val problems: List<String>,
 )
@@ -181,6 +183,10 @@ internal class ThemeCompiler(
             appBackground = app.brush("background", null),
             appPanel = panel,
             appBevel = bevel,
+            appGlass = app.sub("glass")?.let { glass ->
+                val blur = glass.dp("blur", 0.dp)
+                if (blur > 0.dp) AppGlass(blur, glass.color("tint", null) ?: Color.Transparent) else null
+            },
             problems = problems.toList(),
         )
     }
@@ -594,3 +600,9 @@ private fun shadowOf(v: Any?): Shadow? {
 
 /** What [PropReader] needs to resolve `fontFamily` names. */
 internal class FontContext(val assets: ThemeAssets, val default: FontFamily?, val problems: MutableSet<String>)
+
+/**
+ * A theme's "glass" material (`tokens.app.glass`): what scrolls under the phone's bottom bar and mini player is blurred
+ * by [blurRadius] and tinted with [tint]. Only themes that set it pay for the blur.
+ */
+data class AppGlass(val blurRadius: Dp, val tint: Color)

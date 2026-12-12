@@ -1,9 +1,22 @@
-# NOVA 1.1.9
+# NOVA 1.2.0
 
 <!-- nova-summary
-en: Volume on PC no longer drops to zero by itself; the seek bar no longer gets stuck
-ru: Громкость на ПК больше не падает до нуля сама по себе; ползунок перемотки больше не застревает
+en: New iOS-style theme "Cupertino", with an optional real Liquid glass effect
+ru: Новая тема в стиле iOS «Cupertino» с настоящим эффектом «жидкого стекла» по желанию
 -->
+
+<details>
+<summary><b>NOVA 1.2.0</b></summary>
+
+* **New theme: Cupertino.** Settings → Appearance → Themes. Clean and rounded, in the style of iOS: light gray or pure
+  black backgrounds, white cards, iOS system accent colors (Blue by default; Pink, Indigo, Purple, Orange, Green,
+  Teal), green iOS-style switches, filled search fields and bold titles. It sits next to NOVA, which stays the default.
+* **Liquid glass.** In Cupertino → Customize → Material → "Liquid glass", what scrolls under the tab bar and the mini
+  player is really blurred behind a glassy, light-catching panel. It uses a bit more graphics power, and only while it
+  is on: with "Solid" (the default) and in every other theme nothing extra is drawn.
+* For theme makers: themes can ask for the same blur with `tokens.app.glass` (theme schema 1.6.0).
+
+</details>
 
 <details>
 <summary><b>NOVA 1.1.9</b></summary>

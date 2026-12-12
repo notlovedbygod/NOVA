@@ -55,6 +55,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import spotube.composeapp.generated.resources.settings_theme_cupertino_description
+import spotube.composeapp.generated.resources.settings_theme_cupertino_name
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -269,6 +272,10 @@ private fun ThemeLogo(card: ThemeCardUi, modifier: Modifier = Modifier.fillMaxSi
         logo != null -> Image(logo, contentDescription = card.displayName(), contentScale = ContentScale.Crop, modifier = modifier)
         card.isNova -> Image(painterResource(Res.drawable.spotube_logo), contentDescription = card.displayName(), contentScale = ContentScale.Crop, modifier = modifier)
         card.isModern -> Box(modifier.padding(10.dp).clip(RoundedCornerShape(5.dp)).background(AppTheme.colors.onSurface))
+        card.isCupertino -> Box(
+            modifier.padding(6.dp).clip(RoundedCornerShape(9.dp))
+                .background(Brush.linearGradient(listOf(Color(0xFF5AC8FA), Color(0xFF007AFF))))
+        )
         card.swatchColor != null -> Box(modifier.padding(8.dp).clip(CircleShape).background(parseSwatch(card.swatchColor)))
         else -> AppIcon(Iconsax.IconsaxMagic, contentDescription = null, tint = AppTheme.colors.primary)
     }
@@ -278,6 +285,7 @@ private fun ThemeLogo(card: ThemeCardUi, modifier: Modifier = Modifier.fillMaxSi
 private fun ThemeCardUi.displayName(): String = when {
     isNova -> stringResource(Res.string.settings_theme_nova_name)
     isModern -> stringResource(Res.string.settings_theme_modern_name)
+    isCupertino -> stringResource(Res.string.settings_theme_cupertino_name)
     isMillennium -> stringResource(Res.string.settings_theme_millennium_name)
     else -> name
 }
@@ -407,6 +415,7 @@ private fun ThemeDetailsDialog(
                     card.description ?: when {
                         card.isNova -> stringResource(Res.string.settings_theme_nova_description)
                         card.isModern -> stringResource(Res.string.settings_theme_modern_description)
+                        card.isCupertino -> stringResource(Res.string.settings_theme_cupertino_description)
                         card.isBuiltin -> stringResource(Res.string.settings_theme_builtin_description)
                         else -> ""
                     },

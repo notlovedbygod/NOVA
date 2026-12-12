@@ -1055,4 +1055,6 @@
     <string name="profile_services_caption">Откуда NOVA берёт музыку, поиск и рекомендации. Активен один сервис.</string>
     <string name="profile_use_service">Выбрать</string>
     <string name="profile_add_service">Добавить сервис</string>
+    <string name="settings_theme_cupertino_name">Cupertino</string>
+    <string name="settings_theme_cupertino_description">Чистая и скруглённая, в стиле iOS: светло-серый или чёрный фон, белые карточки, системные цвета акцента и переключатели как в iOS. «Настроить → Material → Liquid glass» размывает то, что прокручивается под вкладками и мини-плеером (чуть больше нагрузки на видеокарту, только пока включено).</string>
 </resources>

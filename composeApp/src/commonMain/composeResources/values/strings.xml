@@ -319,6 +319,8 @@
     <string name="settings_theme_millennium_name">Millennium</string>
     <string name="settings_theme_accent_label">Accent color</string>
     <string name="settings_theme_builtin_description">The built-in Millennium look: glossy gel buttons and pearl surfaces.</string>
+    <string name="settings_theme_cupertino_name">Cupertino</string>
+    <string name="settings_theme_cupertino_description">Clean and rounded, in the style of iOS: light gray or pure black backgrounds, white cards, system accent colors and iOS-style switches. Customize → Material → Liquid glass blurs what scrolls under the tab bar and mini player (uses a bit more graphics power, only while it is on).</string>
     <string name="settings_theme_nova_name">NOVA</string>
     <string name="settings_theme_nova_description">The default NOVA look: dark-first charcoal surfaces, one calm accent and flat, fast components. Pick an accent, corner radius and density under Customize.</string>
     <string name="settings_theme_modern_name">Modern</string>

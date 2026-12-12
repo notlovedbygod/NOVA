@@ -117,3 +117,6 @@ that produced this fork (see TEST_RESULTS.md).
 31. Seek bar (phone player), over several tracks in a row: touch the bar and swipe down / scroll to lyrics, tap it,
     drag it, let tracks change on their own. After each, the thumb matches the time on the left (e.g. 00:36 of 02:20 is
     about a quarter of the bar); after a drag it stays where you let go and the time catches up within a second.
+32. Settings → Appearance → Themes → Cupertino: light and dark look like iOS (gray/black background, white/gray cards,
+    green switches); every accent works. Customize → Material → Liquid glass: on a phone, lists and covers scrolling
+    under the tab bar and mini player are blurred; scrolling stays smooth on your phone. Back to Solid (or NOVA): no blur.

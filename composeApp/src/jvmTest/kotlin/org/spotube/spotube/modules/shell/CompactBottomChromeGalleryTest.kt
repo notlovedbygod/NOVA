@@ -17,7 +17,14 @@
 
 package org.spotube.spotube.modules.shell
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -37,12 +44,15 @@ class CompactBottomChromeGalleryTest {
     @Test
     fun renderCompactBottomChrome() {
         val playing = PlayerUiState(position = 48.seconds, metadataDuration = 126.seconds)
+        val cupertino = BuiltInThemes.loadCupertino("build/tmp/theme-gallery-cache")
         val themes = listOf(
-            "real" to BuiltInThemes.loadNova("build/tmp/theme-gallery-cache"),
-            "cupertino" to BuiltInThemes.loadCupertino("build/tmp/theme-gallery-cache"))
-        for ((prefix, theme) in themes) for (dark in listOf(true, false)) {
+            Triple("real", BuiltInThemes.loadNova("build/tmp/theme-gallery-cache"), emptyMap()),
+            Triple("cupertino", cupertino, emptyMap()),
+            Triple("cupertino-glass", cupertino, mapOf("material" to "glass")))
+        for ((prefix, theme, params) in themes) for (dark in listOf(true, false)) {
             ThemeGallery.renderContent(
-                theme, dark, File("build/bottom-bar/$prefix-${if (dark) "dark" else "light"}.png"),
+                theme, dark, File("build/bottom-bar/$prefix-${if (dark) "dark" else "light"}.png"), parameters = params,
+                settleMillis = 300,
                 width = 420, height = 860) {
                 val navigation = rememberNavigationState(Routes.Home, TOP_LEVEL_ROUTES)
                 val navigator = remember(navigation) { Navigator(navigation) }
@@ -58,7 +68,15 @@ class CompactBottomChromeGalleryTest {
                         bottomBar = { modifier ->
                             AppBottombar(navigator, navigation, modifier = modifier, libraryBadge = {})
                         }
-                    ) {}
+                    ) {
+                        // Colourful content running under the bars, so a glass theme's blur is visible.
+                        Column(Modifier.fillMaxSize()) {
+                            listOf(0xFFFF2D55, 0xFF5856D6, 0xFFFF9500, 0xFF34C759, 0xFF007AFF, 0xFFAF52DE).forEach { c ->
+                                Box(Modifier.fillMaxWidth().height(150.dp).background(
+                                    Brush.horizontalGradient(listOf(Color(c), Color(c).copy(alpha = 0.35f)))))
+                            }
+                        }
+                    }
                 }
             }
         }

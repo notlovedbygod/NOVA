@@ -84,7 +84,11 @@ import com.composeunstyled.Sheet
 import com.composeunstyled.SheetDetent
 import com.composeunstyled.UnstyledBottomSheet
 import com.composeunstyled.rememberBottomSheetState
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.blurEffect
+import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
+import org.spotube.spotube.core.ui.theming.LocalAppGlass
 import dev.chrisbanes.haze.rememberHazeState
 import org.spotube.spotube.core.navigation.NavigationCommands
 import org.spotube.spotube.core.navigation.NavigationState
@@ -455,8 +459,24 @@ internal fun CompactPlayerOverlay(
     var expandedPlayerComposed by remember { mutableStateOf(false) }
     if (expandedPlayerVisible) expandedPlayerComposed = true
 
+    // Glass themes blur what scrolls under the mini player and the tabs. Without one, no haze modifier is added at
+    // all: no recorded layer, no blur pass, the same draw cost as before.
+    val glass = LocalAppGlass.current
+    val glassState = if (glass != null) rememberHazeState() else null
+    val glassEffect: Modifier = if (glass != null && glassState != null) {
+        Modifier.hazeEffect(state = glassState) {
+            blurEffect {
+                blurRadius = glass.blurRadius
+                colorEffects = listOf(HazeColorEffect.tint(glass.tint))
+            }
+        }
+    } else Modifier
+
     Box(modifier = Modifier.fillMaxSize()) {
-        content()
+        // Same tree with or without glass, so switching theme keeps the screens' state.
+        Box(Modifier.fillMaxSize().then(if (glassState != null) Modifier.hazeSource(glassState) else Modifier)) {
+            content()
+        }
 
         UnstyledBottomSheet(
             state = sheetState,
@@ -483,7 +503,8 @@ internal fun CompactPlayerOverlay(
                                 .zeroSizeUnless(floatingPlayerVisible)
                                 .graphicsLayer {
                                     alpha = viewModel.floatingPlayerAlpha(progress)
-                                })
+                                }
+                                .then(glassEffect))
                     }
                 }
             }
@@ -499,7 +520,8 @@ internal fun CompactPlayerOverlay(
                 }
                 .graphicsLayer {
                     alpha = viewModel.floatingPlayerAlpha(progress)
-                })
+                }
+                .then(glassEffect))
     }
 }
 

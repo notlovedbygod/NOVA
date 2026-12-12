@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://docs.spotube.org/schemas/theme/1.5.0.json",
+  "$id": "https://docs.spotube.org/schemas/theme/1.6.0.json",
   "title": "Spotube theme (theme.json)",
-  "description": "Theme format 1.5.0. Semver: a theme of the same major always loads; a newer minor loads with its newer parts ignored. Latest 1.x: https://docs.spotube.org/schemas/theme/1.json",
-  "x-schemaVersion": "1.5.0",
+  "description": "Theme format 1.6.0. Semver: a theme of the same major always loads; a newer minor loads with its newer parts ignored. Latest 1.x: https://docs.spotube.org/schemas/theme/1.json",
+  "x-schemaVersion": "1.6.0",
   "type": "object",
   "required": [
     "schema",
@@ -20,7 +20,7 @@
     "schema": {
       "type": "string",
       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
-      "description": "The theme schema version this theme is written for (semver), for example \"1.5.0\"."
+      "description": "The theme schema version this theme is written for (semver), for example \"1.6.0\"."
     },
     "id": {
       "type": "string",
@@ -380,6 +380,19 @@
             "bevel": {
               "$ref": "#/$defs/brush",
               "description": "Fill of chips, icon boxes and artwork placeholders. Unset: the neutral bevel, or the flat raised colour when `tokens.surface.glow` is false. (1.4.0)"
+            },
+            "glass": {
+              "type": "object",
+              "description": "Real backdrop blur behind the phone tab bar and mini player: `blur` (dp, 0 = off) and `tint` (colour laid over the blurred content). Only themes that set a blur above 0 pay for it; give those bars a translucent background. (1.6.0)",
+              "properties": {
+                "blur": {
+                  "$ref": "#/$defs/number"
+                },
+                "tint": {
+                  "$ref": "#/$defs/color"
+                }
+              },
+              "additionalProperties": false
             }
           },
           "additionalProperties": false
