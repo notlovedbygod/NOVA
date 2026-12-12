@@ -133,6 +133,9 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
             override fun playing(mediaPlayer: MediaPlayer) {
                 hasStartedPlayback = true
                 _playerState.tryEmit(PlayerState.PLAYING)
+                // each track can start on a new audio output, which does not inherit the volume set before it
+                // existed: put the app's volume back (off the VLC event thread, which must not call into libvlc)
+                scope.launch { lock.withLock { if (!disposed) applyVolume() } }
             }
 
             override fun paused(mediaPlayer: MediaPlayer) {
@@ -178,7 +181,9 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
                 mediaPlayer: MediaPlayer,
                 volume: Float
             ) {
-                _volume.tryEmit(normalizeVlcVolume(volume))
+                logger.d { "VLC volume report: $volume (app ${_volume.value}, ${_playerState.value})" }
+                // a change made in the system mixer is kept; reports while the output is being rebuilt are not
+                VlcVolume.fromReport(volume, _volume.value, _playerState.value)?.let { _volume.tryEmit(it) }
             }
 
             override fun error(mediaPlayer: MediaPlayer) {
@@ -505,9 +510,8 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
     actual override suspend fun setVolume(volume: Float) {
         lock.withLock {
             if (disposed) return
-            val clamped = volume.coerceIn(0f, 1f)
-            mediaPlayer.audio().setVolume((clamped * 100).toInt())
-            _volume.tryEmit(clamped)
+            _volume.tryEmit(volume.coerceIn(0f, 1f))
+            applyVolume()
         }
     }
 
@@ -608,11 +612,13 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
         return url
     }
 
-    private fun normalizeVlcVolume(rawVolume: Float): Float {
-        return if (rawVolume <= 1f) {
-            rawVolume.coerceIn(0f, 1f)
-        } else {
-            (rawVolume / 100f).coerceIn(0f, 1f)
+    /**
+     * Sends the app's volume to VLC. Without an audio output (before the first track, between tracks) libvlc drops
+     * the call; [playing] calls this again once the output exists, so the slider and the sound never disagree.
+     */
+    private fun applyVolume() {
+        if (!mediaPlayer.audio().setVolume(VlcVolume.toVlc(_volume.value))) {
+            logger.d { "VLC volume not applied yet (no audio output)" }
         }
     }
 }
