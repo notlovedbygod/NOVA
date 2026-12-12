@@ -6,4 +6,4 @@ INFOPLIST_KEY_CFBundleDisplayName=NOVA
 
 // Defaults for local Xcode builds; CI passes the version from composeApp/build.gradle.kts.
 CURRENT_PROJECT_VERSION=15
-MARKETING_VERSION=1.1.8
+MARKETING_VERSION=1.1.9

@@ -1,4 +1,4 @@
-# NOVA 1.1.8
+# NOVA 1.1.9
 
 <!-- nova-summary
 en: Seek bar can no longer get stuck away from the playing time
@@ -6,7 +6,9 @@ ru: Ползунок перемотки больше не застревает �
 -->
 
 <details>
-<summary><b>NOVA 1.1.8</b></summary>
+<summary><b>NOVA 1.1.9</b></summary>
+
+* Same changes as the unpublished 1.1.8 build; published as 1.1.9.
 
 * **Seek bar fixed again.** The thumb could still stay at a wrong place (for example at 40 % while the time said
   00:36 of 02:20). Now it shows where your finger is only while the finger is on the bar; the moment you let go it
