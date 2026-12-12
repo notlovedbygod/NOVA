@@ -36,11 +36,13 @@ import kotlin.time.Duration.Companion.seconds
 class CompactBottomChromeGalleryTest {
     @Test
     fun renderCompactBottomChrome() {
-        val theme = BuiltInThemes.loadNova("build/tmp/theme-gallery-cache")
         val playing = PlayerUiState(position = 48.seconds, metadataDuration = 126.seconds)
-        for (dark in listOf(true, false)) {
+        val themes = listOf(
+            "real" to BuiltInThemes.loadNova("build/tmp/theme-gallery-cache"),
+            "cupertino" to BuiltInThemes.loadCupertino("build/tmp/theme-gallery-cache"))
+        for ((prefix, theme) in themes) for (dark in listOf(true, false)) {
             ThemeGallery.renderContent(
-                theme, dark, File("build/bottom-bar/real-${if (dark) "dark" else "light"}.png"),
+                theme, dark, File("build/bottom-bar/$prefix-${if (dark) "dark" else "light"}.png"),
                 width = 420, height = 860) {
                 val navigation = rememberNavigationState(Routes.Home, TOP_LEVEL_ROUTES)
                 val navigator = remember(navigation) { Navigator(navigation) }

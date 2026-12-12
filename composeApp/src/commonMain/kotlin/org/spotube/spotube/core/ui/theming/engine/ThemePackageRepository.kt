@@ -103,10 +103,14 @@ class ThemePackageRepository(private val dataDir: String, private val cacheDir: 
     /** The bundled NOVA theme (`builtin:nova`), the default look. */
     val nova: LoadedTheme = BuiltInThemes.loadNova(cacheDir)
 
+    /** The bundled Cupertino theme (`builtin:cupertino`), iOS-style. */
+    val cupertino: LoadedTheme = BuiltInThemes.loadCupertino(cacheDir)
+
     /** The built-in JSON theme for [id], or null when [id] is not one. */
     fun builtIn(id: String?): LoadedTheme? = when (id) {
         BuiltInThemes.MODERN_ID -> modern
         BuiltInThemes.NOVA_ID -> nova
+        BuiltInThemes.CUPERTINO_ID -> cupertino
         else -> null
     }
 

@@ -30,10 +30,12 @@ import kotlin.test.Test
 class SettingsSectionListGalleryTest {
     @Test
     fun renderList() {
-        val theme = BuiltInThemes.loadNova("build/tmp/theme-gallery-cache")
-        for (dark in listOf(true, false)) {
+        val themes = listOf(
+            "list" to BuiltInThemes.loadNova("build/tmp/theme-gallery-cache"),
+            "cupertino" to BuiltInThemes.loadCupertino("build/tmp/theme-gallery-cache"))
+        for ((prefix, theme) in themes) for (dark in listOf(true, false)) {
             ThemeGallery.renderContent(
-                theme, dark, File("build/settings-list/list-${if (dark) "dark" else "light"}.png"),
+                theme, dark, File("build/settings-list/$prefix-${if (dark) "dark" else "light"}.png"),
                 width = 420, height = 860) {
                 Box(Modifier.fillMaxSize().appBackground()) {
                     SettingsSectionList(CompactTabs, PaddingValues(16.dp), onOpen = {})

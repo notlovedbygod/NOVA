@@ -31,20 +31,27 @@ object BuiltInThemes {
     /** Settings value of `UserSettings.selectedThemeId` for NOVA, the default look of this fork. */
     const val NOVA_ID = "builtin:nova"
 
+    /** Settings value of `UserSettings.selectedThemeId` for Cupertino, the iOS-style theme. */
+    const val CUPERTINO_ID = "builtin:cupertino"
+
     /** The theme used when the user never picked one (`selectedThemeId == null`) or picked one that is gone. */
     const val DEFAULT_ID = NOVA_ID
 
     /** Whether [id] names a JSON theme provided by this object (not the plain Millennium look). */
-    fun isBuiltIn(id: String?): Boolean = id == MODERN_ID || id == NOVA_ID
+    fun isBuiltIn(id: String?): Boolean = id == MODERN_ID || id == NOVA_ID || id == CUPERTINO_ID
 
     private val modern: ThemePackage by lazy { ThemePackage(MODERN_JSON, emptyMap()) }
     private val nova: ThemePackage by lazy { ThemePackage(novaThemeJson, emptyMap()) }
+    private val cupertino: ThemePackage by lazy { ThemePackage(cupertinoThemeJson, emptyMap()) }
 
     /** Parses the Modern theme; the id inside its JSON is internal, the selectable id is [MODERN_ID]. */
     fun loadModern(cacheDir: String): LoadedTheme = load(modern, cacheDir, "Modern")
 
     /** Parses NOVA (Modern's components plus the NOVA tokens); the selectable id is [NOVA_ID]. */
     fun loadNova(cacheDir: String): LoadedTheme = load(nova, cacheDir, "NOVA")
+
+    /** Parses Cupertino (NOVA's components with iOS-style tokens); the selectable id is [CUPERTINO_ID]. */
+    fun loadCupertino(cacheDir: String): LoadedTheme = load(cupertino, cacheDir, "Cupertino")
 
     private fun load(pkg: ThemePackage, cacheDir: String, name: String): LoadedTheme {
         val base = requireNotNull(loadTheme(pkg, cacheDir, LinkedHashSet())) { "built-in $name theme is invalid" }

@@ -47,6 +47,10 @@ class ThemeGalleryTest {
             parameters = mapOf("accent" to "ember", "radius" to "18", "density" to "spacious"))
         ThemeGallery.render(nova, dark = false, out = File(out, "nova-lagoon-sharp-compact-light.png"),
             parameters = mapOf("accent" to "lagoon", "radius" to "4", "density" to "compact"))
+        val cupertino = org.spotube.spotube.core.ui.theming.engine.BuiltInThemes.loadCupertino("build/tmp/theme-gallery-cache")
+        ThemeGallery.render(cupertino, dark = true, out = File(out, "cupertino-dark.png"))
+        ThemeGallery.render(cupertino, dark = false, out = File(out, "cupertino-light.png"))
+        ThemeGallery.render(cupertino, dark = false, out = File(out, "cupertino-blue-light.png"), parameters = mapOf("accent" to "blue"))
         File("../themes").listFiles { f -> f.isDirectory && File(f, "theme.json").exists() }.orEmpty().sortedBy { it.name }.forEach { dir ->
             val problems = LinkedHashSet<String>()
             val theme = ThemeGallery.load(dir, problems)

@@ -53,6 +53,11 @@ class ExpandedPlayerGalleryTest {
             render(theme, dark, File("build/expanded-player/$name.png"), 412, 915, if (cover) 0xFF7C4DFF.toInt() else null, scrolled)
         }
         render(theme, true, File("build/expanded-player/short-dark-page.png"), 360, 640, null, false)
+        val cupertino = BuiltInThemes.loadCupertino("build/tmp/theme-gallery-cache")
+        for (dark in listOf(true, false)) for (scrolled in listOf(false, true)) {
+            val name = "cupertino-${if (dark) "dark" else "light"}-${if (scrolled) "lyrics" else "page"}"
+            render(cupertino, dark, File("build/expanded-player/$name.png"), 412, 915, null, scrolled)
+        }
     }
 
     private fun render(
