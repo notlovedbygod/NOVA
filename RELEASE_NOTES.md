@@ -1,14 +1,23 @@
 # NOVA 1.1.9
 
 <!-- nova-summary
-en: Seek bar can no longer get stuck away from the playing time
-ru: Ползунок перемотки больше не застревает не на том месте
+en: Volume on PC no longer drops to zero by itself; the seek bar no longer gets stuck
+ru: Громкость на ПК больше не падает до нуля сама по себе; ползунок перемотки больше не застревает
 -->
 
 <details>
 <summary><b>NOVA 1.1.9</b></summary>
 
-* Same changes as the unpublished 1.1.8 build; published as 1.1.9.
+* **Volume on PC fixed.** While music was playing, the volume could drop to zero by itself, both on NOVA's own slider
+  and on NOVA's slider in the Windows volume mixer, and with the slider at zero the track could still be heard. NOVA now
+  keeps the volume you set and applies it again whenever a new track starts, and it no longer takes the volume the
+  audio engine reports while it switches tracks for your choice. A change made in the Windows mixer is still kept.
+* Also contains the seek bar fix from 1.1.8 (that build was not published), see below.
+
+</details>
+
+<details>
+<summary><b>NOVA 1.1.8</b></summary>
 
 * **Seek bar fixed again.** The thumb could still stay at a wrong place (for example at 40 % while the time said
   00:36 of 02:20). Now it shows where your finger is only while the finger is on the bar; the moment you let go it
