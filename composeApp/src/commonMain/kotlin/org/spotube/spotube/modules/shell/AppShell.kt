@@ -89,6 +89,7 @@ import dev.chrisbanes.haze.blur.blurEffect
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import org.spotube.spotube.core.ui.theming.LocalAppGlass
+import org.spotube.spotube.core.ui.theming.isGlassLayout
 import dev.chrisbanes.haze.rememberHazeState
 import org.spotube.spotube.core.navigation.NavigationCommands
 import org.spotube.spotube.core.navigation.NavigationState
@@ -459,11 +460,14 @@ internal fun CompactPlayerOverlay(
     var expandedPlayerComposed by remember { mutableStateOf(false) }
     if (expandedPlayerVisible) expandedPlayerComposed = true
 
-    // Glass themes blur what scrolls under the mini player and the tabs. Without one, no haze modifier is added at
+    // Glass themes blur what scrolls under the mini player and the tabs. Without a blur no haze modifier is added at
     // all: no recorded layer, no blur pass, the same draw cost as before.
     val glass = LocalAppGlass.current
-    val glassState = if (glass != null) rememberHazeState() else null
-    val glassEffect: Modifier = if (glass != null && glassState != null) {
+    val glassLayout = isGlassLayout
+    val glassState = if (glass != null && glass.blurs) rememberHazeState() else null
+    val capsule = remember(glass, glassState) { GlassCapsule(glass, glassState) }
+    // The Glass layout clips the blur to its capsules (GlassChrome.kt); the classic bars blur their whole rectangle.
+    val glassEffect: Modifier = if (!glassLayout && glass != null && glassState != null) {
         Modifier.hazeEffect(state = glassState) {
             blurEffect {
                 blurRadius = glass.blurRadius
@@ -472,6 +476,7 @@ internal fun CompactPlayerOverlay(
         }
     } else Modifier
 
+    CompositionLocalProvider(LocalGlassCapsule provides capsule) {
     Box(modifier = Modifier.fillMaxSize()) {
         // Same tree with or without glass, so switching theme keeps the screens' state.
         Box(Modifier.fillMaxSize().then(if (glassState != null) Modifier.hazeSource(glassState) else Modifier)) {
@@ -522,6 +527,7 @@ internal fun CompactPlayerOverlay(
                     alpha = viewModel.floatingPlayerAlpha(progress)
                 }
                 .then(glassEffect))
+    }
     }
 }
 

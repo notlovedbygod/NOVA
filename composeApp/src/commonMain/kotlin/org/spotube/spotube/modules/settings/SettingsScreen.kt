@@ -56,6 +56,7 @@ import org.spotube.spotube.modules.settings.sections.updatesSection
 import org.spotube.spotube.modules.shell.LocalAppShellBottomInset
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -69,6 +70,10 @@ import org.spotube.millennium.composables.MillenniumIconButton
 import org.spotube.millennium.composables.MillenniumIconButtonStyle
 import org.spotube.spotube.core.ui.theming.AppIcon
 import org.spotube.spotube.core.ui.theming.AppTheme
+import org.spotube.spotube.core.ui.theming.isGlassLayout
+import org.spotube.spotube.modules.profile.ProfileHero
+import org.spotube.spotube.modules.profile.ProfileSheetHost
+import org.spotube.spotube.modules.profile.ProfileViewModel
 import org.spotube.spotube.modules.settings.components.SettingCardItem
 import org.spotube.spotube.modules.settings.sections.SettingsItemIcon
 import org.spotube.spotube.modules.settings.sections.settingsSectionCard
@@ -154,11 +159,22 @@ private fun CompactSettingsScreen(settingsViewModel: SettingsViewModel) {
                 }
             },
             backButton = false)
-        if (openTab == null) {
+        val onOpen: (SettingsTab) -> Unit = { tab -> tab.route()?.let(navigatorCommands::navigateTo) ?: run { openTabName = tab.name } }
+        if (openTab == null && isGlassLayout) {
+            val profileViewModel = koinViewModel<ProfileViewModel>()
+            val profile by profileViewModel.uiState.collectAsStateWithLifecycle()
+            GlassSettingsSectionList(
+                tabs = tabs,
+                contentPadding = contentPadding,
+                onOpen = onOpen,
+                modifier = Modifier.weight(1f),
+                header = { ProfileHero(profile, onClick = profileViewModel::openSheet) })
+            ProfileSheetHost(profile, profileViewModel, onAddService = { navigatorCommands.navigateTo(Routes.Plugins) })
+        } else if (openTab == null) {
             SettingsSectionList(
                 tabs = tabs,
                 contentPadding = contentPadding,
-                onOpen = { tab -> tab.route()?.let(navigatorCommands::navigateTo) ?: run { openTabName = tab.name } },
+                onOpen = onOpen,
                 modifier = Modifier.weight(1f))
         } else {
             Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {

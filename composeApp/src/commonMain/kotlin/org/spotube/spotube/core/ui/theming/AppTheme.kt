@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -57,6 +58,8 @@ import org.spotube.millennium.composables.LocalMillenniumIconContent
 import org.spotube.millennium.composables.LocalMillenniumIconResolver
 import org.spotube.millennium.theme.LocalMillenniumInteractionStyle
 import org.spotube.millennium.theme.LocalMillenniumSurfaceStyle
+import org.spotube.spotube.core.ui.theming.engine.AppGlass
+import org.spotube.spotube.core.ui.theming.engine.AppLayout
 import org.spotube.spotube.core.ui.theming.engine.CompiledTheme
 import org.spotube.spotube.core.ui.theming.engine.appBevelBrush
 import org.spotube.spotube.core.ui.theming.engine.appPanelBrush
@@ -226,7 +229,15 @@ data class AppFills(val panel: Brush? = null, val bevel: Brush? = null)
 val LocalAppFills = staticCompositionLocalOf { AppFills() }
 
 /** The active theme's glass material, or null (the default: no blur anywhere, no extra layers). */
-val LocalAppGlass = staticCompositionLocalOf<org.spotube.spotube.core.ui.theming.engine.AppGlass?> { null }
+val LocalAppGlass = staticCompositionLocalOf<AppGlass?> { null }
+
+/** The phone layout the active theme asks for (`tokens.app.layout`); [AppLayout.Classic] unless a theme says otherwise. */
+val LocalAppLayout = staticCompositionLocalOf { AppLayout.Classic }
+
+/** True while the active theme uses the Glass phone layout (floating capsules, grouped lists). */
+val isGlassLayout: Boolean
+    @Composable @ReadOnlyComposable
+    get() = LocalAppLayout.current == AppLayout.Glass
 
 /**
  * Fill for the app's own panels, cards and rows. Use it instead of Millennium's `millenniumPanelBrush`, which a theme
@@ -377,6 +388,7 @@ private fun InstallCompiledTheme(
             LocalAppBackground provides compiled.appBackground,
             LocalAppFills provides fills,
             LocalAppGlass provides compiled.appGlass,
+            LocalAppLayout provides compiled.appLayout,
             // Icons drawn inside Millennium components (sidebar, icon buttons, ticks) go through this.
             LocalMillenniumIconResolver provides iconResolver,
             LocalMillenniumIconContent provides iconContent,

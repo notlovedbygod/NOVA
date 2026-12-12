@@ -22,6 +22,7 @@ import com.composeunstyled.Text
 import org.spotube.millennium.composables.MillenniumBottomNavigationBar
 import org.spotube.millennium.composables.MillenniumBottomNavigationItem
 import org.spotube.spotube.core.ui.theming.AppIcon
+import org.spotube.spotube.core.ui.theming.isGlassLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.spotube.spotube.NavigationItem
@@ -39,6 +40,10 @@ fun AppBottombar(
     modifier: Modifier = Modifier,
     libraryBadge: @Composable () -> Unit = { DownloadBadgeIndicator() }
 ) {
+    if (isGlassLayout) {
+        GlassTabBar(navigator, navigationState, modifier, libraryBadge)
+        return
+    }
     MillenniumBottomNavigationBar(modifier = modifier) {
         bottombarTabs.filterIsInstance<NavigationItem.Tab<*>>()
             .forEach { tab ->

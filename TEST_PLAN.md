@@ -117,6 +117,10 @@ that produced this fork (see TEST_RESULTS.md).
 31. Seek bar (phone player), over several tracks in a row: touch the bar and swipe down / scroll to lyrics, tap it,
     drag it, let tracks change on their own. After each, the thumb matches the time on the left (e.g. 00:36 of 02:20 is
     about a quarter of the bar); after a drag it stays where you let go and the time catches up within a second.
-32. Settings → Appearance → Themes → Cupertino: light and dark look like iOS (gray/black background, white/gray cards,
-    green switches); every accent works. Customize → Material → Liquid glass: on a phone, lists and covers scrolling
-    under the tab bar and mini player are blurred; scrolling stays smooth on your phone. Back to Solid (or NOVA): no blur.
+32. Settings → Appearance → Themes → Glass, on a phone, light and dark: the mini player and the tabs are two floating
+    rounded capsules; lists scrolling under them are blurred; tabs switch; tapping the mini player opens the player and
+    swiping it down closes it; the last list item can be scrolled above the capsules. Home shows "Recent" round covers
+    after a few plays (tap plays). Library: segmented tabs. Settings: profile on top, colored icon groups, tapping the
+    profile opens the account sheet. Player: background in the cover's colors, round Play button, Lyrics/Queue/More
+    capsule. Customize → Glass → Solid: no blur, capsules opaque. Scrolling stays smooth. Switch back to NOVA: the
+    old layout returns unchanged.

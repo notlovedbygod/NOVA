@@ -44,11 +44,11 @@ class CompactBottomChromeGalleryTest {
     @Test
     fun renderCompactBottomChrome() {
         val playing = PlayerUiState(position = 48.seconds, metadataDuration = 126.seconds)
-        val cupertino = BuiltInThemes.loadCupertino("build/tmp/theme-gallery-cache")
+        val glass = BuiltInThemes.loadGlass("build/tmp/theme-gallery-cache")
         val themes = listOf(
             Triple("real", BuiltInThemes.loadNova("build/tmp/theme-gallery-cache"), emptyMap()),
-            Triple("cupertino", cupertino, emptyMap()),
-            Triple("cupertino-glass", cupertino, mapOf("material" to "glass")))
+            Triple("glass", glass, emptyMap()),
+            Triple("glass-solid", glass, mapOf("blur" to "solid")))
         for ((prefix, theme, params) in themes) for (dark in listOf(true, false)) {
             ThemeGallery.renderContent(
                 theme, dark, File("build/bottom-bar/$prefix-${if (dark) "dark" else "light"}.png"), parameters = params,

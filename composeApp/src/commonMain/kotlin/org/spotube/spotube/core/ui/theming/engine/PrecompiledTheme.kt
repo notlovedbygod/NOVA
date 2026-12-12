@@ -67,6 +67,8 @@ class PrecompiledTheme internal constructor(
     private val dark: CompiledTheme,
 ) {
     val needsLiveContext: Boolean get() = loaded?.usesLiveContext == true
+    /** The phone layout the theme asks for (the same in light and dark). */
+    val layout: AppLayout get() = light.appLayout
     val usesItemContext: Boolean get() = loaded?.usesItemContext == true
 
     fun forAppearance(isDark: Boolean): CompiledTheme = if (isDark) dark else light

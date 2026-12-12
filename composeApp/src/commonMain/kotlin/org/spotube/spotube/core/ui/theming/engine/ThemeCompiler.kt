@@ -91,8 +91,13 @@ data class CompiledTheme(
     val appPanel: Brush? = null,
     /** Fill of chips, icon boxes and placeholders (`tokens.app.bevel`, see `appBevelBrush`); null = derived. */
     val appBevel: Brush? = null,
-    /** Real backdrop blur behind the phone's bottom bar and mini player (`tokens.app.glass`); null = off, costs nothing. */
+    /**
+     * The glass material of the phone's bottom bar and mini player (`tokens.app.glass`); null = none. Its blur is only
+     * drawn when [AppGlass.blurRadius] is above 0, so a theme without one pays nothing.
+     */
     val appGlass: AppGlass? = null,
+    /** Which phone layout the app builds (`tokens.app.layout`). */
+    val appLayout: AppLayout = AppLayout.Classic,
     /** Everything the theme author should fix; the rest of the theme still applies. */
     val problems: List<String>,
 )
@@ -184,8 +189,12 @@ internal class ThemeCompiler(
             appPanel = panel,
             appBevel = bevel,
             appGlass = app.sub("glass")?.let { glass ->
-                val blur = glass.dp("blur", 0.dp)
-                if (blur > 0.dp) AppGlass(blur, glass.color("tint", null) ?: Color.Transparent) else null
+                AppGlass(glass.dp("blur", 0.dp).coerceAtLeast(0.dp), glass.color("tint", null) ?: Color.Transparent)
+            },
+            appLayout = when (val layout = app.string("layout", "classic")) {
+                "classic" -> AppLayout.Classic
+                "glass" -> AppLayout.Glass
+                else -> AppLayout.Classic.also { problems += "tokens.app.layout: \"$layout\" is not \"classic\" or \"glass\"" }
             },
             problems = problems.toList(),
         )
@@ -470,6 +479,11 @@ internal class PropReader(
         return (m[key] as? Double)?.toInt() ?: d.also { bad(key, "a number") }
     }
 
+    fun string(key: String, d: String): String {
+        if (!m.containsKey(key)) return d
+        return m[key] as? String ?: d.also { bad(key, "a string") }
+    }
+
     fun bool(key: String, d: Boolean): Boolean {
         if (!m.containsKey(key)) return d
         return m[key] as? Boolean ?: d.also { bad(key, "true or false") }
@@ -603,6 +617,14 @@ internal class FontContext(val assets: ThemeAssets, val default: FontFamily?, va
 
 /**
  * A theme's "glass" material (`tokens.app.glass`): what scrolls under the phone's bottom bar and mini player is blurred
- * by [blurRadius] and tinted with [tint]. Only themes that set it pay for the blur.
+ * by [blurRadius] and tinted with [tint]. With a blur of 0 the [tint] is painted as a plain fill and nothing is blurred.
  */
-data class AppGlass(val blurRadius: Dp, val tint: Color)
+data class AppGlass(val blurRadius: Dp, val tint: Color) {
+    val blurs: Boolean get() = blurRadius > 0.dp
+}
+
+/**
+ * The phone layout a theme asks for (`tokens.app.layout`). [Glass] floats the mini player and the tabs as glass
+ * capsules and gives Home, Library, Settings and the player a modern grouped look; [Classic] is everything else.
+ */
+enum class AppLayout { Classic, Glass }

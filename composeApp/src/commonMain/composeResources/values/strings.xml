@@ -37,6 +37,7 @@
     <string name="library_tab_local_tracks">Local Tracks</string>
     <string name="library_tab_downloads">Downloads</string>
     <string name="library_tab_history">History</string>
+    <string name="home_recent_title">Recent</string>
     <string name="library_filter_history">Filter history</string>
     <string name="history_today">Today</string>
     <string name="history_yesterday">Yesterday</string>
@@ -319,8 +320,8 @@
     <string name="settings_theme_millennium_name">Millennium</string>
     <string name="settings_theme_accent_label">Accent color</string>
     <string name="settings_theme_builtin_description">The built-in Millennium look: glossy gel buttons and pearl surfaces.</string>
-    <string name="settings_theme_cupertino_name">Cupertino</string>
-    <string name="settings_theme_cupertino_description">Clean and rounded, in the style of iOS: light gray or pure black backgrounds, white cards, system accent colors and iOS-style switches. Customize → Material → Liquid glass blurs what scrolls under the tab bar and mini player (uses a bit more graphics power, only while it is on).</string>
+    <string name="settings_theme_glass_name">Glass</string>
+    <string name="settings_theme_glass_description">Modern and airy, like today's messengers: the mini player and the tabs float as glass capsules over the content, large titles, grouped lists with colored icons and a player tinted by the cover. Customize → Glass → Solid turns the blur off on weak phones.</string>
     <string name="settings_theme_nova_name">NOVA</string>
     <string name="settings_theme_nova_description">The default NOVA look: dark-first charcoal surfaces, one calm accent and flat, fast components. Pick an accent, corner radius and density under Customize.</string>
     <string name="settings_theme_modern_name">Modern</string>

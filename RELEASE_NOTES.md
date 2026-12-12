@@ -1,20 +1,27 @@
 # NOVA 1.2.0
 
 <!-- nova-summary
-en: New iOS-style theme "Cupertino", with an optional real Liquid glass effect
-ru: Новая тема в стиле iOS «Cupertino» с настоящим эффектом «жидкого стекла» по желанию
+en: New theme "Glass": a modern look with a floating glass tab bar and mini player
+ru: Новая тема «Glass»: современный вид с парящими стеклянными вкладками и мини-плеером
 -->
 
 <details>
 <summary><b>NOVA 1.2.0</b></summary>
 
-* **New theme: Cupertino.** Settings → Appearance → Themes. Clean and rounded, in the style of iOS: light gray or pure
-  black backgrounds, white cards, iOS system accent colors (Blue by default; Pink, Indigo, Purple, Orange, Green,
-  Teal), green iOS-style switches, filled search fields and bold titles. It sits next to NOVA, which stays the default.
-* **Liquid glass.** In Cupertino → Customize → Material → "Liquid glass", what scrolls under the tab bar and the mini
-  player is really blurred behind a glassy, light-catching panel. It uses a bit more graphics power, and only while it
-  is on: with "Solid" (the default) and in every other theme nothing extra is drawn.
-* For theme makers: themes can ask for the same blur with `tokens.app.glass` (theme schema 1.6.0).
+* **New theme: Glass.** Settings → Appearance → Themes. A modern look in the spirit of today's messengers, and it changes
+  the phone layout too, only while Glass is selected (NOVA stays the default and looks as before):
+  * the mini player and the tabs float above the content as two rounded glass capsules, with real blur of what scrolls
+    beneath them; the current tab sits on a colored pill and every tab is named;
+  * Home shows your latest plays as round covers ("Recent"), tap one to play it again;
+  * Library switches between Playlists, Albums, Artists and the rest with one segmented control, and list items are
+    rounded cards;
+  * Settings starts with your profile (service logo, name) and groups the sections with colored icons;
+  * the player is tinted with the colors of the cover, with a large round Play button and Lyrics, Queue and More in one
+    capsule underneath.
+* Six accent colors (Blue by default; Violet, Pink, Orange, Green, Teal), plus corner radius and density, in
+  Glass → Customize. On weak phones choose Glass → "Solid": the capsules stay, without the blur.
+* Performance: the blur is drawn only by Glass and only under the two capsules; every other theme draws nothing extra.
+* For theme makers: `tokens.app.glass` and `tokens.app.layout` (theme schema 1.6.0).
 
 </details>
 

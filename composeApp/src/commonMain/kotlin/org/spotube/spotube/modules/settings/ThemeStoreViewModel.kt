@@ -109,8 +109,8 @@ data class ThemeCardUi(
     val isModern: Boolean = false,
     /** True for NOVA, the bundled default theme of this fork. */
     val isNova: Boolean = false,
-    /** True for Cupertino, the bundled iOS-style theme. */
-    val isCupertino: Boolean = false,
+    /** True for Glass, the bundled iOS-style theme. */
+    val isGlass: Boolean = false,
     val selected: Boolean,
     val repository: String?,
     val bugs: String?,
@@ -130,7 +130,7 @@ data class ThemeCardUi(
     /** A newer version found by the last update check. */
     val updateVersion: String? = null,
 ) {
-    val isBuiltin: Boolean get() = isMillennium || isModern || isNova || isCupertino
+    val isBuiltin: Boolean get() = isMillennium || isModern || isNova || isGlass
 }
 
 /** A freshly validated theme awaiting the user's confirmation. */
@@ -238,7 +238,7 @@ class ThemeStoreViewModel(
         val overrides = pendingParams ?: userSettings.themeParameters
         // Unknown ids and the older builtin:blue/orange/lime values all mean the Millennium look.
         val selectedId = normalizeSelectedThemeId(userSettings.selectedThemeId, installed.map { it.id })
-        val cards = listOf(novaCard(selectedId, overrides), cupertinoCard(selectedId, overrides)) +
+        val cards = listOf(novaCard(selectedId, overrides), glassCard(selectedId, overrides)) +
             millenniumCard(selectedId, userSettings.palette) +
             modernCard(selectedId, overrides) +
             installed.map { it.toCard(selectedId, overrides) }
@@ -538,13 +538,13 @@ class ThemeStoreViewModel(
         hasCustomParameters = overrides.keys.any { it.startsWith("${BuiltInThemes.NOVA_ID}.") },
     )
 
-    private fun cupertinoCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(
-        id = BuiltInThemes.CUPERTINO_ID, name = "", version = null, author = "NOVA contributors", description = null, logo = null,
-        isCupertino = true, selected = BuiltInThemes.CUPERTINO_ID == selectedId,
+    private fun glassCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(
+        id = BuiltInThemes.GLASS_ID, name = "", version = null, author = "NOVA contributors", description = null, logo = null,
+        isGlass = true, selected = BuiltInThemes.GLASS_ID == selectedId,
         repository = NOVA_REPO, bugs = "$NOVA_REPO/issues", homepage = null, contact = null,
-        license = "AGPL-3.0", licenseText = null, fontFiles = 0, icons = 0, problems = themes.cupertino.problems.toList(),
-        parameters = parameterUis(BuiltInThemes.CUPERTINO_ID, themes.cupertino.doc, overrides),
-        hasCustomParameters = overrides.keys.any { it.startsWith("${BuiltInThemes.CUPERTINO_ID}.") },
+        license = "AGPL-3.0", licenseText = null, fontFiles = 0, icons = 0, problems = themes.glass.problems.toList(),
+        parameters = parameterUis(BuiltInThemes.GLASS_ID, themes.glass.doc, overrides),
+        hasCustomParameters = overrides.keys.any { it.startsWith("${BuiltInThemes.GLASS_ID}.") },
     )
 
     private fun modernCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(

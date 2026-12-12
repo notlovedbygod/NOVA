@@ -27,7 +27,7 @@ Android, Windows and iOS are produced by `.github/workflows/nova-release.yml` an
 | 1.1.7 | Home header: active service's logo instead of the avatar; Devices/Jam header buttons optional (off by default); NOVA CEO link in Support |
 | 1.1.8 | Seek bar shows the drag only while a finger is on it (`seekBarValue`), then the sought place until playback arrives |
 | 1.1.9 | Desktop volume no longer drops to zero by itself (`VlcVolume`); contains 1.1.8 (not published) |
-| 1.2.0 | Built-in iOS-style theme Cupertino (`builtin:cupertino`) with optional real backdrop blur ("Liquid glass", `tokens.app.glass`, schema 1.6.0; no cost when off) |
+| 1.2.0 | Built-in theme Glass (`builtin:glass`) with its own phone layout (`tokens.app.layout`: floating glass capsules for the mini player and tabs, Recent strip on Home, segmented Library tabs, grouped Settings, cover-tinted player) and real backdrop blur (`tokens.app.glass`, schema 1.6.0; no cost in other themes) |
 
 Each release carries `NOVA-android-release.apk`, `NOVA-windows-x86_64-setup.exe`, `NOVA-ios-unsigned.ipa`,
 `altstore-source.json`, `SHA256SUMS-android.txt` and `SHA256SUMS-windows.txt`. The AAB and the iOS checksum file
@@ -42,7 +42,7 @@ stay in the workflow run's artifacts. Releases are created as drafts; the owner 
   is published; needs Settings → Pages → Source: GitHub Actions).
 
 ## Tests
-`./gradlew :composeApp:jvmTest`: 528 / 528 passed locally for 1.2.0 (the widget's rules are in `WidgetStyleTest`; the
+`./gradlew :composeApp:jvmTest`: 531 / 531 passed locally for 1.2.0 (the widget's rules are in `WidgetStyleTest`; the
 Android rendering itself is checked on a device, TEST_PLAN.md §3 item 12). The manual checklist is TEST_PLAN.md §3.
 
 ## Known limitations

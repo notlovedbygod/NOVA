@@ -77,6 +77,11 @@ class RecentlyPlayedViewModel(
             confirmClear = confirm)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), RecentlyPlayedUiState())
 
+    /** The latest distinct tracks (newest first, unfiltered), for the Glass layout's "Recent" strip on Home. */
+    val recent: StateFlow<List<RecentlyPlayedRow>> = repository.history
+        .map { recentStrip(it, Clock.System.now().toEpochMilliseconds(), TimeZone.currentSystemDefault()) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     fun play(row: RecentlyPlayedRow) {
         viewModelScope.launch { audioPlayerQueue.load(listOf(row.play.entry), autoPlay = true) }
     }
@@ -94,6 +99,14 @@ class RecentlyPlayedViewModel(
         viewModelScope.launch { repository.clear() }
     }
 }
+
+/** Newest first, one row per track (same title and artists), at most [limit]. */
+internal fun recentStrip(history: List<ListeningHistoryEntry>, nowEpochMs: Long, timeZone: TimeZone, limit: Int = 12): List<RecentlyPlayedRow> =
+    buildSections(history, "", nowEpochMs, timeZone).asSequence()
+        .flatMap { it.rows }
+        .distinctBy { it.title to it.subtitle }
+        .take(limit)
+        .toList()
 
 /** Filters by title/artists/album (case-insensitive) and groups by day. Pure, so it is unit-testable. */
 internal fun buildSections(

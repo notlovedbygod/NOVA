@@ -383,7 +383,7 @@
             },
             "glass": {
               "type": "object",
-              "description": "Real backdrop blur behind the phone tab bar and mini player: `blur` (dp, 0 = off) and `tint` (colour laid over the blurred content). Only themes that set a blur above 0 pay for it; give those bars a translucent background. (1.6.0)",
+              "description": "Material of the phone tab bar and mini player: `blur` (dp, 0 = no blur) and `tint` (colour laid over the blurred content, or the plain fill of the Glass layout capsules when `blur` is 0). Only themes that set a blur above 0 pay for it; give classic bars a translucent background. (1.6.0)",
               "properties": {
                 "blur": {
                   "$ref": "#/$defs/number"
@@ -393,6 +393,13 @@
                 }
               },
               "additionalProperties": false
+            },
+            "layout": {
+              "enum": [
+                "classic",
+                "glass"
+              ],
+              "description": "Phone layout. `glass` floats the mini player and the tabs as capsules (painted with `glass`), adds a round Recent strip on Home, a segmented Library switcher, grouped Settings with coloured icon tiles and a cover-tinted player. Default `classic`. (1.6.0)"
             }
           },
           "additionalProperties": false

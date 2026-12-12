@@ -25,6 +25,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import org.spotube.spotube.core.ui.theming.engine.AppLayout
+import org.spotube.spotube.core.ui.theming.engine.ThemeRuntime
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -48,6 +52,7 @@ private data class CoverColor(val cover: Any?, val argb: Int?)
 class ExpandedPlayerViewModel(
     settings: UserSettingsSource,
     audioPlayerQueue: AudioPlayerQueue,
+    themeRuntime: ThemeRuntime,
 ) : ViewModel() {
     private val coverColor = MutableStateFlow(CoverColor(null, null))
 
@@ -55,8 +60,9 @@ class ExpandedPlayerViewModel(
         settings.userSettings,
         audioPlayerQueue.currentQueueEntryFlow,
         coverColor,
-    ) { userSettings, entry, color ->
-        expandedPlayerUiState(userSettings.playerBackground, entry?.artworkModel, color.cover, color.argb)
+        themeRuntime.precompiled.map { it.layout }.distinctUntilChanged(),
+    ) { userSettings, entry, color, layout ->
+        expandedPlayerUiState(playerBackgroundFor(userSettings.playerBackground, layout), entry?.artworkModel, color.cover, color.argb)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ExpandedPlayerUiState())
 
     /** Called when the cover [image] of [cover] (the queue entry's artwork model) has loaded. */
@@ -70,6 +76,10 @@ class ExpandedPlayerViewModel(
         }
     }
 }
+
+/** The Glass layout always tints the player with the cover; other themes follow the user's setting. */
+internal fun playerBackgroundFor(setting: PlayerBackground, layout: AppLayout): PlayerBackground =
+    if (layout == AppLayout.Glass) PlayerBackground.Cover else setting
 
 /** Pure rule behind [ExpandedPlayerViewModel.uiState]: the cover tint only applies to the cover it was taken from. */
 internal fun expandedPlayerUiState(

@@ -18,6 +18,19 @@
 package org.spotube.spotube.modules.library
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import org.spotube.millennium.theme.MillenniumTheme
+import org.spotube.spotube.core.ui.theming.AppTheme
+import org.spotube.spotube.core.ui.theming.isGlassLayout
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -168,6 +181,10 @@ fun LibraryScreen(libraryState: LibraryState = koinInject()) {
 
 @Composable
 private fun LibraryTabs(state: LibraryToolbarUiState, onTabSelected: (LibraryTab) -> Unit) {
+    if (isGlassLayout) {
+        GlassLibraryTabs(state, onTabSelected)
+        return
+    }
     LazyRow(
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -177,6 +194,47 @@ private fun LibraryTabs(state: LibraryToolbarUiState, onTabSelected: (LibraryTab
                 onClick = { onTabSelected(tab) },
                 style = if (state.currentTab == tab) MillenniumButtonStyle.Primary else MillenniumButtonStyle.Secondary
             ) { Text(stringResource(tab.titleResource)) }
+        }
+    }
+}
+
+/** Glass layout: the tabs as one segmented capsule; the current tab is a raised pill. */
+@Composable
+private fun GlassLibraryTabs(state: LibraryToolbarUiState, onTabSelected: (LibraryTab) -> Unit) {
+    val colors = MillenniumTheme.colors
+    LazyRow(
+        modifier = Modifier
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.inset),
+        contentPadding = PaddingValues(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        items(LibraryTab.entries) { tab ->
+            val selected = state.currentTab == tab
+            val title = stringResource(tab.titleResource)
+            Box(
+                Modifier
+                    .height(32.dp)
+                    .then(
+                        if (selected) Modifier.shadow(2.dp, RoundedCornerShape(9.dp)).clip(RoundedCornerShape(9.dp))
+                            .background(colors.surface)
+                        else Modifier.clip(RoundedCornerShape(9.dp))
+                    )
+                    .clickable(onClickLabel = title, role = Role.Tab) { onTabSelected(tab) }
+                    .padding(horizontal = 14.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    title,
+                    style = AppTheme.typography.labelLarge.copy(
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+                    ),
+                    color = colors.text,
+                    maxLines = 1
+                )
+            }
         }
     }
 }

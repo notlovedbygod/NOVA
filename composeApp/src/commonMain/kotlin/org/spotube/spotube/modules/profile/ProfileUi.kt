@@ -94,6 +94,48 @@ fun ProfileHeaderTitle(account: ProfileAccount?, service: ProfileService?, onCli
     }
 }
 
+/** Glass layout: the profile centred at the top of Settings (large picture, name, service); opens the profile sheet. */
+@Composable
+fun ProfileHero(state: ProfileUiState, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val label = stringResource(Res.string.profile_open)
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .millenniumActionPointer()
+            .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
+            .padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        val service = state.activeService
+        if (service != null) ServiceLogo(service, 92.dp, CircleShape) else ProfileAvatar(state.account, 92.dp)
+        Text(
+            state.account?.name ?: stringResource(Res.string.profile_app_name),
+            style = AppTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+            color = AppTheme.colors.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 10.dp))
+        state.activeServiceName?.let { name ->
+            Text(name, style = AppTheme.typography.bodyMedium, color = AppTheme.colors.onSurfaceVariant, maxLines = 1)
+        }
+    }
+}
+
+/** Shows the profile sheet while [state] says it is open, wired to [viewModel]. */
+@Composable
+fun ProfileSheetHost(state: ProfileUiState, viewModel: ProfileViewModel, onAddService: () -> Unit) {
+    if (!state.isSheetOpen) return
+    ProfileSheet(
+        state = state,
+        onDismiss = viewModel::closeSheet,
+        onSignIn = viewModel::signIn,
+        onSignOut = viewModel::signOut,
+        onSelectService = viewModel::selectService,
+        onAddService = {
+            viewModel.closeSheet()
+            onAddService()
+        })
+}
+
 /** The account's picture, or a person icon on a bevelled circle when there is none. */
 @Composable
 fun ProfileAvatar(account: ProfileAccount?, size: Dp) {

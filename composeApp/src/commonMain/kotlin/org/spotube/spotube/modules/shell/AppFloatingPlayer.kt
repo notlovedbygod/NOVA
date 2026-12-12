@@ -19,6 +19,7 @@ package org.spotube.spotube.modules.shell
 
 
 import org.spotube.spotube.core.ui.theming.AppIcon
+import org.spotube.spotube.core.ui.theming.isGlassLayout
 import org.spotube.millennium.composables.MillenniumIconButton
 import org.spotube.millennium.composables.MillenniumIconButtonStyle
 import org.spotube.millennium.composables.MillenniumProgress
@@ -116,6 +117,7 @@ fun AppFloatingPlayer(
         modifier = modifier,
         albumArtModifier = albumArtModifier,
         onPlayPause = ::onPlayPause,
+        onNext = { scope.launch { audioPlayer.skipToNext() } },
         heartButton = { style ->
             PlayerHeartButton(
                 audioPlayerQueue = audioPlayerQueue,
@@ -132,8 +134,13 @@ internal fun FloatingPlayerContent(
     modifier: Modifier = Modifier,
     albumArtModifier: Modifier = Modifier,
     onPlayPause: () -> Unit,
+    onNext: () -> Unit = {},
     heartButton: @Composable (MillenniumIconButtonStyle) -> Unit
 ) {
+    if (isGlassLayout) {
+        GlassFloatingPlayerContent(playerUiState, modifier, albumArtModifier, onPlayPause, onNext)
+        return
+    }
     val coverModel = playerUiState.coverModel
     val root = AppComponents.slot(AppSlots.FloatingPlayerRoot)[AppState.Default]
     val art = AppComponents.slot(AppSlots.FloatingPlayerArtwork)[AppState.Default]

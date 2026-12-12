@@ -26,8 +26,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 
-class CupertinoThemeTest {
-    private val theme = BuiltInThemes.loadCupertino("build/tmp/builtin-cache")
+class GlassThemeTest {
+    private val theme = BuiltInThemes.loadGlass("build/tmp/builtin-cache")
 
     private fun compile(params: Map<String, String>, dark: Boolean, compact: Boolean = false) = compileTheme(
         doc = theme.doc, assets = theme.assets, parameters = params, env = ThemeEnv(dark, compact),
@@ -38,22 +38,22 @@ class CupertinoThemeTest {
     @Test
     fun everyAccentRadiusAndDensityCompilesWithoutWarningsInBothAppearances() {
         assertEquals(emptySet(), theme.problems)
-        for (accent in listOf("pink", "blue", "indigo", "purple", "orange", "green", "teal"))
-            for (radius in listOf("6", "12", "20"))
+        for (accent in listOf("blue", "violet", "pink", "orange", "green", "teal"))
+            for (radius in listOf("8", "14", "22"))
                 for (density in listOf("compact", "comfortable", "spacious"))
-                    for (material in listOf("solid", "glass"))
+                    for (blur in listOf("blur", "solid"))
                     for (dark in listOf(true, false))
                         for (compact in listOf(true, false)) {
-                            val params = mapOf("accent" to accent, "radius" to radius, "density" to density, "material" to material)
+                            val params = mapOf("accent" to accent, "radius" to radius, "density" to density, "blur" to blur)
                             assertEquals(emptyList(), compile(params, dark, compact).problems, "$params dark=$dark compact=$compact")
                         }
     }
 
     @Test
     fun isSeparateFromNovaAndSelectable() {
-        assertEquals(true, BuiltInThemes.isBuiltIn(BuiltInThemes.CUPERTINO_ID))
-        val repo = ThemePackageRepository("build/tmp/cupertino-test-data", "build/tmp/builtin-cache")
-        assertSame(repo.cupertino, repo.themeFor(BuiltInThemes.CUPERTINO_ID, emptyList()))
+        assertEquals(true, BuiltInThemes.isBuiltIn(BuiltInThemes.GLASS_ID))
+        val repo = ThemePackageRepository("build/tmp/glass-test-data", "build/tmp/builtin-cache")
+        assertSame(repo.glass, repo.themeFor(BuiltInThemes.GLASS_ID, emptyList()))
         assertSame(repo.nova, repo.themeFor(null, emptyList()))
         val nova = BuiltInThemes.loadNova("build/tmp/builtin-cache")
         val novaAccent = compileTheme(
@@ -65,18 +65,37 @@ class CupertinoThemeTest {
     }
 
     @Test
-    fun blurIsOnlyThereWithLiquidGlass() {
-        // Solid (the default) must not ask for any blur: the shell then adds no haze layer at all.
-        assertNull(compile(emptyMap(), dark = true).appGlass)
-        assertNull(compile(mapOf("material" to "solid"), dark = false).appGlass)
-        assertEquals(true, (compile(mapOf("material" to "glass"), dark = true).appGlass?.blurRadius?.value ?: 0f) > 0f)
-        // Other built-in themes never blur.
+    fun asksForTheGlassLayoutAndBlursOnlyWhenBlurred() {
+        val blurred = compile(emptyMap(), dark = true)
+        assertEquals(AppLayout.Glass, blurred.appLayout)
+        assertEquals(true, blurred.appGlass?.blurs)
+        // "Solid" keeps the capsules (the tint becomes a plain fill) but must not ask for any blur.
+        val solid = compile(mapOf("blur" to "solid"), dark = false)
+        assertEquals(AppLayout.Glass, solid.appLayout)
+        assertEquals(false, solid.appGlass?.blurs)
+        assertEquals(true, (solid.appGlass?.tint?.alpha ?: 0f) > 0.9f)
+        // Other built-in themes keep the classic layout and never blur.
         val nova = BuiltInThemes.loadNova("build/tmp/builtin-cache")
-        assertNull(compileTheme(
+        val novaCompiled = compileTheme(
             doc = nova.doc, assets = nova.assets, parameters = emptyMap(), env = ThemeEnv(true, true),
             baseColors = MillenniumColorSchemes().resolve(MillenniumPalette.Blue, true),
             baseComponents = MillenniumDarkThemeComponents, parseProblems = nova.problems,
-        ).appGlass)
+        )
+        assertNull(novaCompiled.appGlass)
+        assertEquals(AppLayout.Classic, novaCompiled.appLayout)
+    }
+
+    @Test
+    fun unknownLayoutIsReportedAndFallsBackToClassic() {
+        val doc = """{"schema":"1.6.0","id":"x","name":"X","version":"1.0.0","author":"a","tokens":{"app":{"layout":"tiles"}}}"""
+        val loaded = requireNotNull(loadTheme(ThemePackage(doc, emptyMap()), "build/tmp/builtin-cache", mutableSetOf()))
+        val compiled = compileTheme(
+            doc = loaded.doc, assets = loaded.assets, parameters = emptyMap(), env = ThemeEnv(false, true),
+            baseColors = MillenniumColorSchemes().resolve(MillenniumPalette.Blue, false),
+            baseComponents = MillenniumDarkThemeComponents, parseProblems = loaded.problems,
+        )
+        assertEquals(AppLayout.Classic, compiled.appLayout)
+        assertEquals(true, compiled.problems.any { "tokens.app.layout" in it })
     }
 
     @Test
