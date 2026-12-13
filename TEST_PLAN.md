@@ -119,8 +119,13 @@ that produced this fork (see TEST_RESULTS.md).
     about a quarter of the bar); after a drag it stays where you let go and the time catches up within a second.
 32. Settings → Appearance → Themes → Glass, on a phone, light and dark: the mini player and the tabs are two floating
     rounded capsules; lists scrolling under them are blurred; tabs switch; tapping the mini player opens the player and
-    swiping it down closes it; the last list item can be scrolled above the capsules. Home shows "Recent" round covers
-    after a few plays (tap plays). Library: segmented tabs. Settings: profile on top, colored icon groups, tapping the
+    swiping it down closes it; the last list item can be scrolled above the capsules. Home has no "Recent" circles. Library: segmented tabs. Settings: profile on top, colored icon groups, tapping the
     profile opens the account sheet. Player: background in the cover's colors, round Play button, Lyrics/Queue/More
     capsule. Customize → Glass → Solid: no blur, capsules opaque. Scrolling stays smooth. Switch back to NOVA: the
     old layout returns unchanged.
+33. Glass on PC (Windows), light and dark: the sidebar is a rounded panel with the current page on a pill; the player
+    is a rounded capsule above the content with margins, the page scrolls under it (blurred with "Blurred", opaque
+    with "Solid") and the last item can be scrolled above it; all player buttons, seek bar and volume work; the
+    sidebar collapses/expands. NOVA theme: the old full-width player bar and sidebar return unchanged.
+34. Memory on PC: open NOVA, browse Home, Library and a few playlists for two minutes; Task Manager stays well below
+    the 300 MB seen with 1.2.0 and stops growing.

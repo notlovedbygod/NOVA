@@ -17,6 +17,7 @@
 
 package org.spotube.spotube.modules.shell
 
+import dev.chrisbanes.haze.HazeState
 import org.spotube.spotube.core.ui.theming.engine.AppComponents
 import org.spotube.spotube.core.ui.theming.engine.AppSlots
 import org.spotube.spotube.core.ui.theming.engine.AppState
@@ -231,10 +232,25 @@ fun AppShell(
 
         CompositionLocalProvider(LocalAppShellBottomInset provides bottomOverlayInset) {
             if (useSidebar) {
-                val hazeState = rememberHazeState()
-                val bgHazeState = rememberHazeState()
-
                 Box(modifier = Modifier.fillMaxSize()) {
+                    if (isGlassLayout) {
+                        GlassDesktopChrome(
+                            sidebar = { modifier ->
+                                AppSidebar(navigator = navigator, navigationState = navigationState, modifier = modifier)
+                            },
+                            player = { modifier ->
+                                AppLargePlayer(
+                                    hazeState = remember { HazeState() },
+                                    modifier = modifier,
+                                    onQueue = queueViewModel::toggleQueueVisibility,
+                                    onAlternativeSource = alternativeViewModel::toggleAlternativeVisibility,
+                                    onLyrics = { navigatorCommands.navigateTo(Routes.Lyrics) })
+                            },
+                            content = content
+                        )
+                    } else {
+                    val hazeState = rememberHazeState()
+                    val bgHazeState = rememberHazeState()
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -263,6 +279,7 @@ fun AppShell(
                             onQueue = queueViewModel::toggleQueueVisibility,
                             onAlternativeSource = alternativeViewModel::toggleAlternativeVisibility,
                             onLyrics = { navigatorCommands.navigateTo(Routes.Lyrics) })
+                    }
                     }
 
                     if (isQueueVisible) {

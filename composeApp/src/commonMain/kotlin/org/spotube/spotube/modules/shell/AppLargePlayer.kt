@@ -18,6 +18,7 @@
 package org.spotube.spotube.modules.shell
 
 
+import org.spotube.spotube.core.ui.theming.isGlassLayout
 import org.spotube.millennium.composables.MillenniumDropdownMenuItem
 import org.spotube.spotube.resources.iconsax.IconsaxCd
 import org.spotube.spotube.resources.iconsax.IconsaxMoon
@@ -222,9 +223,16 @@ fun AppLargePlayer(
         modifier = modifier
             .windowInsetsPadding(WindowInsets.navigationBars)
     ) {
-        MillenniumSeparator(modifier = Modifier.fillMaxWidth())
+        // Glass layout: the same player in a floating rounded capsule over the content (painted by the shell's
+        // GlassCapsule, which blurs only when the theme's glass does); classic: the full-width bar.
+        val glass = isGlassLayout
+        if (!glass) MillenniumSeparator(modifier = Modifier.fillMaxWidth())
         Box(
-            modifier = Modifier
+            modifier = if (glass) Modifier
+                .padding(start = 12.dp, end = 12.dp, bottom = 12.dp)
+                .fillMaxWidth()
+                .then(capsuleSurface(RoundedCornerShape(24.dp)))
+            else Modifier
                 .fillMaxWidth()
                 .hazeEffect(state = hazeState) {
                     blurEffect {

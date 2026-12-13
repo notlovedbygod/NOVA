@@ -150,6 +150,25 @@ internal const val GLASS_OVERRIDES_JSON = """
   "defaults": { "shape": "{vars.r}", "innerGlowColor": "{vars.none}", "bottomRimColor": null },
 
   "components": {
+    "scrollbar": {
+      "base": {
+        "trackBackground": "{vars.none}", "borderWidth": 0, "borderColor": "{vars.none}", "trackInnerGlowColor": "{vars.none}",
+        "thickness": 6, "shape": 999, "thumbShape": 999, "thumbBackground": "{vars.border}", "thumbBorderWidth": 0,
+        "thumbBorderColor": "{vars.none}", "thumbInnerGlowColor": "{vars.none}", "thumbBottomRimColor": "{vars.none}"
+      }
+    },
+
+    "sidebar": {
+      "variants": {
+        "root": { "base": { "background": "{vars.none}", "overlayBrush": "{vars.none}", "borderWidth": 0, "borderColor": "{vars.none}", "shadowElevation": 0, "innerGlowColor": "{vars.none}", "bottomRimColor": "{vars.none}" } },
+        "content": { "base": { "showScrollbar": false } },
+        "item": {
+          "base": { "shape": 999, "selectedIndicatorWidth": 0, "selectedBackground": "{vars.primarySoft}" },
+          "states": { "selected": { "background": "{vars.primarySoft}", "iconTint": "{vars.primary}", "foreground": "{vars.primary}" } }
+        }
+      }
+    },
+
     "button": {
       "base": { "shape": 999, "textStyle": { "fontSize": 15, "lineHeight": 20, "fontWeight": 600 } },
       "variants": {
@@ -198,15 +217,6 @@ internal const val GLASS_OVERRIDES_JSON = """
     "segmentedButton": {
       "base": { "background": "{vars.field}" },
       "states": { "selected": { "background": "{vars.raised}" } }
-    },
-
-    "sidebar": {
-      "variants": {
-        "item": {
-          "base": { "selectedIndicatorWidth": 0 },
-          "states": { "selected": { "background": "{vars.primarySoft}", "iconTint": "{vars.primary}", "foreground": "{vars.primary}" } }
-        }
-      }
     },
 
     "expandedPlayer": {

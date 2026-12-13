@@ -37,7 +37,6 @@
     <string name="library_tab_local_tracks">Локальные треки</string>
     <string name="library_tab_downloads">Загрузки</string>
     <string name="library_tab_history">История</string>
-    <string name="home_recent_title">Недавние</string>
     <string name="library_filter_history">Поиск в истории</string>
     <string name="history_today">Сегодня</string>
     <string name="history_yesterday">Вчера</string>

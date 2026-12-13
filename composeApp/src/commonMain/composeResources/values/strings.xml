@@ -37,7 +37,6 @@
     <string name="library_tab_local_tracks">Local Tracks</string>
     <string name="library_tab_downloads">Downloads</string>
     <string name="library_tab_history">History</string>
-    <string name="home_recent_title">Recent</string>
     <string name="library_filter_history">Filter history</string>
     <string name="history_today">Today</string>
     <string name="history_yesterday">Yesterday</string>

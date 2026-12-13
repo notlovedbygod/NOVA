@@ -42,7 +42,7 @@ stay in the workflow run's artifacts. Releases are created as drafts; the owner 
   is published; needs Settings → Pages → Source: GitHub Actions).
 
 ## Tests
-`./gradlew :composeApp:jvmTest`: 531 / 531 passed locally for 1.2.0 (the widget's rules are in `WidgetStyleTest`; the
+`./gradlew :composeApp:jvmTest`: 530 / 530 passed locally for 1.2.1 (the widget's rules are in `WidgetStyleTest`; the
 Android rendering itself is checked on a device, TEST_PLAN.md §3 item 12). The manual checklist is TEST_PLAN.md §3.
 
 ## Known limitations

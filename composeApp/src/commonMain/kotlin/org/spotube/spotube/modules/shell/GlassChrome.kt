@@ -17,6 +17,17 @@
 
 package org.spotube.spotube.modules.shell
 
+import org.spotube.spotube.core.ui.theming.appBackground
+import org.spotube.spotube.core.ui.theming.LocalAppGlass
+import dev.chrisbanes.haze.rememberHazeState
+import dev.chrisbanes.haze.hazeSource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -111,17 +122,20 @@ internal class GlassCapsule(private val glass: AppGlass?, private val hazeState:
     }
 }
 
-/** The capsule painter of the current phone shell; null outside it (previews, desktop). */
+/** The capsule painter of the current Glass shell (phone or desktop); null outside it (previews). */
 internal val LocalGlassCapsule = staticCompositionLocalOf<GlassCapsule?> { null }
 
+/** A Glass capsule over the content; [overContent] false = a panel with nothing behind it to blur (plain surface). */
 @Composable
-private fun capsuleSurface(shape: Shape): Modifier {
+internal fun capsuleSurface(shape: Shape, overContent: Boolean = true): Modifier {
     val colors = MillenniumTheme.colors
     val light = colors.background.luminance() > 0.5f
     val stroke = if (light) Color(0x33FFFFFF) else Color(0x1FFFFFFF)
-    val capsule = LocalGlassCapsule.current ?: remember { GlassCapsule(null, null) }
+    val capsule = LocalGlassCapsule.current?.takeIf { overContent } ?: PlainCapsule
     return capsule.surface(shape, colors.surface, stroke)
 }
+
+private val PlainCapsule = GlassCapsule(null, null)
 
 /** Glass layout mini player: a floating capsule with a round cover, the title, play/pause and next. */
 @Composable
@@ -242,3 +256,48 @@ internal fun GlassTabBar(
         }
     }
 }
+
+/**
+ * Glass layout on wide screens (desktop): the sidebar is a floating rounded panel and the player a floating capsule
+ * over the content, which scrolls (and, with a blurring glass, blurs) beneath it. The Haze state exists only when the
+ * theme's glass blurs, so the solid variant records nothing.
+ */
+@Composable
+internal fun GlassDesktopChrome(
+    sidebar: @Composable (Modifier) -> Unit,
+    player: @Composable (Modifier) -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val glass = LocalAppGlass.current
+    val hazeState = if (glass?.blurs == true) rememberHazeState() else null
+    val capsule = remember(glass, hazeState) { GlassCapsule(glass, hazeState) }
+    val fallbackInset = LocalAppShellBottomInset.current
+    val density = LocalDensity.current
+    // Measured, so lists end exactly above the capsule whatever the theme's density makes its height.
+    var playerHeight by remember { mutableStateOf<Dp?>(null) }
+    CompositionLocalProvider(LocalGlassCapsule provides capsule) {
+        Row(Modifier.fillMaxSize().appBackground()) {
+            sidebar(
+                Modifier
+                    .padding(start = DesktopMargin, top = DesktopMargin, bottom = DesktopMargin)
+                    .fillMaxHeight()
+                    .then(capsuleSurface(RoundedCornerShape(22.dp), overContent = false))
+            )
+            Box(Modifier.weight(1f).fillMaxHeight()) {
+                Box(Modifier.fillMaxSize().then(if (hazeState != null) Modifier.hazeSource(hazeState) else Modifier)) {
+                    CompositionLocalProvider(LocalAppShellBottomInset provides (playerHeight ?: fallbackInset)) {
+                        content()
+                    }
+                }
+                player(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .onSizeChanged { playerHeight = with(density) { it.height.toDp() } }
+                )
+            }
+        }
+    }
+}
+
+private val DesktopMargin = 12.dp

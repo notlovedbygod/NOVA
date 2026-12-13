@@ -93,8 +93,6 @@ import spotube.composeapp.generated.resources.Res
 import org.koin.compose.viewmodel.koinViewModel
 import org.spotube.spotube.modules.profile.ProfileHeaderTitle
 import org.spotube.spotube.modules.profile.ProfileSheetHost
-import org.spotube.spotube.modules.library.history.RecentlyPlayedViewModel
-import org.spotube.spotube.core.ui.theming.isGlassLayout
 import org.spotube.spotube.modules.profile.ProfileViewModel
 import spotube.composeapp.generated.resources.support_button_label
 import spotube.composeapp.generated.resources.devices_title
@@ -143,15 +141,6 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
                 }
             }
     }
-
-    // Glass layout: the device's latest plays as a round "Recent" strip above the sections.
-    val glassHeader: (@Composable () -> Unit)? = if (isGlassLayout) {
-        {
-            val recentViewModel = koinViewModel<RecentlyPlayedViewModel>()
-            val recent by recentViewModel.recent.collectAsStateWithLifecycle()
-            GlassRecentStrip(recent, onPlay = recentViewModel::play)
-        }
-    } else null
 
     Column(
         modifier = Modifier
@@ -213,8 +202,7 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
                     listState = listState,
                     state = state,
                     onRetry = { viewModel.refresh() },
-                    onGenreSelected = { viewModel.selectGenre(it) },
-                    header = glassHeader)
+                    onGenreSelected = { viewModel.selectGenre(it) })
             } else {
                 MillenniumPullToRefreshBox(
                     isRefreshing = state is HomeScreenState.Loading,
@@ -227,8 +215,7 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
                         listState = listState,
                         state = state,
                         onRetry = { viewModel.refresh() },
-                        onGenreSelected = { viewModel.selectGenre(it) },
-                        header = glassHeader)
+                        onGenreSelected = { viewModel.selectGenre(it) })
                 }
             }
 
@@ -246,8 +233,7 @@ private fun HomeContent(
     listState: androidx.compose.foundation.lazy.LazyListState,
     state: HomeScreenState,
     onRetry: () -> Unit,
-    onGenreSelected: (String) -> Unit,
-    header: (@Composable () -> Unit)? = null
+    onGenreSelected: (String) -> Unit
 ) {
     val shellBottomInset = LocalAppShellBottomInset.current
     val screen = AppComponents.slot(ScreensSlots.ScreenRoot)[AppState.Default]
@@ -261,7 +247,6 @@ private fun HomeContent(
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(screen.sectionSpacing)
     ) {
-        if (header != null) item(key = "home-header") { header() }
         when (state) {
             is HomeScreenState.Loading -> {
                 item {

@@ -1,9 +1,21 @@
-# NOVA 1.2.0
+# NOVA 1.2.1
 
 <!-- nova-summary
-en: New theme "Glass": a modern look with a floating glass tab bar and mini player
-ru: Новая тема «Glass»: современный вид с парящими стеклянными вкладками и мини-плеером
+en: Glass theme on PC, no more "Recent" circles, lower memory use on PC
+ru: Тема Glass на ПК, убраны кружки «Недавние», меньше расход памяти на ПК
 -->
+
+<details>
+<summary><b>NOVA 1.2.1</b></summary>
+
+* **Glass on PC.** With the Glass theme the desktop layout changes too: the sidebar is a separate rounded panel with the
+  current page on a colored pill, and the player floats as a rounded capsule over the content, which scrolls (and, with
+  "Blurred", shows blurred) beneath it. Before, Glass on PC only changed the colors. Other themes look as before.
+* **"Recent" circles removed** from the top of Home in Glass.
+* **Lower memory use.** Covers kept in memory are capped at 64 MB (before, up to about a fifth of the app's memory
+  ceiling, around 200 MB on PC). Covers that drop out are read again from the disk cache, not downloaded.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.2.0</b></summary>

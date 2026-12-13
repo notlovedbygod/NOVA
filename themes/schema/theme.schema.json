@@ -399,7 +399,7 @@
                 "classic",
                 "glass"
               ],
-              "description": "Phone layout. `glass` floats the mini player and the tabs as capsules (painted with `glass`), adds a round Recent strip on Home, a segmented Library switcher, grouped Settings with coloured icon tiles and a cover-tinted player. Default `classic`. (1.6.0)"
+              "description": "App layout. `glass` floats the mini player and the tabs as capsules on phones (painted with `glass`), the sidebar and the player as floating rounded panels on wide screens, and adds a segmented Library switcher, grouped Settings with coloured icon tiles and a cover-tinted player. Default `classic`. (1.6.0)"
             }
           },
           "additionalProperties": false

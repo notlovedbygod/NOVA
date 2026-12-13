@@ -18,6 +18,8 @@
 package org.spotube.spotube
 
 import androidx.compose.animation.Crossfade
+import coil3.compose.setSingletonImageLoaderFactory
+import org.spotube.spotube.core.ui.image.newAppImageLoader
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.Box
@@ -164,6 +166,7 @@ val bottombarTabs = tabs + listOf(
 fun App(
     content: @Composable () -> Unit = {}
 ) {
+    setSingletonImageLoaderFactory(::newAppImageLoader)
     val settingsRepository: SettingsRepository = koinInject<SettingsRepository>()
     val userSettings by settingsRepository.userSettings.collectAsStateWithLifecycle(initialValue = UserSettings())
     // The theme is compiled once per selection by ThemeRuntime; composition only reads the result.
