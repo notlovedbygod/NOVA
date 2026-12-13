@@ -17,6 +17,22 @@
 package org.spotube.spotube.modules.library.history
 
 import androidx.compose.foundation.layout.Arrangement
+import spotube.composeapp.generated.resources.stats_footnote
+import spotube.composeapp.generated.resources.stats_empty
+import spotube.composeapp.generated.resources.stats_top_artists
+import spotube.composeapp.generated.resources.stats_top_tracks
+import spotube.composeapp.generated.resources.stats_time
+import spotube.composeapp.generated.resources.stats_plays
+import spotube.composeapp.generated.resources.stats_period_all
+import spotube.composeapp.generated.resources.stats_period_month
+import spotube.composeapp.generated.resources.stats_period_week
+import spotube.composeapp.generated.resources.history_mode_stats
+import spotube.composeapp.generated.resources.history_mode_plays
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -67,7 +83,10 @@ fun RecentlyPlayedScreen(viewModel: RecentlyPlayedViewModel = koinViewModel()) {
         onPlay = viewModel::play,
         onClear = viewModel::requestClear,
         onConfirmClear = viewModel::clear,
-        onDismissClear = viewModel::dismissClear)
+        onDismissClear = viewModel::dismissClear,
+        onShowStats = viewModel::showStats,
+        onStatsPeriod = viewModel::setStatsPeriod,
+        onPlayTop = viewModel::play)
 }
 
 @Composable
@@ -76,7 +95,10 @@ internal fun RecentlyPlayedContent(
     onPlay: (RecentlyPlayedRow) -> Unit,
     onClear: () -> Unit,
     onConfirmClear: () -> Unit,
-    onDismissClear: () -> Unit) {
+    onDismissClear: () -> Unit,
+    onShowStats: (Boolean) -> Unit = {},
+    onStatsPeriod: (StatsPeriod) -> Unit = {},
+    onPlayTop: (StatTrack) -> Unit = {}) {
     if (state.loading) return
     if (!state.hasHistory) {
         Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -102,12 +124,19 @@ internal fun RecentlyPlayedContent(
             }
         }
         item(key = "clear") {
-            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.End) {
-                MillenniumButton(onClick = onClear, style = MillenniumButtonStyle.Secondary) {
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                ToggleButton(stringResource(Res.string.history_mode_plays), !state.showStats) { onShowStats(false) }
+                ToggleButton(stringResource(Res.string.history_mode_stats), state.showStats) { onShowStats(true) }
+                Spacer(Modifier.weight(1f))
+                if (!state.showStats) MillenniumButton(onClick = onClear, style = MillenniumButtonStyle.Secondary) {
                     Text(stringResource(Res.string.history_clear))
                 }
             }
         }
+        if (state.showStats) statsItems(state, onStatsPeriod, onPlayTop)
         state.sections.forEach { section ->
             item(key = "day-${section.rows.first().key}") {
                 Text(
@@ -145,4 +174,90 @@ internal fun RecentlyPlayedContent(
             }
         }
     }
+}
+
+@Composable
+private fun ToggleButton(label: String, selected: Boolean, onClick: () -> Unit) {
+    MillenniumButton(
+        onClick = onClick,
+        style = if (selected) MillenniumButtonStyle.Primary else MillenniumButtonStyle.Secondary) { Text(label, maxLines = 1) }
+}
+
+private fun LazyListScope.statsItems(
+    state: RecentlyPlayedUiState,
+    onPeriod: (StatsPeriod) -> Unit,
+    onPlay: (StatTrack) -> Unit) {
+    item(key = "stats-period") {
+        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            StatsPeriod.entries.forEach { period ->
+                ToggleButton(
+                    stringResource(when (period) {
+                        StatsPeriod.Week -> Res.string.stats_period_week
+                        StatsPeriod.Month -> Res.string.stats_period_month
+                        StatsPeriod.All -> Res.string.stats_period_all
+                    }),
+                    period == state.statsPeriod) { onPeriod(period) }
+            }
+        }
+    }
+    val stats = state.stats
+    if (stats.plays == 0) {
+        item(key = "stats-empty") {
+            Text(
+                stringResource(Res.string.stats_empty),
+                style = AppTheme.typography.bodyMedium,
+                color = AppTheme.colors.onSurfaceVariant,
+                modifier = Modifier.padding(vertical = 16.dp))
+        }
+        return
+    }
+    item(key = "stats-summary") {
+        val minutes = stats.listenedMs / 60_000
+        Column(Modifier.padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(Res.string.stats_plays, stats.plays), style = AppTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), color = AppTheme.colors.onSurface)
+            Text(stringResource(Res.string.stats_time, (minutes / 60).toInt(), (minutes % 60).toInt()), style = AppTheme.typography.bodyMedium, color = AppTheme.colors.onSurfaceVariant)
+        }
+    }
+    item(key = "stats-tracks-title") { StatsHeader(stringResource(Res.string.stats_top_tracks)) }
+    itemsIndexed(stats.topTracks, key = { _, t -> "stats-track-${t.key}" }) { index, track ->
+        val look = AppComponents.slot(ContentSlots.TrackRow)[AppState.Default]
+        MillenniumListTile(
+            onClick = { onPlay(track) },
+            background = look.background,
+            leading = {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("${index + 1}", style = look.durationStyle, modifier = Modifier.width(22.dp), textAlign = TextAlign.End)
+                    MediaArtwork(track.artwork, track.title, Modifier.size(look.artworkSize), shape = look.artworkShape)
+                }
+            },
+            title = { Text(track.title, style = look.titleStyle, maxLines = 1) },
+            subtitle = track.subtitle.takeIf { it.isNotEmpty() }?.let { { Text(it, style = look.artistStyle, maxLines = 1) } },
+            trailing = { Text("${track.plays}", style = look.durationStyle) })
+    }
+    item(key = "stats-artists-title") { StatsHeader(stringResource(Res.string.stats_top_artists)) }
+    itemsIndexed(stats.topArtists, key = { _, a -> "stats-artist-${a.name}" }) { index, artist ->
+        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("${index + 1}", style = AppTheme.typography.bodyMedium, color = AppTheme.colors.onSurfaceVariant,
+                modifier = Modifier.width(32.dp), textAlign = TextAlign.End)
+            Text(artist.name, style = AppTheme.typography.bodyLarge, color = AppTheme.colors.onSurface, maxLines = 1,
+                modifier = Modifier.weight(1f).padding(start = 12.dp))
+            Text("${artist.plays}", style = AppTheme.typography.bodyMedium, color = AppTheme.colors.onSurfaceVariant)
+        }
+    }
+    item(key = "stats-footnote") {
+        Text(
+            stringResource(Res.string.stats_footnote, LISTENING_HISTORY_LIMIT),
+            style = AppTheme.typography.bodySmall,
+            color = AppTheme.colors.onSurfaceVariant,
+            modifier = Modifier.padding(top = 16.dp))
+    }
+}
+
+@Composable
+private fun StatsHeader(text: String) {
+    Text(
+        text,
+        style = AppTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+        color = AppTheme.colors.onSurface,
+        modifier = Modifier.padding(top = 16.dp, bottom = 6.dp))
 }

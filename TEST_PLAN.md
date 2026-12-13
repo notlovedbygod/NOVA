@@ -129,3 +129,15 @@ that produced this fork (see TEST_RESULTS.md).
     sidebar collapses/expands. NOVA theme: the old full-width player bar and sidebar return unchanged.
 34. Memory on PC: open NOVA, browse Home, Library and a few playlists for two minutes; Task Manager stays well below
     the 300 MB seen with 1.2.0 and stops growing.
+35. Sleep timer (player → ⋯ → Sleep timer): a preset (15 min) shows the time left and pauses at zero; "End of track"
+    pauses when the current track ends; closing the player keeps the timer; Cancel stops it.
+36. Library → Recently played → Statistics: Week / Month / All change the numbers; tapping a top track plays it.
+37. Settings → Backup: Export saves a `.json`; Restore of that file shows the date, playlists and plays, and after
+    confirming the local playlists and history are back (also on a second device). Folders and Group Jam stay as they were.
+38. Android, auto-download on and "Wi‑Fi only" on, with a newer release published: on mobile data no download starts
+    (the update dialog offers it; Update downloads); on Wi‑Fi it downloads by itself.
+39. Windows: Settings → Desktop lists the keyboard shortcuts, and each listed shortcut works.
+40. Windows with Glass: the settings window's sidebar shows grouped sections with colored icons and the open one
+    highlighted; the player capsule has a round cover, a white/black round Play button and its icons in one capsule.
+41. A device that had Millennium or Modern selected: after the update NOVA is shown and the theme list has only NOVA,
+    Glass and installed themes.

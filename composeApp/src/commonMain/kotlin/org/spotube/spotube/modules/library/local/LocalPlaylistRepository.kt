@@ -134,6 +134,12 @@ class LocalPlaylistRepository(private val store: DataStore<Preferences>) {
         }
     }
 
+    /** Adds [playlists] from a backup: same ids are replaced, the rest of this device's playlists stay. */
+    suspend fun mergeFromBackup(playlists: List<LocalPlaylist>) = mutate { current ->
+        val incoming = playlists.filter { isLocalPlaylistId(it.id) }.associateBy { it.id }
+        current.filter { it.id !in incoming } + incoming.values
+    }
+
     private suspend fun mutate(transform: (List<LocalPlaylist>) -> List<LocalPlaylist>) {
         store.edit { prefs ->
             val current = prefs[DatabaseKeys.LOCAL_PLAYLISTS_STATE_KEY]?.let { raw ->

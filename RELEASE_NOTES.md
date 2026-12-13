@@ -1,9 +1,29 @@
-# NOVA 1.2.1
+# NOVA 1.2.2
 
 <!-- nova-summary
-en: Glass theme on PC, no more "Recent" circles, lower memory use on PC
-ru: Тема Glass на ПК, убраны кружки «Недавние», меньше расход памяти на ПК
+en: Sleep timer presets, listening stats, backup, Wi-Fi-only updates, shortcut list, Glass settings and player on PC
+ru: Пресеты таймера сна, статистика, резервная копия, обновления по Wi‑Fi, список горячих клавиш, Glass‑настройки и плеер на ПК
 -->
+
+<details>
+<summary><b>NOVA 1.2.2</b></summary>
+
+* **Sleep timer.** Quick presets (15, 30, 45, 60 min) and "End of track": playback pauses when the current track
+  finishes. The timer now keeps running when the player is closed, and shows what is left.
+* **Listening statistics.** Library → Recently played → Statistics: plays and time listened for the last week, month or
+  all history, top 10 tracks (tap to play) and top artists. Counted on this device from the last 500 plays; nothing is
+  sent anywhere.
+* **Backup.** Settings → Backup: save settings, local playlists and listening history to a file, and restore them on
+  this or another device (with a confirmation that shows what is inside). Device-specific values (folders, Group Jam key,
+  remote-control identity) are never exported or overwritten.
+* **Updates over Wi‑Fi only** (Android, on by default). On mobile data the update is not downloaded by itself; the
+  update dialog still offers it, and tapping Update always downloads.
+* **Keyboard shortcuts list** in Settings → Desktop (PC).
+* **Glass on PC:** settings sections grouped with colored icons in the settings window; the player capsule gets a round
+  cover, a contrast round Play button and its actions in one capsule.
+* **Themes:** Millennium and Modern were removed from the list. If one of them was selected, NOVA is used.
+
+</details>
 
 <details>
 <summary><b>NOVA 1.2.1</b></summary>

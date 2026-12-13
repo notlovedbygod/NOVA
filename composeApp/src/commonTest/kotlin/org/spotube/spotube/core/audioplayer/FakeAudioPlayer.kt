@@ -30,8 +30,8 @@ class FakeAudioPlayer : AudioPlayerInterface {
         get() = TODO("Not yet implemented")
     override val volumeFlow: StateFlow<Float>
         get() = TODO("Not yet implemented")
-    override val completionFlow: Flow<Unit>
-        get() = TODO("Not yet implemented")
+    val completions = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    override val completionFlow: Flow<Unit> = completions
     override val errorFlow: Flow<Throwable>
         get() = TODO("Not yet implemented")
 
@@ -87,8 +87,10 @@ class FakeAudioPlayer : AudioPlayerInterface {
         playCallCount++
     }
 
+    var pauseCallCount = 0
+
     override suspend fun pause() {
-        TODO("Not yet implemented")
+        pauseCallCount++
     }
 
     override suspend fun stop() {

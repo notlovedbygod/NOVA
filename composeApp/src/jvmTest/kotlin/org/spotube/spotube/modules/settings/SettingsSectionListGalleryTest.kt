@@ -17,7 +17,9 @@ package org.spotube.spotube.modules.settings
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.spotube.spotube.core.ui.theming.ThemeGallery
@@ -45,6 +47,26 @@ class SettingsSectionListGalleryTest {
                         ProfileHero(ProfileUiState(account = ProfileAccount("notlovedbygod", null), activeServiceName = "Spotify"), onClick = {})
                     })
                     else SettingsSectionList(CompactTabs, PaddingValues(16.dp), onOpen = {})
+                }
+            }
+        }
+    }
+
+    /** Desktop settings dialog sidebar in the Glass layout (grouped rows, coloured tiles, open section highlighted). */
+    @Test
+    fun renderDesktopGlassSidebar() {
+        val glass = BuiltInThemes.loadGlass("build/tmp/theme-gallery-cache")
+        for (dark in listOf(true, false)) {
+            ThemeGallery.renderContent(
+                glass, dark, File("build/settings-list/glass-desktop-sidebar-${if (dark) "dark" else "light"}.png"),
+                width = 300, height = 860) {
+                Box(Modifier.fillMaxSize().appBackground()) {
+                    GlassSettingsSidebar(
+                        tabs = SettingsTab.entries,
+                        selectedTab = SettingsTab.Desktop,
+                        onSelect = {},
+                        title = "Settings",
+                        modifier = Modifier.width(236.dp).fillMaxHeight())
                 }
             }
         }

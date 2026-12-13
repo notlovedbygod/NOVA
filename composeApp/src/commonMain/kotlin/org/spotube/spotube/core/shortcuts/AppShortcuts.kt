@@ -98,6 +98,64 @@ fun resolveShortcut(
  * Executes in-app keyboard shortcuts. Fed from the shell's key-event hook; it owns the
  * logic so no composable has to decide what a key does.
  */
+/** One key combination, as listed in Settings → Desktop. [resolveShortcut] is the source of truth; a test keeps them in step. */
+data class ShortcutBinding(
+    val action: ShortcutAction,
+    val key: Key,
+    val ctrl: Boolean = false,
+    val shift: Boolean = false,
+    val alt: Boolean = false) {
+    /** "Ctrl + Shift + L"; [space] is the localized name of the space bar. */
+    fun label(space: String): String = buildList {
+        if (ctrl) add("Ctrl")
+        if (shift) add("Shift")
+        if (alt) add("Alt")
+        add(keyLabel(key, space))
+    }.joinToString(" + ")
+}
+
+private fun keyLabel(key: Key, space: String): String = when (key) {
+    Key.Spacebar -> space
+    Key.DirectionLeft -> "←"
+    Key.DirectionRight -> "→"
+    Key.DirectionUp -> "↑"
+    Key.DirectionDown -> "↓"
+    Key.Comma -> ","
+    Key.S -> "S"
+    Key.R -> "R"
+    Key.K -> "K"
+    Key.F -> "F"
+    Key.H -> "H"
+    Key.L -> "L"
+    else -> key.toString()
+}
+
+val SHORTCUT_BINDINGS: List<ShortcutBinding> = listOf(
+    ShortcutBinding(ShortcutAction.PlayPause, Key.Spacebar),
+    ShortcutBinding(ShortcutAction.Next, Key.DirectionRight, ctrl = true),
+    ShortcutBinding(ShortcutAction.Previous, Key.DirectionLeft, ctrl = true),
+    ShortcutBinding(ShortcutAction.SeekForward, Key.DirectionRight),
+    ShortcutBinding(ShortcutAction.SeekBackward, Key.DirectionLeft),
+    ShortcutBinding(ShortcutAction.VolumeUp, Key.DirectionUp),
+    ShortcutBinding(ShortcutAction.VolumeUp, Key.DirectionUp, ctrl = true),
+    ShortcutBinding(ShortcutAction.VolumeDown, Key.DirectionDown),
+    ShortcutBinding(ShortcutAction.VolumeDown, Key.DirectionDown, ctrl = true),
+    ShortcutBinding(ShortcutAction.ToggleShuffle, Key.S, ctrl = true),
+    ShortcutBinding(ShortcutAction.ToggleLoop, Key.R, ctrl = true),
+    ShortcutBinding(ShortcutAction.OpenSettings, Key.Comma, ctrl = true),
+    ShortcutBinding(ShortcutAction.OpenSearch, Key.K, ctrl = true),
+    ShortcutBinding(ShortcutAction.OpenSearch, Key.F, ctrl = true),
+    ShortcutBinding(ShortcutAction.OpenHome, Key.H, ctrl = true),
+    ShortcutBinding(ShortcutAction.OpenLibrary, Key.L, ctrl = true),
+    ShortcutBinding(ShortcutAction.OpenLyrics, Key.L, ctrl = true, shift = true),
+    ShortcutBinding(ShortcutAction.Back, Key.DirectionLeft, alt = true))
+
+/** The Settings list: one row per action (enum order), with every combination that triggers it. */
+val SHORTCUT_ROWS: List<Pair<ShortcutAction, List<ShortcutBinding>>> =
+    ShortcutAction.entries.mapNotNull { action ->
+        SHORTCUT_BINDINGS.filter { it.action == action }.takeIf { it.isNotEmpty() }?.let { action to it }
+    }
+
 class AppShortcuts(
     private val audioPlayer: AudioPlayerInterface,
     private val jamRoomService: JamRoomService,

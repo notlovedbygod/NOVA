@@ -17,7 +17,6 @@
 
 package org.spotube.spotube.modules.settings
 
-import org.spotube.millennium.theme.MillenniumPalette
 import org.spotube.spotube.core.ui.theming.engine.BuiltInThemes
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -29,24 +28,17 @@ class ThemeSelectionTest {
     }
 
     @Test
-    fun legacyAndUnknownSelectionsMeanMillennium() {
-        for (legacy in listOf("builtin:blue", "builtin:orange", "builtin:lime", "gone-theme", "")) {
-            assertEquals(BuiltInThemes.MILLENNIUM_ID, normalizeSelectedThemeId(legacy, listOf("mine")), "'$legacy'")
-        }
+    fun removedLegacyAndUnknownSelectionsMeanNova() {
+        val gone = listOf(
+            BuiltInThemes.MILLENNIUM_ID, BuiltInThemes.MODERN_ID,
+            "builtin:blue", "builtin:orange", "builtin:lime", "gone-theme", "")
+        for (id in gone) assertEquals(BuiltInThemes.NOVA_ID, normalizeSelectedThemeId(id, listOf("mine")), "'$id'")
     }
 
     @Test
     fun knownSelectionsAreKept() {
-        assertEquals(BuiltInThemes.MODERN_ID, normalizeSelectedThemeId(BuiltInThemes.MODERN_ID, emptyList()))
         assertEquals(BuiltInThemes.NOVA_ID, normalizeSelectedThemeId(BuiltInThemes.NOVA_ID, emptyList()))
-        assertEquals(BuiltInThemes.MILLENNIUM_ID, normalizeSelectedThemeId(BuiltInThemes.MILLENNIUM_ID, emptyList()))
+        assertEquals(BuiltInThemes.GLASS_ID, normalizeSelectedThemeId(BuiltInThemes.GLASS_ID, emptyList()))
         assertEquals("mine", normalizeSelectedThemeId("mine", listOf("mine", "other")))
-    }
-
-    @Test
-    fun accentSwatchesAreTheLightPaletteAccents() {
-        assertEquals("#005CB9", MillenniumPalette.Blue.accentHex())
-        assertEquals("#9A3412", MillenniumPalette.Orange.accentHex())
-        assertEquals("#3F6212", MillenniumPalette.Lime.accentHex())
     }
 }

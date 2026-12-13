@@ -105,6 +105,7 @@ import org.spotube.spotube.modules.settings.JamSettingsViewModel
 import org.spotube.spotube.modules.settings.LocalMediaFoldersViewModel
 import org.spotube.spotube.modules.shell.AppShellViewModel
 import org.spotube.spotube.modules.shell.PlayerOptionsViewModel
+import org.spotube.spotube.modules.settings.BackupViewModel
 import org.spotube.spotube.modules.shell.ExpandedPlayerViewModel
 import org.spotube.spotube.modules.shell.alternative_track.AlternativeTrackContentViewModel
 import org.spotube.spotube.modules.shell.player_queue.PlayerQueueContentViewModel
@@ -132,6 +133,7 @@ val sharedModules = module {
     // Shell
     viewModelOf(::AppShellViewModel)
     viewModelOf(::PlayerOptionsViewModel)
+    viewModelOf(::BackupViewModel)
     viewModelOf(::ExpandedPlayerViewModel)
     viewModelOf(::PlayerQueueContentViewModel)
     viewModelOf(::AlternativeTrackContentViewModel)
@@ -354,6 +356,8 @@ val sharedModules = module {
     }
     single { RemotePlaybackController(get(), get(), get(), get(), get(), get()) }
     single { AppShortcuts(get(), get(), get()) }
+    single { org.spotube.spotube.core.sleep.SleepTimer(get()) }
+    single { org.spotube.spotube.core.backup.BackupService(get(), get(), get()) }
     singleOf(::JamRoomClient)
     single {
         JamRoomService(

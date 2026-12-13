@@ -44,6 +44,8 @@ import spotube.composeapp.generated.resources.settings_updates_auto_check_subtit
 import spotube.composeapp.generated.resources.settings_updates_auto_check_title
 import spotube.composeapp.generated.resources.settings_auto_download_updates_subtitle
 import spotube.composeapp.generated.resources.settings_auto_download_updates_title
+import spotube.composeapp.generated.resources.settings_update_wifi_only_subtitle
+import spotube.composeapp.generated.resources.settings_update_wifi_only_title
 import org.spotube.spotube.modules.update.AppUpdatePlatform
 import androidx.compose.runtime.Composable
 import org.spotube.spotube.resources.iconsax.IconsaxImportArrow2
@@ -110,6 +112,19 @@ internal fun LazyListScope.updatesSection(
                 checked = settings.autoDownloadUpdates,
                 onCheckedChange = { enabled ->
                     settingsViewModel.updateSettings { copy(autoDownloadUpdates = enabled) }
+                })
+        }), if (!AppUpdatePlatform.detectsMeteredNetwork || !settings.autoDownloadUpdates) null else ({
+            SwitchSettingCard(
+                title = stringResource(Res.string.settings_update_wifi_only_title),
+                subtitle = stringResource(Res.string.settings_update_wifi_only_subtitle),
+                icon = {
+                    SettingsItemIcon(
+                        Iconsax.IconsaxImportArrow2,
+                        stringResource(Res.string.settings_update_wifi_only_title))
+                },
+                checked = settings.updateOnWifiOnly,
+                onCheckedChange = { enabled ->
+                    settingsViewModel.updateSettings { copy(updateOnWifiOnly = enabled) }
                 })
         }))
     )

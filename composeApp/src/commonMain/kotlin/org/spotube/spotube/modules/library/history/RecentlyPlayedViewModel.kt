@@ -55,7 +55,11 @@ data class RecentlyPlayedUiState(
     /** True when there are plays at all (the filter may still hide them). */
     val hasHistory: Boolean = false,
     val sections: List<RecentlyPlayedSection> = emptyList(),
-    val confirmClear: Boolean = false)
+    val confirmClear: Boolean = false,
+    /** History list or Statistics. */
+    val showStats: Boolean = false,
+    val statsPeriod: StatsPeriod = StatsPeriod.Month,
+    val stats: ListeningStats = ListeningStats())
 
 class RecentlyPlayedViewModel(
     private val repository: ListeningHistoryRepository,
@@ -63,19 +67,38 @@ class RecentlyPlayedViewModel(
     settingsRepository: SettingsRepository,
     libraryState: LibraryState) : ViewModel() {
     private val confirmClear = MutableStateFlow(false)
+    private val view = MutableStateFlow(StatsView())
 
     val uiState: StateFlow<RecentlyPlayedUiState> = combine(
         repository.history,
         libraryState.queryFlow(LibraryTab.RecentlyPlayed),
         settingsRepository.userSettings.map { it.saveListeningHistory },
-        confirmClear) { history, query, enabled, confirm ->
+        confirmClear,
+        view) { history, query, enabled, confirm, view ->
+        val now = Clock.System.now().toEpochMilliseconds()
         RecentlyPlayedUiState(
             loading = false,
             enabled = enabled,
             hasHistory = history.isNotEmpty(),
-            sections = buildSections(history, query, Clock.System.now().toEpochMilliseconds(), TimeZone.currentSystemDefault()),
-            confirmClear = confirm)
+            // Only the shown view is computed.
+            sections = if (view.showStats) emptyList() else buildSections(history, query, now, TimeZone.currentSystemDefault()),
+            confirmClear = confirm,
+            showStats = view.showStats,
+            statsPeriod = view.period,
+            stats = if (view.showStats) buildListeningStats(history, view.period, now) else ListeningStats())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), RecentlyPlayedUiState())
+
+    fun showStats(show: Boolean) {
+        view.value = view.value.copy(showStats = show)
+    }
+
+    fun setStatsPeriod(period: StatsPeriod) {
+        view.value = view.value.copy(period = period)
+    }
+
+    fun play(track: StatTrack) {
+        viewModelScope.launch { audioPlayerQueue.load(listOf(track.entry), autoPlay = true) }
+    }
 
     fun play(row: RecentlyPlayedRow) {
         viewModelScope.launch { audioPlayerQueue.load(listOf(row.play.entry), autoPlay = true) }
@@ -94,6 +117,8 @@ class RecentlyPlayedViewModel(
         viewModelScope.launch { repository.clear() }
     }
 }
+
+private data class StatsView(val showStats: Boolean = false, val period: StatsPeriod = StatsPeriod.Month)
 
 /** Filters by title/artists/album (case-insensitive) and groups by day. Pure, so it is unit-testable. */
 internal fun buildSections(

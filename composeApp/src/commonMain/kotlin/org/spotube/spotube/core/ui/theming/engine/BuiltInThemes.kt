@@ -22,10 +22,10 @@ package org.spotube.spotube.core.ui.theming.engine
  * theme author uses) with no assets, so they need no package and can't be removed.
  */
 object BuiltInThemes {
-    /** The plain Millennium look; its accent (Blue/Orange/Lime) is `UserSettings.palette`. Older `builtin:<palette>` ids mean this too. */
+    /** Former id of the plain Millennium look (removed in 1.2.2); a saved selection of it now means [DEFAULT_ID]. */
     const val MILLENNIUM_ID = "builtin:millennium"
 
-    /** Settings value of `UserSettings.selectedThemeId` for the Modern theme. */
+    /** Former id of the Modern theme (removed from the list in 1.2.2); a saved selection of it now means [DEFAULT_ID]. */
     const val MODERN_ID = "builtin:modern"
 
     /** Settings value of `UserSettings.selectedThemeId` for NOVA, the default look of this fork. */
@@ -37,14 +37,14 @@ object BuiltInThemes {
     /** The theme used when the user never picked one (`selectedThemeId == null`) or picked one that is gone. */
     const val DEFAULT_ID = NOVA_ID
 
-    /** Whether [id] names a JSON theme provided by this object (not the plain Millennium look). */
-    fun isBuiltIn(id: String?): Boolean = id == MODERN_ID || id == NOVA_ID || id == GLASS_ID
+    /** Whether [id] names a theme the user can pick from this object (NOVA or Glass). */
+    fun isBuiltIn(id: String?): Boolean = id == NOVA_ID || id == GLASS_ID
 
     private val modern: ThemePackage by lazy { ThemePackage(MODERN_JSON, emptyMap()) }
     private val nova: ThemePackage by lazy { ThemePackage(novaThemeJson, emptyMap()) }
     private val glass: ThemePackage by lazy { ThemePackage(glassThemeJson, emptyMap()) }
 
-    /** Parses the Modern theme; the id inside its JSON is internal, the selectable id is [MODERN_ID]. */
+    /** Parses the Modern document: NOVA's base (see `NovaTheme.kt`), kept as the engine's reference theme; not offered in the app. */
     fun loadModern(cacheDir: String): LoadedTheme = load(modern, cacheDir, "Modern")
 
     /** Parses NOVA (Modern's components plus the NOVA tokens); the selectable id is [NOVA_ID]. */

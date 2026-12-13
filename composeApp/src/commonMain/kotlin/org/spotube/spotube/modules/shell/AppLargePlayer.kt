@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -136,6 +137,9 @@ import spotube.composeapp.generated.resources.queue_title
 // On the center it contains the playback controls and the progress bar
 // On the right it contains the queue btn, download button btn, alternative track source button
 // and three dots for options grouped together and below these buttons the volume slider will be shown
+private val GlassLargePlayButtonSize = 40.dp
+private val GlassLargePlayIconSize = 20.dp
+
 @Composable
 fun AppLargePlayer(
     modifier: Modifier = Modifier,
@@ -257,7 +261,7 @@ fun AppLargePlayer(
                     Box(
                         modifier = Modifier
                             .size(art.size)
-                            .clip(art.shape)
+                            .clip(if (glass) CircleShape else art.shape)
                             .background(art.background)
                     ) {
                         AsyncImage(
@@ -328,7 +332,7 @@ fun AppLargePlayer(
                         MillenniumIconButton(
                             onClick = ::onShuffleToggle,
                             enabled = !isJamGuest,
-                            style = if (playerUiState.isShuffling) MillenniumIconButtonStyle.Secondary else MillenniumIconButtonStyle.Quiet
+                            style = if (playerUiState.isShuffling && !glass) MillenniumIconButtonStyle.Secondary else MillenniumIconButtonStyle.Quiet
                         ) {
                             AppIcon(
                                 Iconsax.IconsaxShuffle,
@@ -343,15 +347,15 @@ fun AppLargePlayer(
                         ) {
                             AppIcon(Iconsax.IconsaxPrevious, contentDescription = stringResource(Res.string.player_previous_content_description))
                         }
-                        MillenniumIconButton(
+                        val playIcon = if (playerUiState.isPlaying) Iconsax.IconsaxPause else Iconsax.IconsaxPlay
+                        val playLabel = stringResource(if (playerUiState.isPlaying) Res.string.player_pause_content_description else Res.string.player_play_or_pause_content_description)
+                        if (glass) {
+                            GlassContrastPlayButton(playIcon, playLabel, ::onPlayPause, GlassLargePlayButtonSize, GlassLargePlayIconSize)
+                        } else MillenniumIconButton(
                             onClick = ::onPlayPause,
                             style = MillenniumIconButtonStyle.Primary
                         ) {
-                            AppIcon(
-                                if (playerUiState.isPlaying) Iconsax.IconsaxPause else Iconsax.IconsaxPlay,
-                                contentDescription = stringResource(if (playerUiState.isPlaying) Res.string.player_pause_content_description else Res.string.player_play_or_pause_content_description),
-                                tint = LocalTextStyle.current.color
-                            )
+                            AppIcon(playIcon, contentDescription = playLabel, tint = LocalTextStyle.current.color)
                         }
                         MillenniumIconButton(
                             onClick = ::onSkipNext,
@@ -363,7 +367,7 @@ fun AppLargePlayer(
                         MillenniumIconButton(
                             onClick = ::onLoopToggle,
                             enabled = !isJamGuest,
-                            style = if (playerUiState.loopState == LoopState.NONE) MillenniumIconButtonStyle.Quiet else MillenniumIconButtonStyle.Secondary
+                            style = if (playerUiState.loopState == LoopState.NONE || glass) MillenniumIconButtonStyle.Quiet else MillenniumIconButtonStyle.Secondary
                         ) {
                             AppIcon(
                                 imageVector = when (playerUiState.loopState) {
@@ -382,7 +386,10 @@ fun AppLargePlayer(
                     modifier = Modifier.weight(1f),
                     horizontalAlignment = Alignment.End
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        modifier = if (glass) Modifier.glassActionCapsule().padding(horizontal = 6.dp) else Modifier,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         MillenniumIconButton(
                             style = MillenniumIconButtonStyle.Quiet, onClick = onQueue
                         ) {

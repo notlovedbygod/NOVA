@@ -57,16 +57,14 @@ class ThemeRuntimeTest {
 
     @Test
     fun selectingATheme_compilesOnce_andUnrelatedSettingsDoNotRecompile() = runBlocking {
-        // No selection means NOVA (the default built-in); Millennium is the explicit stock look.
+        // No selection and the removed Millennium look both mean NOVA (the default built-in), from the first frame.
         assertEquals("NOVA", runtime(FakeSettings(UserSettings())).precompiled.value.loaded?.name)
         val settings = FakeSettings(UserSettings(selectedThemeId = BuiltInThemes.MILLENNIUM_ID))
         val rt = runtime(settings)
-        val stock = rt.precompiled.value
-        assertEquals(null, stock.loaded)
+        assertEquals("NOVA", rt.precompiled.value.loaded?.name)
 
-        settings.userSettings.value = settings.userSettings.value.copy(selectedThemeId = BuiltInThemes.MODERN_ID)
-        val modern = withTimeout(10_000) { rt.precompiled.first { it.loaded != null } }
-        assertEquals("Modern", modern.loaded?.name)
+        settings.userSettings.value = settings.userSettings.value.copy(selectedThemeId = BuiltInThemes.GLASS_ID)
+        val modern = withTimeout(10_000) { rt.precompiled.first { it.loaded?.name == "Glass" } }
 
         // Changing something the theme doesn't depend on must not produce a new compiled theme.
         settings.userSettings.value = settings.userSettings.value.copy(jamParticipantName = "x")
@@ -113,9 +111,9 @@ class ThemeRuntimeTest {
 
     @Test
     fun parameterChangesRecompileOnlyTheSelectedTheme() = runBlocking {
-        val settings = FakeSettings(UserSettings(selectedThemeId = BuiltInThemes.MODERN_ID))
+        val settings = FakeSettings(UserSettings(selectedThemeId = BuiltInThemes.GLASS_ID))
         val rt = runtime(settings)
-        val first = withTimeout(10_000) { rt.precompiled.first { it.loaded != null } }
+        val first = withTimeout(10_000) { rt.precompiled.first { it.loaded?.name == "Glass" } }
         assertEquals(emptyMap(), first.parameters)
 
         // Another theme's parameters are none of this theme's business: no recompile.
@@ -125,10 +123,10 @@ class ThemeRuntimeTest {
 
         // The selected theme's parameter recompiles it with the value, stripped of the theme-id prefix.
         settings.userSettings.value = settings.userSettings.value.copy(
-            themeParameters = mapOf("someone-else.accent" to "blue", "${BuiltInThemes.MODERN_ID}.accent" to "blue"),
+            themeParameters = mapOf("someone-else.accent" to "blue", "${BuiltInThemes.GLASS_ID}.accent" to "pink"),
         )
         val blue = withTimeout(10_000) { rt.precompiled.first { it.parameters.isNotEmpty() } }
-        assertEquals(mapOf("accent" to "blue"), blue.parameters)
+        assertEquals(mapOf("accent" to "pink"), blue.parameters)
         assertNotSame(first, blue)
         assertTrue(blue.forAppearance(false).colors.accent != first.forAppearance(false).colors.accent)
     }

@@ -17,6 +17,17 @@
 
 package org.spotube.spotube.modules.shell
 
+import androidx.compose.foundation.shape.CircleShape
+import org.spotube.spotube.core.ui.theming.AppIcon
+import org.spotube.spotube.resources.iconsax.IconsaxShuffle
+import org.spotube.spotube.resources.iconsax.IconsaxPrevious
+import org.spotube.spotube.resources.iconsax.IconsaxPause
+import org.spotube.spotube.resources.iconsax.IconsaxNext
+import org.spotube.spotube.resources.iconsax.IconsaxRepeateMusic
+import org.spotube.spotube.resources.iconsax.IconsaxMusicFilter
+import org.spotube.spotube.resources.iconsax.IconsaxDirectboxReceive
+import org.spotube.spotube.resources.iconsax.IconsaxMusic
+import org.spotube.spotube.resources.iconsax.Iconsax3DotsMore
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -80,10 +91,27 @@ class DesktopGlassChromeGalleryTest {
                             modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp).fillMaxWidth().height(84.dp)
                                 .then(capsuleSurface(RoundedCornerShape(24.dp)))
                         ) {
+                            // Stand-in layout (the real player needs Koin) built from the real Glass parts: round cover,
+                            // contrast play disc and the actions capsule.
                             Row(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Box(Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFFFF2D55)))
-                                Text("Track title — Artist", modifier = Modifier.padding(start = 12.dp),
+                                Box(Modifier.size(56.dp).clip(CircleShape).background(Color(0xFFFF2D55)))
+                                Text("Track title — Artist", modifier = Modifier.padding(start = 12.dp).weight(1f),
                                     color = MillenniumTheme.colors.text)
+                                Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.weight(1f)) {
+                                    AppIcon(Iconsax.IconsaxShuffle, contentDescription = null)
+                                    AppIcon(Iconsax.IconsaxPrevious, contentDescription = null)
+                                    GlassContrastPlayButton(Iconsax.IconsaxPause, "Pause", {}, 40.dp, 20.dp)
+                                    AppIcon(Iconsax.IconsaxNext, contentDescription = null)
+                                    AppIcon(Iconsax.IconsaxRepeateMusic, contentDescription = null)
+                                }
+                                Row(Modifier.glassActionCapsule().padding(horizontal = 14.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                                    AppIcon(Iconsax.IconsaxMusicFilter, contentDescription = null)
+                                    AppIcon(Iconsax.IconsaxDirectboxReceive, contentDescription = null)
+                                    AppIcon(Iconsax.IconsaxMusic, contentDescription = null)
+                                    AppIcon(Iconsax.Iconsax3DotsMore, contentDescription = null)
+                                }
                             }
                         }
                     }

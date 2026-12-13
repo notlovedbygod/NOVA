@@ -17,6 +17,7 @@
 
 package org.spotube.spotube.core.ui.theming.engine
 
+import org.spotube.spotube.modules.settings.UserSettings
 import androidx.compose.runtime.Immutable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -132,25 +133,34 @@ class ThemeRuntime(settings: UserSettingsSource, themes: ThemePackageRepository)
     /** What decides the compiled result; anything else in settings is ignored (and never recompiles). */
     private data class Selection(val id: String?, val palette: MillenniumPalette, val parameters: Map<String, String>)
 
+    /**
+     * Compiled up front from the saved selection, so the first frame isn't the bare Millennium look (an installed
+     * selection shows NOVA until the themes folder has been scanned, then switches). The flow below reuses it for an
+     * unchanged selection instead of compiling the same theme a second time at start.
+     */
+    private val initial: PrecompiledTheme = selectionOf(settings.userSettings.value).let { selection ->
+        PrecompiledTheme.create(themes.themeFor(selection.id, emptyList()), selection.palette, selection.parameters)
+    }
+
     val precompiled: StateFlow<PrecompiledTheme> = combine(
-        settings.userSettings.map {
-            // A fresh install has no selection; its parameters are stored under the default theme's id.
-            val paramsId = it.selectedThemeId ?: BuiltInThemes.DEFAULT_ID
-            Selection(it.selectedThemeId, it.palette, parametersFor(paramsId, it.themeParameters))
-        }
-            .distinctUntilChanged(),
+        settings.userSettings.map(::selectionOf).distinctUntilChanged(),
         themes.installed,
     ) { selection, installed -> Pair(themes.themeFor(selection.id, installed), selection) }
         .distinctUntilChanged { a, b -> a.first === b.first && a.second == b.second }
-        .mapLatest { (loaded, selection) -> PrecompiledTheme.create(loaded, selection.palette, selection.parameters) }
-        .stateIn(scope, SharingStarted.Eagerly, initial(settings, themes))
+        .mapLatest { (loaded, selection) ->
+            if (loaded === initial.loaded && selection.palette == initial.palette && selection.parameters == initial.parameters) initial
+            else PrecompiledTheme.create(loaded, selection.palette, selection.parameters)
+        }
+        .stateIn(scope, SharingStarted.Eagerly, initial)
 
     private companion object {
-        /** Compile the default theme up front on a fresh install, so the first frame isn't the Millennium look. */
-        fun initial(settings: UserSettingsSource, themes: ThemePackageRepository): PrecompiledTheme {
-            val current = settings.userSettings.value
-            val loaded = if (current.selectedThemeId == null) themes.themeFor(null, emptyList()) else null
-            return PrecompiledTheme.create(loaded, current.palette)
+        fun selectionOf(settings: UserSettings): Selection {
+            // A fresh install (no selection) and removed built-in looks (Millennium, Modern) show the default theme,
+            // whose parameters are stored under its own id.
+            val paramsId = settings.selectedThemeId
+                ?.takeUnless { id -> id.startsWith("builtin:") && !BuiltInThemes.isBuiltIn(id) }
+                ?: BuiltInThemes.DEFAULT_ID
+            return Selection(settings.selectedThemeId, settings.palette, parametersFor(paramsId, settings.themeParameters))
         }
     }
 }

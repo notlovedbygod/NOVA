@@ -47,7 +47,9 @@ class BuiltInThemesTest {
 
     @Test
     fun idsAreRecognised() {
-        assertEquals(true, BuiltInThemes.isBuiltIn(BuiltInThemes.MODERN_ID))
+        assertEquals(true, BuiltInThemes.isBuiltIn(BuiltInThemes.GLASS_ID))
+        assertEquals(false, BuiltInThemes.isBuiltIn(BuiltInThemes.MODERN_ID))
+        assertEquals(false, BuiltInThemes.isBuiltIn(BuiltInThemes.MILLENNIUM_ID))
         assertEquals(false, BuiltInThemes.isBuiltIn("builtin:blue"))
         assertEquals(false, BuiltInThemes.isBuiltIn(null))
     }

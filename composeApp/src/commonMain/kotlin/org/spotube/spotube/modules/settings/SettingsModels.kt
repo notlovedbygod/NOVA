@@ -55,8 +55,8 @@ data class UserSettings(
     val theme: Theme = Theme.SYSTEM,
     val palette: MillenniumPalette = MillenniumPalette.Blue,
     /**
-     * Selected theme: `builtin:millennium` (the plain Millennium look, whose accent is [palette]), `builtin:modern`, or the
-     * id of an installed theme package. Null and the older `builtin:blue/orange/lime` values mean Millennium.
+     * Selected theme: `builtin:nova`, `builtin:glass` or the id of an installed theme package. Null and anything else
+     * (the removed `builtin:millennium` / `builtin:modern`, older `builtin:blue/orange/lime` values) mean NOVA.
      */
     val selectedThemeId: String? = null,
     /** The user's values for each theme's parameters, keyed `"<themeId>.<parameter>"`; absent means the theme's default. */
@@ -123,6 +123,8 @@ data class UserSettings(
     val autoCheckForUpdates: Boolean = true,
     /** Download a found app update in the background and offer Install / Restart (Android, Windows). */
     val autoDownloadUpdates: Boolean = true,
+    /** Android: automatic update downloads wait for an unmetered connection (Wi-Fi). */
+    val updateOnWifiOnly: Boolean = true,
     val ignoredAppUpdateVersion: String? = null,
     val ignoredPluginUpdateVersions: Map<String, String> = emptyMap(),
     /** Theme id -> the update version the user chose to ignore. */

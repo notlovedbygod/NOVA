@@ -157,7 +157,8 @@ class AppUpdateService(
                 // Nothing newer: an installer left from an earlier update is no longer needed. A newer one is kept,
                 // so a postponed update isn't downloaded again on every start.
                 if (update == null) clearDownloads()
-                else if (settings.autoDownloadUpdates && update.installsInApp) downloadInBackground()
+                else if (shouldDownloadInBackground(settings.autoDownloadUpdates, update.installsInApp,
+                        settings.updateOnWifiOnly, AppUpdatePlatform.isOnMeteredNetwork())) downloadInBackground()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

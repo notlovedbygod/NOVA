@@ -63,4 +63,22 @@ class AppShortcutsTest {
         assertNull(resolve(Key.Spacebar, ctrl = true))
         assertNull(resolve(Key.Comma))
     }
+
+    @Test
+    fun everyListedBindingTriggersItsAction() {
+        SHORTCUT_BINDINGS.forEach { b ->
+            assertEquals(b.action, resolveShortcut(b.key, b.ctrl, b.shift, b.alt), b.toString())
+        }
+    }
+
+    @Test
+    fun everyActionIsListed() {
+        assertEquals(ShortcutAction.entries.toList(), SHORTCUT_ROWS.map { it.first })
+    }
+
+    @Test
+    fun labelsReadNaturally() {
+        assertEquals("Ctrl + Shift + L", ShortcutBinding(ShortcutAction.OpenLyrics, Key.L, ctrl = true, shift = true).label("Space"))
+        assertEquals("Space", ShortcutBinding(ShortcutAction.PlayPause, Key.Spacebar).label("Space"))
+    }
 }

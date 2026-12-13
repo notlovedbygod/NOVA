@@ -308,15 +308,7 @@ private fun PlayerTransport(
             val playIcon = if (playerUiState.isPlaying) Iconsax.IconsaxPause else Iconsax.IconsaxPlay
             val playLabel = stringResource(if (playerUiState.isPlaying) Res.string.player_pause_content_description else Res.string.player_play_content_description)
             if (contrastPlayButton) {
-                // Glass: a solid disc in the text colour (white on dark, black on light) with the icon cut in the background colour.
-                val colors = MillenniumTheme.colors
-                Box(
-                    Modifier.size(GlassPlayButtonSize).clip(CircleShape).background(colors.text)
-                        .clickable(role = Role.Button, onClickLabel = playLabel, onClick = onPlayPause),
-                    contentAlignment = Alignment.Center
-                ) {
-                    AppIcon(playIcon, contentDescription = playLabel, modifier = Modifier.size(transport.playIconSize), tint = colors.background)
-                }
+                GlassContrastPlayButton(playIcon, playLabel, onPlayPause, GlassPlayButtonSize, transport.playIconSize)
             } else MillenniumIconButton(onClick = onPlayPause, style = MillenniumIconButtonStyle.Primary, modifier = Modifier.size(PlayButtonSize)) {
                 AppIcon(
                     playIcon,
@@ -346,10 +338,9 @@ private fun PlayerTransport(
 /** Glass: the secondary actions in one translucent capsule under the transport. */
 @Composable
 private fun GlassPlayerActions(onLyrics: (() -> Unit)?, onQueue: () -> Unit, onMoreOptions: () -> Unit) {
-    val colors = MillenniumTheme.colors
     Box(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp), contentAlignment = Alignment.Center) {
         Row(
-            Modifier.clip(CircleShape).background(colors.text.copy(alpha = 0.08f)).padding(horizontal = 14.dp, vertical = 2.dp),
+            Modifier.glassActionCapsule().padding(horizontal = 14.dp, vertical = 2.dp),
             horizontalArrangement = Arrangement.spacedBy(28.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

@@ -77,6 +77,13 @@ internal actual object AppUpdatePlatform {
 
     actual fun installOnExit(file: Path) = Unit
 
+    actual val detectsMeteredNetwork: Boolean = true
+
+    actual fun isOnMeteredNetwork(): Boolean = runCatching {
+        val context = GlobalContext.get().get<Context>()
+        context.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered ?: false
+    }.getOrDefault(false)
+
     actual fun onDownloadStarted() {
         val context = GlobalContext.get().get<Context>()
         try {

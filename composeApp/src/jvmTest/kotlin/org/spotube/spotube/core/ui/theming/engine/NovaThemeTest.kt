@@ -73,9 +73,10 @@ class NovaThemeTest {
         val repo = ThemePackageRepository("build/tmp/nova-test-data", "build/tmp/builtin-cache")
         assertSame(repo.nova, repo.themeFor(null, emptyList()))
         assertSame(repo.nova, repo.themeFor(BuiltInThemes.NOVA_ID, emptyList()))
-        assertSame(repo.modern, repo.themeFor(BuiltInThemes.MODERN_ID, emptyList()))
-        assertNull(repo.themeFor(BuiltInThemes.MILLENNIUM_ID, emptyList()))
-        assertNull(repo.themeFor("builtin:blue", emptyList()))
+        // The removed Millennium and Modern looks, legacy palette ids and missing installed themes all fall back to NOVA.
+        for (gone in listOf(BuiltInThemes.MODERN_ID, BuiltInThemes.MILLENNIUM_ID, "builtin:blue", "not-installed")) {
+            assertSame(repo.nova, repo.themeFor(gone, emptyList()), gone)
+        }
     }
 
     @Test

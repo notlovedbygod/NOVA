@@ -37,14 +37,14 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.spotube.spotube.core.sleep.SleepTimer
+import org.spotube.spotube.core.sleep.SleepTimerState
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.time.Duration.Companion.milliseconds
 import org.jetbrains.compose.resources.StringResource
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.player_track_details_load_failed
@@ -73,7 +73,7 @@ data class PlayerOptionsUiState(
     val isMoreOptionsSheetOpen: Boolean = false,
     val isSleepTimerDialogOpen: Boolean = false,
     val sleepTimerMinutes: String = "30",
-    val sleepTimerRemainingMs: Long? = null,
+    val sleepTimer: SleepTimerState = SleepTimerState.Off,
     val trackDetails: PlayerTrackDetails? = null)
 
 class PlayerOptionsViewModel(
@@ -83,11 +83,14 @@ class PlayerOptionsViewModel(
     private val streamingUrlRepository: StreamingUrlRepository,
     private val cacheManager: CacheManager,
     private val settingsRepository: SettingsRepository,
-    private val pluginManager: AudioPluginSource) : ViewModel() {
+    private val pluginManager: AudioPluginSource,
+    private val sleepTimer: SleepTimer) : ViewModel() {
     private val _uiState = MutableStateFlow(PlayerOptionsUiState())
     val uiState: StateFlow<PlayerOptionsUiState> = _uiState.asStateFlow()
 
-    private var sleepTimerJob: Job? = null
+    init {
+        viewModelScope.launch { sleepTimer.state.collect { t -> _uiState.update { it.copy(sleepTimer = t) } } }
+    }
     private var trackDetailsJob: Job? = null
 
     fun showMoreOptionsMenu() {
@@ -125,29 +128,22 @@ class PlayerOptionsViewModel(
     }
 
     fun startSleepTimer() {
-        val minutes = _uiState.value.sleepTimerMinutes.toLongOrNull()
-            ?.takeIf { it in 1..600 } ?: return
-        val durationMs = minutes * MILLIS_PER_MINUTE
-
-        sleepTimerJob?.cancel()
-        sleepTimerJob = viewModelScope.launch {
-            var remainingMs = durationMs
-            while (remainingMs > 0L) {
-                _uiState.update { it.copy(sleepTimerRemainingMs = remainingMs) }
-                val tickMs = minOf(remainingMs, MILLIS_PER_SECOND)
-                delay(tickMs.milliseconds)
-                remainingMs -= tickMs
-            }
-            runCatching { audioPlayer.pause() }
-            _uiState.update { it.copy(sleepTimerRemainingMs = null, isSleepTimerDialogOpen = false) }
-        }
+        startSleepTimer(_uiState.value.sleepTimerMinutes.toLongOrNull() ?: return)
     }
 
-    fun cancelSleepTimer() {
-        sleepTimerJob?.cancel()
-        sleepTimerJob = null
-        _uiState.update { it.copy(sleepTimerRemainingMs = null) }
+    /** Starts a timer of [minutes] (a preset or the typed value) and closes the dialog. */
+    fun startSleepTimer(minutes: Long) {
+        if (minutes !in 1..SleepTimer.MAX_MINUTES) return
+        sleepTimer.start(minutes)
+        _uiState.update { it.copy(isSleepTimerDialogOpen = false) }
     }
+
+    fun sleepAtEndOfTrack() {
+        sleepTimer.endOfTrack()
+        _uiState.update { it.copy(isSleepTimerDialogOpen = false) }
+    }
+
+    fun cancelSleepTimer() = sleepTimer.cancel()
 
     fun showTrackDetails() {
         val track = (audioPlayerQueue.currentQueueEntryFlow.value as? QueueEntry.StreamingTrack)
@@ -232,13 +228,7 @@ class PlayerOptionsViewModel(
     }
 
     override fun onCleared() {
-        sleepTimerJob?.cancel()
         trackDetailsJob?.cancel()
         super.onCleared()
-    }
-
-    companion object {
-        private const val MILLIS_PER_SECOND = 1_000L
-        private const val MILLIS_PER_MINUTE = 60_000L
     }
 }

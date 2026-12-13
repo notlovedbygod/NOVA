@@ -43,16 +43,9 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import androidx.compose.ui.graphics.toArgb
-import org.spotube.millennium.theme.MillenniumColorSchemes
-import org.spotube.millennium.theme.MillenniumPalette
 import org.spotube.millennium.theme.resolve
 import org.spotube.spotube.core.i18n.getString
 import spotube.composeapp.generated.resources.Res
-import spotube.composeapp.generated.resources.settings_palette_blue
-import spotube.composeapp.generated.resources.settings_palette_lime
-import spotube.composeapp.generated.resources.settings_palette_orange
-import spotube.composeapp.generated.resources.settings_theme_accent_label
 import org.spotube.spotube.core.ui.theming.engine.BuiltInThemes
 import org.spotube.spotube.core.ui.theming.engine.LoadedTheme
 import org.spotube.spotube.core.ui.theming.engine.PreparedTheme
@@ -101,12 +94,6 @@ data class ThemeCardUi(
     val author: String?,
     val description: String?,
     val logo: ImageBitmap?,
-    /** True for the plain Millennium look, whose only setting is its accent (Blue/Orange/Lime). */
-    val isMillennium: Boolean = false,
-    /** `#RRGGBB` of the current accent, drawn as the logo of the built-in Millennium card. */
-    val swatchColor: String? = null,
-    /** True for the bundled Modern theme, whose name and description come from string resources. */
-    val isModern: Boolean = false,
     /** True for NOVA, the bundled default theme of this fork. */
     val isNova: Boolean = false,
     /** True for Glass, the bundled iOS-style theme. */
@@ -130,7 +117,7 @@ data class ThemeCardUi(
     /** A newer version found by the last update check. */
     val updateVersion: String? = null,
 ) {
-    val isBuiltin: Boolean get() = isMillennium || isModern || isNova || isGlass
+    val isBuiltin: Boolean get() = isNova || isGlass
 }
 
 /** A freshly validated theme awaiting the user's confirmation. */
@@ -196,28 +183,18 @@ data class ThemeStoreUiState(
     val updateCheckFailed: Boolean = false,
 )
 
-private const val MILLENNIUM_ID = BuiltInThemes.MILLENNIUM_ID
-private const val MILLENNIUM_REPO = "https://github.com/team-spotube/millennium"
-private const val SPOTUBE_REPO = "https://github.com/team-spotube/spotube"
 private const val NOVA_REPO = "https://github.com/notlovedbygod/NOVA"
 
 
-/** The theme id to treat as selected: unknown, removed and older `builtin:blue/orange/lime` ids all mean Millennium. */
-internal fun normalizeSelectedThemeId(selected: String?, installedIds: List<String>): String = when {
-    // Nothing picked yet: the default look (NOVA).
-    selected == null -> BuiltInThemes.DEFAULT_ID
-    selected == MILLENNIUM_ID || BuiltInThemes.isBuiltIn(selected) || selected in installedIds -> selected
-    // Legacy builtin:<palette> ids and themes that are gone mean the plain Millennium look, as upstream.
-    else -> MILLENNIUM_ID
-}
+/**
+ * The theme id to treat as selected: NOVA, Glass or an installed theme. Anything else (nothing picked yet, the removed
+ * Millennium and Modern looks, older `builtin:blue/orange/lime` ids, themes that are gone) means the default, NOVA.
+ */
+internal fun normalizeSelectedThemeId(selected: String?, installedIds: List<String>): String =
+    if (selected != null && (BuiltInThemes.isBuiltIn(selected) || selected in installedIds)) selected
+    else BuiltInThemes.DEFAULT_ID
 
-/** The accent swatch of [palette] (its light-mode accent), as `#RRGGBB`. */
-internal fun MillenniumPalette.accentHex(): String {
-    val c = MillenniumColorSchemes().resolve(this, dark = false).accent
-    return "#${(c.toArgb() and 0xFFFFFF).toString(16).uppercase().padStart(6, '0')}"
-}
-
-/** Lists, selects, installs and removes themes (built-in Millennium looks plus installed packages). */
+/** Lists, selects, installs and removes themes (the built-in NOVA and Glass themes plus installed packages). */
 class ThemeStoreViewModel(
     private val settings: SettingsRepository,
     private val themes: ThemePackageRepository,
@@ -236,11 +213,8 @@ class ThemeStoreViewModel(
         settings.userSettings, themes.installed, prepared, importError, pendingParameters,
     ) { userSettings, installed, candidate, error, pendingParams ->
         val overrides = pendingParams ?: userSettings.themeParameters
-        // Unknown ids and the older builtin:blue/orange/lime values all mean the Millennium look.
         val selectedId = normalizeSelectedThemeId(userSettings.selectedThemeId, installed.map { it.id })
         val cards = listOf(novaCard(selectedId, overrides), glassCard(selectedId, overrides)) +
-            millenniumCard(selectedId, userSettings.palette) +
-            modernCard(selectedId, overrides) +
             installed.map { it.toCard(selectedId, overrides) }
         ThemeStoreUiState(
             themes = cards,
@@ -282,12 +256,6 @@ class ThemeStoreViewModel(
 
     /** Sets one parameter of [themeId], after checking [value] against the declared type, range and options. */
     fun setParameter(themeId: String, name: String, value: String) {
-        if (themeId == MILLENNIUM_ID) {
-            // The Millennium accent is the app-wide palette; it has no JSON document behind it.
-            val palette = MillenniumPalette.entries.firstOrNull { it.name.lowercase() == value && name == "accent" } ?: return
-            viewModelScope.launch { settings.updateSettings(settings.getCurrentSettings().copy(palette = palette)) }
-            return
-        }
         val decl = themeDocFor(themeId)?.parameters?.get(name) ?: return
         val clean = normalizeParameterValue(decl, value) ?: return
         viewModelScope.launch {
@@ -298,10 +266,6 @@ class ThemeStoreViewModel(
 
     /** Puts every parameter of [themeId] back to the theme's defaults. */
     fun resetParameters(themeId: String) {
-        if (themeId == MILLENNIUM_ID) {
-            viewModelScope.launch { settings.updateSettings(settings.getCurrentSettings().copy(palette = MillenniumPalette.Blue)) }
-            return
-        }
         viewModelScope.launch {
             val current = settings.getCurrentSettings()
             val remaining = (pendingParameters.value ?: current.themeParameters).filterKeys { !it.startsWith("$themeId.") }
@@ -316,7 +280,7 @@ class ThemeStoreViewModel(
     fun select(id: String) {
         viewModelScope.launch {
             val current = settings.getCurrentSettings()
-            if (id == MILLENNIUM_ID || BuiltInThemes.isBuiltIn(id) || themes.installed.value.any { it.id == id }) {
+            if (BuiltInThemes.isBuiltIn(id) || themes.installed.value.any { it.id == id }) {
                 settings.updateSettings(current.copy(selectedThemeId = id))
             }
         }
@@ -500,34 +464,6 @@ class ThemeStoreViewModel(
         importError.value = null
     }
 
-    private suspend fun millenniumCard(selectedId: String, palette: MillenniumPalette) = ThemeCardUi(
-        id = MILLENNIUM_ID, name = "", version = null, author = "Spotube Team", description = null, logo = null,
-        isMillennium = true, swatchColor = palette.accentHex(), selected = MILLENNIUM_ID == selectedId,
-        repository = MILLENNIUM_REPO, bugs = "$MILLENNIUM_REPO/issues", homepage = null, contact = null,
-        license = "AGPL-3.0", licenseText = null, fontFiles = 0, icons = 0, problems = emptyList(),
-        parameters = listOf(
-            ThemeParamUi(
-                name = "accent", label = getString(Res.string.settings_theme_accent_label), description = null,
-                type = ThemeVarType.Enum, value = palette.name.lowercase(), default = MillenniumPalette.Blue.name.lowercase(),
-                min = 0f, max = 100f, step = 1f,
-                options = MillenniumPalette.entries.map {
-                    ThemeParamOptionUi(
-                        value = it.name.lowercase(),
-                        label = getString(
-                            when (it) {
-                                MillenniumPalette.Blue -> Res.string.settings_palette_blue
-                                MillenniumPalette.Orange -> Res.string.settings_palette_orange
-                                MillenniumPalette.Lime -> Res.string.settings_palette_lime
-                            }
-                        ),
-                        color = it.accentHex(),
-                    )
-                },
-                presets = emptyList(),
-            ),
-        ),
-        hasCustomParameters = palette != MillenniumPalette.Blue,
-    )
 
     private fun novaCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(
         id = BuiltInThemes.NOVA_ID, name = "", version = null, author = "NOVA contributors", description = null, logo = null,
@@ -547,14 +483,6 @@ class ThemeStoreViewModel(
         hasCustomParameters = overrides.keys.any { it.startsWith("${BuiltInThemes.GLASS_ID}.") },
     )
 
-    private fun modernCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(
-        id = BuiltInThemes.MODERN_ID, name = "", version = null, author = "Spotube Team", description = null, logo = null,
-        isModern = true, selected = BuiltInThemes.MODERN_ID == selectedId,
-        repository = SPOTUBE_REPO, bugs = "$SPOTUBE_REPO/issues", homepage = null, contact = null,
-        license = "AGPL-3.0", licenseText = null, fontFiles = 0, icons = 0, problems = emptyList(),
-        parameters = parameterUis(BuiltInThemes.MODERN_ID, themes.modern.doc, overrides),
-        hasCustomParameters = overrides.keys.any { it.startsWith("${BuiltInThemes.MODERN_ID}.") },
-    )
 
     private fun LoadedTheme.toCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(
         id = id, name = name, version = meta.version, author = meta.author, description = meta.description, logo = logo,

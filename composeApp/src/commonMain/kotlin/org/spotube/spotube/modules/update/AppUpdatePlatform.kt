@@ -45,6 +45,12 @@ internal expect object AppUpdatePlatform {
 
     /** Arranges for [file] to be installed quietly when NOVA quits. Only called where [installsOnExit]. */
     fun installOnExit(file: Path)
+
+    /** Whether this platform can tell a metered (mobile) connection apart; only then is "Wi-Fi only" offered. */
+    val detectsMeteredNetwork: Boolean
+
+    /** The active connection is metered (mobile data, hotspot). False where it can't be told. */
+    fun isOnMeteredNetwork(): Boolean
 }
 
 /**
@@ -81,3 +87,10 @@ internal object AppUpdateAssets {
         }
         .firstOrNull()
 }
+
+/**
+ * Whether the automatic path downloads an update by itself. On a metered connection with "Wi-Fi only" on, it doesn't:
+ * the update dialog offers it instead, and the user's own tap on Update always downloads. Pure, so it is unit-testable.
+ */
+internal fun shouldDownloadInBackground(autoDownload: Boolean, installsInApp: Boolean, wifiOnly: Boolean, metered: Boolean) =
+    autoDownload && installsInApp && !(wifiOnly && metered)

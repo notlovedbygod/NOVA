@@ -73,6 +73,11 @@ import spotube.composeapp.generated.resources.media_artist
 import spotube.composeapp.generated.resources.player_sleep_timer
 import spotube.composeapp.generated.resources.player_sleep_timer_cancel
 import spotube.composeapp.generated.resources.player_sleep_timer_description
+import spotube.composeapp.generated.resources.player_sleep_timer_end_of_track
+import spotube.composeapp.generated.resources.player_sleep_timer_end_of_track_active
+import spotube.composeapp.generated.resources.player_sleep_timer_preset
+import org.spotube.spotube.core.sleep.SleepTimer
+import org.spotube.spotube.core.sleep.SleepTimerState
 import spotube.composeapp.generated.resources.player_sleep_timer_minutes_label
 import spotube.composeapp.generated.resources.player_sleep_timer_minutes_placeholder
 import spotube.composeapp.generated.resources.player_sleep_timer_remaining
@@ -119,9 +124,11 @@ fun PlayerOptionDialogs(viewModel: PlayerOptionsViewModel) {
     if (uiState.isSleepTimerDialogOpen) {
         SleepTimerDialog(
             minutes = uiState.sleepTimerMinutes,
-            remainingMs = uiState.sleepTimerRemainingMs,
+            timer = uiState.sleepTimer,
             onMinutesChange = viewModel::updateSleepTimerMinutes,
-            onStart = viewModel::startSleepTimer,
+            onStart = { viewModel.startSleepTimer() },
+            onPreset = viewModel::startSleepTimer,
+            onEndOfTrack = viewModel::sleepAtEndOfTrack,
             onCancelTimer = viewModel::cancelSleepTimer,
             onDismiss = viewModel::dismissSleepTimerDialog)
     }
@@ -136,9 +143,11 @@ fun PlayerOptionDialogs(viewModel: PlayerOptionsViewModel) {
 @Composable
 private fun SleepTimerDialog(
     minutes: String,
-    remainingMs: Long?,
+    timer: SleepTimerState,
     onMinutesChange: (String) -> Unit,
     onStart: () -> Unit,
+    onPreset: (Long) -> Unit,
+    onEndOfTrack: () -> Unit,
     onCancelTimer: () -> Unit,
     onDismiss: () -> Unit) {
     MillenniumDialog(visible = true, onDismissRequest = onDismiss) {
@@ -147,15 +156,34 @@ private fun SleepTimerDialog(
             MillenniumDialogClose()
         }
         MillenniumDialogBody {
-            if (remainingMs != null) {
-                Text(
-                    text = stringResource(Res.string.player_sleep_timer_remaining, formatRemainingTime(remainingMs)),
+            when (timer) {
+                is SleepTimerState.Counting -> Text(
+                    text = stringResource(Res.string.player_sleep_timer_remaining, formatRemainingTime(timer.remainingMs)),
                     style = AppTheme.typography.bodyMedium,
                     color = AppTheme.colors.primary)
-            } else {
-                Text(
+                SleepTimerState.EndOfTrack -> Text(
+                    text = stringResource(Res.string.player_sleep_timer_end_of_track_active),
+                    style = AppTheme.typography.bodyMedium,
+                    color = AppTheme.colors.primary)
+                SleepTimerState.Off -> Text(
                     text = stringResource(Res.string.player_sleep_timer_description),
                     style = AppTheme.typography.bodyMedium)
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SleepTimer.PRESETS.forEach { preset ->
+                    MillenniumButton(
+                        onClick = { onPreset(preset) },
+                        style = MillenniumButtonStyle.Secondary,
+                        modifier = Modifier.weight(1f)) {
+                        Text(stringResource(Res.string.player_sleep_timer_preset, preset.toInt()), maxLines = 1)
+                    }
+                }
+            }
+            MillenniumButton(
+                onClick = onEndOfTrack,
+                style = MillenniumButtonStyle.Secondary,
+                modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(Res.string.player_sleep_timer_end_of_track))
             }
             val minutesState = rememberTextFieldState(minutes)
             LaunchedEffect(minutesState.text) {
@@ -168,7 +196,7 @@ private fun SleepTimerDialog(
                 modifier = Modifier.fillMaxWidth())
         }
         MillenniumDialogFooter {
-            if (remainingMs != null) {
+            if (timer != SleepTimerState.Off) {
                 MillenniumButton(
                     onClick = onCancelTimer,
                     style = MillenniumButtonStyle.Quiet) { Text(stringResource(Res.string.player_sleep_timer_cancel)) }

@@ -75,3 +75,12 @@ fun groupByDay(history: List<ListeningHistoryEntry>, nowEpochMs: Long, timeZone:
         HistoryDayGroup(day, plays)
     }
 }
+
+/** Union of two histories, newest first, the same play (time + track) once, at most [limit] plays. */
+fun mergeHistory(
+    a: List<ListeningHistoryEntry>,
+    b: List<ListeningHistoryEntry>,
+    limit: Int = LISTENING_HISTORY_LIMIT): List<ListeningHistoryEntry> =
+    (a + b).distinctBy { it.playedAtEpochMs to it.entry.trackKey() }
+        .sortedByDescending { it.playedAtEpochMs }
+        .take(limit)

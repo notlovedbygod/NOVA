@@ -59,4 +59,8 @@ internal actual object AppUpdatePlatform {
     }
 
     actual fun onDownloadStarted() = Unit // The desktop app keeps running with its window hidden or minimized.
+
+    actual val detectsMeteredNetwork: Boolean = false
+
+    actual fun isOnMeteredNetwork(): Boolean = false
 }

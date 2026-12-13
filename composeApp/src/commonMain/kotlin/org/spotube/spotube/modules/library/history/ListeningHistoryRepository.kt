@@ -43,6 +43,14 @@ class ListeningHistoryRepository(private val store: DataStore<Preferences>) {
         }
     }
 
+    /** Adds plays from a backup to this device's history (see [mergeHistory]). */
+    suspend fun mergeFromBackup(plays: List<ListeningHistoryEntry>) {
+        store.edit { prefs ->
+            val current = decode(prefs[DatabaseKeys.LISTENING_HISTORY_STATE_KEY])
+            prefs[DatabaseKeys.LISTENING_HISTORY_STATE_KEY] = json.encodeToString(mergeHistory(current, plays))
+        }
+    }
+
     suspend fun clear() {
         store.edit { prefs -> prefs.remove(DatabaseKeys.LISTENING_HISTORY_STATE_KEY) }
     }

@@ -31,4 +31,8 @@ internal actual object AppUpdatePlatform {
     actual fun installOnExit(file: Path) = Unit
 
     actual fun onDownloadStarted() = Unit // iOS never downloads updates in the app.
+
+    actual val detectsMeteredNetwork: Boolean = false
+
+    actual fun isOnMeteredNetwork(): Boolean = false
 }

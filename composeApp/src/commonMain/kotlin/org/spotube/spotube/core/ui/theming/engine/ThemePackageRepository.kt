@@ -97,9 +97,6 @@ class ThemePackageRepository(private val dataDir: String, private val cacheDir: 
     private val _installed = MutableStateFlow<List<LoadedTheme>>(emptyList())
     val installed: StateFlow<List<LoadedTheme>> = _installed.asStateFlow()
 
-    /** The bundled Modern theme (`builtin:modern`); no package, nothing to install or remove. */
-    val modern: LoadedTheme = BuiltInThemes.loadModern(cacheDir)
-
     /** The bundled NOVA theme (`builtin:nova`), the default look. */
     val nova: LoadedTheme = BuiltInThemes.loadNova(cacheDir)
 
@@ -108,23 +105,17 @@ class ThemePackageRepository(private val dataDir: String, private val cacheDir: 
 
     /** The built-in JSON theme for [id], or null when [id] is not one. */
     fun builtIn(id: String?): LoadedTheme? = when (id) {
-        BuiltInThemes.MODERN_ID -> modern
         BuiltInThemes.NOVA_ID -> nova
         BuiltInThemes.GLASS_ID -> glass
         else -> null
     }
 
     /**
-     * The theme to apply for the selected id: a built-in one, an installed one, or null for the plain Millennium look.
-     * No selection yet (a fresh install) means the default, NOVA. Explicit selections are honoured as upstream does:
-     * Millennium, legacy `builtin:<palette>` ids and themes that are no longer installed all mean the Millennium look.
+     * The theme to apply for the selected id: NOVA, Glass or an installed theme. Anything else (no selection yet, the
+     * removed Millennium and Modern looks, legacy `builtin:<palette>` ids, themes no longer installed) means NOVA.
      */
-    fun themeFor(selectedId: String?, installed: List<LoadedTheme>): LoadedTheme? = when {
-        selectedId == null -> builtIn(BuiltInThemes.DEFAULT_ID)
-        selectedId == BuiltInThemes.MILLENNIUM_ID -> null
-        BuiltInThemes.isBuiltIn(selectedId) -> builtIn(selectedId)
-        else -> installed.firstOrNull { it.id == selectedId }
-    }
+    fun themeFor(selectedId: String?, installed: List<LoadedTheme>): LoadedTheme =
+        builtIn(selectedId) ?: installed.firstOrNull { it.id == selectedId } ?: nova
 
     /** False until the first scan of the themes folder finished, so the UI doesn't flash defaults. */
     private val _ready = MutableStateFlow(false)

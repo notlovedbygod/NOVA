@@ -18,6 +18,10 @@
 package org.spotube.spotube.modules.settings
 
 
+import spotube.composeapp.generated.resources.settings_tab_subtitle_backup
+import spotube.composeapp.generated.resources.settings_section_backup
+import org.spotube.spotube.resources.iconsax.IconsaxRefreshArrow2
+import org.spotube.spotube.modules.settings.sections.backupSection
 import org.spotube.spotube.core.ui.theming.appPanelBrush
 import org.spotube.millennium.composables.MillenniumCircularProgress
 import org.spotube.spotube.core.ui.theming.AppIcon
@@ -43,6 +47,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 
 import org.spotube.spotube.core.ui.theming.AppTheme
+import org.spotube.spotube.core.ui.theming.isGlassLayout
 import com.composeunstyled.Text
 
 import androidx.compose.runtime.Composable
@@ -114,6 +119,7 @@ internal enum class SettingsTab(
     GroupJam(Res.string.settings_section_jam, Iconsax.IconsaxSoundTwotone, Res.string.settings_tab_subtitle_jam),
     Caching(Res.string.settings_section_caching, Iconsax.IconsaxDocumentDownload, Res.string.settings_tab_subtitle_caching),
     Downloads(Res.string.settings_section_downloads, Iconsax.IconsaxDirectboxReceive, Res.string.settings_tab_subtitle_downloads),
+    Backup(Res.string.settings_section_backup, Iconsax.IconsaxRefreshArrow2, Res.string.settings_tab_subtitle_backup),
     Desktop(Res.string.settings_section_desktop, Iconsax.IconsaxImportArrow2, Res.string.settings_tab_subtitle_desktop),
     Support(Res.string.settings_section_support, Iconsax.IconsaxHeart2, Res.string.settings_tab_subtitle_support),
     About(Res.string.settings_section_about, Iconsax.IconsaxInformation, Res.string.settings_tab_subtitle_about),
@@ -177,13 +183,22 @@ private fun SettingsPane(
                     borderColor = MillenniumTheme.colors.border,
                     borderWidth = 1.dp,
                     shadowElevation = 16.dp)) {
-            SettingsSidebar(
-                tabs = tabs,
-                selectedTab = selectedTab,
-                onSelect = { selectedIndex = tabs.indexOf(it) })
-            MillenniumSeparator(
-                modifier = Modifier.fillMaxHeight(),
-                vertical = true)
+            if (isGlassLayout) {
+                GlassSettingsSidebar(
+                    tabs = tabs,
+                    selectedTab = selectedTab,
+                    onSelect = { selectedIndex = tabs.indexOf(it) },
+                    title = stringResource(Res.string.settings_screen_title),
+                    modifier = Modifier.width(SettingsSidebarWidth).fillMaxHeight())
+            } else {
+                SettingsSidebar(
+                    tabs = tabs,
+                    selectedTab = selectedTab,
+                    onSelect = { selectedIndex = tabs.indexOf(it) })
+                MillenniumSeparator(
+                    modifier = Modifier.fillMaxHeight(),
+                    vertical = true)
+            }
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -309,6 +324,8 @@ internal fun SettingsTabContent(
 
                             SettingsTab.Desktop ->
                                 desktopSection(settings, settingsViewModel, includeHeader = false)
+
+                            SettingsTab.Backup -> backupSection(includeHeader = false)
 
                             SettingsTab.Support ->
                                 supportSection(
