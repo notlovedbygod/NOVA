@@ -14,7 +14,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.composeunstyled.Text
+import org.spotube.spotube.core.ui.component.cards.MediaEmptyState
+import org.spotube.spotube.resources.iconsax.Iconsax
+import org.spotube.spotube.resources.iconsax.IconsaxMusicPlaylist
 import org.spotube.spotube.core.ui.component.ErrorDisplay
 import org.spotube.spotube.core.ui.component.LikedTracksCard
 import org.spotube.spotube.core.ui.component.LocalPlaylistCard
@@ -59,19 +61,16 @@ fun LibraryPlaylistsScreen(
                     if (data != null && data.items.isEmpty() &&
                         current !is LibraryPlaylistsState.Data.LoadingMore
                     ) {
-                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(
-                                if (data.query.isNotBlank()) stringResource(
-                                    Res.string.library_playlists_no_results,
-                                    data.query
-                                )
-                                else stringResource(
-                                    if (data.sourceFilter == LibrarySourceFilter.Local)
-                                        Res.string.library_playlists_empty_local
-                                    else Res.string.library_playlists_empty
-                                )
+                        MediaEmptyState(
+                            icon = Iconsax.IconsaxMusicPlaylist,
+                            modifier = Modifier.fillMaxSize(),
+                            title = if (data.query.isNotBlank()) {
+                                stringResource(Res.string.library_playlists_no_results, data.query)
+                            } else stringResource(
+                                if (data.sourceFilter == LibrarySourceFilter.Local) Res.string.library_playlists_empty_local
+                                else Res.string.library_playlists_empty
                             )
-                        }
+                        )
                     } else {
                         LibraryMediaCollection<LibraryPlaylistEntry>(
                             items = data?.items.orEmpty(), itemKey = { it.id }, viewMode = viewMode,

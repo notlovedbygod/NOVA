@@ -90,6 +90,7 @@ internal data class MusicBrowserState(
     val canAccessMedia: Boolean = true,
     val canPaste: Boolean = false,
     val canPlay: Boolean = false,
+    val isFiltering: Boolean = false,
     val isSelecting: Boolean = false,
     val selected: Set<String> = emptySet(),
     val transfer: TrackTransfer? = null,
@@ -137,6 +138,7 @@ class LibraryLocalTracksViewModel(
         ui.copy(
             folders = ui.folders.filter { it.label != null || it.name.contains(term, true) },
             tracks = visibleTracks,
+            isFiltering = term.isNotEmpty(),
             canPlay = visibleTracks.isNotEmpty()
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, model.value)

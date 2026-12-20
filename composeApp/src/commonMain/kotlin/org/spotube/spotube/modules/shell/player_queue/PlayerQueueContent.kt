@@ -83,6 +83,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.queue_clear_queue
 import spotube.composeapp.generated.resources.queue_filter_queue
+import spotube.composeapp.generated.resources.search_no_results
 import spotube.composeapp.generated.resources.queue_no_queue_entries
 import spotube.composeapp.generated.resources.queue_title
 import spotube.composeapp.generated.resources.jam_participants_ban
@@ -148,6 +149,7 @@ fun PlayerQueueContent(
                     MillenniumTooltip(stringResource(Res.string.queue_clear_queue)) {
                         MillenniumIconButton(
                             onClick = viewModel::clearQueue,
+                            enabled = state.hasEntries,
                             style = MillenniumIconButtonStyle.Quiet
                         ) {
                             AppIcon(
@@ -160,10 +162,12 @@ fun PlayerQueueContent(
             }
 
             if (displayItems.isEmpty()) {
-                Text(
-                    text = stringResource(Res.string.queue_no_queue_entries),
-                    style = queueTheme.emptyStyle
-                )
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(
+                        text = stringResource(if (state.hasEntries) Res.string.search_no_results else Res.string.queue_no_queue_entries),
+                        style = queueTheme.emptyStyle
+                    )
+                }
             } else {
 
                 LazyColumn(

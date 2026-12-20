@@ -40,6 +40,7 @@ import org.spotube.spotube.core.ui.component.AdaptiveDropdownBottomSheet
 import org.spotube.spotube.core.ui.component.AdaptiveMenuItem
 import org.spotube.spotube.core.ui.component.cards.PlayableListTile
 import org.spotube.spotube.core.ui.component.cards.MediaArtwork
+import org.spotube.spotube.core.ui.component.cards.MediaEmptyState
 import org.spotube.spotube.core.ui.theming.AppIcon
 import org.spotube.spotube.core.ui.theming.AppTheme
 import org.spotube.spotube.modules.shell.LocalAppShellBottomInset
@@ -95,7 +96,21 @@ internal fun MusicBrowserContent(
                 }
             }
             if (!state.hasDialog) BrowserMessage(state)
-            LazyColumn(
+            if (!state.loading && state.folders.isEmpty() && state.tracks.isEmpty() && !state.hasFileActions) {
+                MediaEmptyState(
+                    icon = Iconsax.IconsaxFolderOpen,
+                    title = stringResource(
+                        if (state.isFiltering) Res.string.library_local_no_results else Res.string.library_browser_empty
+                    ),
+                    modifier = Modifier.weight(1f).padding(bottom = inset)
+                ) {
+                    if (!state.isFiltering && state.breadcrumb.isEmpty() && state.canAccessMedia) {
+                        MillenniumButton(onClick = { picker.launch() }, enabled = !state.busy) {
+                            Text(stringResource(Res.string.library_local_add_folder))
+                        }
+                    }
+                }
+            } else LazyColumn(
                 Modifier.weight(1f).fillMaxWidth(),
                 contentPadding = PaddingValues(bottom = inset + if (showFloatingFileActions) 116.dp else 16.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)

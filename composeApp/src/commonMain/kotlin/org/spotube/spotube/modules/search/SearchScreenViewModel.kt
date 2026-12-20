@@ -34,6 +34,7 @@ import org.spotube.spotube.core.di.injectLogger
 import org.koin.core.component.KoinComponent
 import org.spotube.spotube.modules.library.LibraryRepository
 import org.spotube.spotube.modules.saved_tracks.SavedTracksRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
@@ -53,6 +54,22 @@ import spotube.composeapp.generated.resources.search_error_albums
 import spotube.composeapp.generated.resources.search_error_artists
 import spotube.composeapp.generated.resources.search_error_playlists
 import spotube.composeapp.generated.resources.search_error_users
+
+// Favorite badges are optional. A plugin failure must not discard a successful search.
+internal suspend fun checkSearchFavorites(
+    ids: List<String>,
+    lookup: suspend (List<String>) -> Unit,
+    onFailure: (Exception) -> Unit
+) {
+    if (ids.isEmpty()) return
+    try {
+        lookup(ids.distinct())
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        onFailure(e)
+    }
+}
 
 data class SearchPagedState<T>(
     val items: List<T> = emptyList(),
@@ -322,11 +339,11 @@ class SearchScreenViewModel(
                 val users = results.filterIsInstance<MetadataSearchResult.User>().map { it.data }
 
                 val trackSubset = tracks.take(TRACK_PAGE_SIZE)
-                savedTracksRepository.isSavedTracks(trackSubset.map { it.id })
+                refreshFavorites(trackSubset)
 
                 _state.value = _state.value.copy(
                     tracks = SearchPagedState(
-                        items = tracks.take(TRACK_PAGE_SIZE),
+                        items = trackSubset,
                         nextPagination = null,
                         hasNextPage = false,
                         isLoading = false),
@@ -377,6 +394,12 @@ class SearchScreenViewModel(
             users = _state.value.users.copy(items = _state.value.users.items.take(ALL_ROW_PAGE_SIZE)))
     }
 
+    private suspend fun refreshFavorites(tracks: List<MetadataTrack>) {
+        checkSearchFavorites(tracks.map { it.id }, { savedTracksRepository.isSavedTracks(it) }) { e ->
+            logger.e(e) { "Failed to load favorite status for search results" }
+        }
+    }
+
     private suspend fun loadTracks(reset: Boolean) {
         val currentState = _state.value.tracks
         val query = _state.value.query.trim()
@@ -393,13 +416,9 @@ class SearchScreenViewModel(
         runCatching {
             repository.searchTracks(query, pagination)
         }.onSuccess { page ->
-            val mergedItems = if (reset) {
-                page.items.map { it.data }
-            } else {
-                _state.value.tracks.items + page.items.map { it.data }
-            }
-
-            savedTracksRepository.isSavedTracks(mergedItems.map { it.id })
+            val newItems = page.items.map { it.data }
+            val mergedItems = if (reset) newItems else currentState.items + newItems
+            refreshFavorites(newItems)
 
             _state.value = _state.value.copy(
                 tracks = SearchPagedState(

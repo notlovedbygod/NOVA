@@ -106,6 +106,7 @@ import org.spotube.millennium.composables.MillenniumIconButtonStyle
 import org.spotube.millennium.composables.MillenniumSeparator
 import org.spotube.millennium.composables.MillenniumSlider
 import spotube.composeapp.generated.resources.Res
+import spotube.composeapp.generated.resources.player_nothing_playing
 import spotube.composeapp.generated.resources.player_go_to_album
 import spotube.composeapp.generated.resources.player_sleep_timer
 import spotube.composeapp.generated.resources.player_track_details
@@ -163,7 +164,7 @@ fun AppLargePlayer(
         .map { it == JamRole.Guest }
         .collectAsStateWithLifecycle(initialValue = false)
     val scope = rememberCoroutineScope()
-    val currentEntry by audioPlayerQueue.currentQueueEntryFlow.collectAsStateWithLifecycle()
+    val currentEntry = playerUiState.currentQueueEntry
     val currentTrack = (currentEntry as? QueueEntry.StreamingTrack)?.track
     val playerOptionsUiState by playerOptionsViewModel.uiState.collectAsStateWithLifecycle()
     val navigationCommands: NavigationCommands = koinInject()
@@ -264,7 +265,10 @@ fun AppLargePlayer(
                             .clip(if (glass) CircleShape else art.shape)
                             .background(art.background)
                     ) {
-                        AsyncImage(
+                        if (coverModel == null) {
+                            AppIcon(Iconsax.IconsaxMusic, null, modifier = Modifier.align(Alignment.Center).size(24.dp),
+                                tint = transport.inactiveTint)
+                        } else AsyncImage(
                             model = coverModel,
                             contentDescription = playerUiState.title,
                             modifier = Modifier.fillMaxSize(),
@@ -277,7 +281,7 @@ fun AppLargePlayer(
                             .padding(start = art.spacing)
                     ) {
                         Text(
-                            text = playerUiState.title,
+                            text = if (currentEntry == null) stringResource(Res.string.player_nothing_playing) else playerUiState.title,
                             style = info.titleStyle,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -291,11 +295,13 @@ fun AppLargePlayer(
                             color = info.artistStyle.color
                         )
                     }
-                    Spacer(modifier = Modifier.width(info.heartSpacing))
-                    PlayerHeartButton(
-                        audioPlayerQueue = audioPlayerQueue,
-                        savedTracksViewModel = savedTracksViewModel
-                    )
+                    if (currentEntry != null) {
+                        Spacer(modifier = Modifier.width(info.heartSpacing))
+                        PlayerHeartButton(
+                            audioPlayerQueue = audioPlayerQueue,
+                            savedTracksViewModel = savedTracksViewModel
+                        )
+                    }
                 }
 
                 Column(
@@ -352,6 +358,7 @@ fun AppLargePlayer(
                         if (glass) {
                             GlassContrastPlayButton(playIcon, playLabel, ::onPlayPause, GlassLargePlayButtonSize, GlassLargePlayIconSize)
                         } else MillenniumIconButton(
+                            enabled = playerUiState.queue.isNotEmpty() || playerUiState.isPlaying,
                             onClick = ::onPlayPause,
                             style = MillenniumIconButtonStyle.Primary
                         ) {
@@ -397,14 +404,12 @@ fun AppLargePlayer(
                         }
                         MillenniumIconButton(
                             style = MillenniumIconButtonStyle.Quiet,
+                            enabled = currentTrack != null,
                             onClick = {
-                                val track = (currentEntry as? QueueEntry.StreamingTrack)?.track
-                                if (track != null) {
-                                    downloadsViewModel.downloadTrack(track)
-                                }
+                                if (currentTrack != null) downloadsViewModel.downloadTrack(currentTrack)
                             }) {
                             DownloadProgressIcon(
-                                track = (currentEntry as? QueueEntry.StreamingTrack)?.track,
+                                track = currentTrack,
                                 icon = Iconsax.IconsaxDirectboxReceive,
                                 contentDescription = stringResource(Res.string.player_download)
                             )

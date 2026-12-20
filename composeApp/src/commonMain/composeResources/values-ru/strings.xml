@@ -97,6 +97,20 @@
     <string name="library_local_permission_title">Нужен доступ к аудио</string>
     <string name="library_local_permission_description">Разрешите доступ к аудио, чтобы просматривать музыку на устройстве.</string>
     <string name="library_local_grant_access">Разрешить доступ</string>
+    <string name="library_playlists_empty_local">Локальных плейлистов пока нет</string>
+    <string name="library_albums_empty_local">Локальных альбомов пока нет</string>
+    <string name="library_artists_empty_local">Локальных исполнителей пока нет</string>
+    <string name="library_online_hint_playlists">Войдите в музыкальный сервис, чтобы увидеть свои плейлисты.</string>
+    <string name="library_online_hint_albums">Войдите в музыкальный сервис, чтобы увидеть свои альбомы.</string>
+    <string name="library_online_hint_artists">Войдите в музыкальный сервис, чтобы увидеть своих исполнителей.</string>
+    <string name="library_browser_empty">Здесь пока нет папок или музыки</string>
+    <string name="library_browser_locations">Папки с музыкой</string>
+    <string name="library_browser_add_location">Добавить папку с музыкой</string>
+    <string name="library_local_add_folder">Добавить папку</string>
+    <string name="login_required_title">Войдите, чтобы продолжить</string>
+    <string name="login_required_description">Войдите в музыкальный сервис, чтобы увидеть музыку в этом разделе.</string>
+    <string name="login_required_description_plugin">Войдите в %1$s, чтобы увидеть музыку в этом разделе.</string>
+    <string name="login_required_action">Войти</string>
     <string name="library_local_empty_folders">Локальные папки не найдены</string>
     <string name="library_local_empty_tracks">В этой папке нет треков</string>
     <string name="library_local_no_results">Подходящих папок или треков нет</string>
@@ -825,8 +839,8 @@
     <!-- Player -->
     <string name="player_like_content_description">Нравится</string>
     <string name="player_unlike_content_description">Больше не нравится</string>
-    <string name="player_fallback_title">Название трека-заглушки</string>
-    <string name="player_fallback_artists">Исполнители-заглушки</string>
+    <string name="player_fallback_title">Неизвестный трек</string>
+    <string name="player_fallback_artists">Неизвестный исполнитель</string>
     <string name="player_unknown_album">Неизвестный альбом</string>
     <string name="player_seek_label">Перемотка</string>
     <string name="player_volume_label">Громкость</string>

@@ -30,6 +30,8 @@ import org.spotube.millennium.composables.MillenniumDialogFooter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -99,95 +101,102 @@ fun ErrorDisplay(
     val clipboardManager = LocalClipboardManager.current
     val look = AppComponents.slot(ContentSlots.ErrorDisplay)[AppState.Default]
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(look.padding),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(look.spacing)) {
-        AppIcon(
-            imageVector = FeatherIcons.AlertCircle,
-            contentDescription = null,
-            modifier = Modifier.size(look.iconSize),
-            tint = look.iconTint)
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        val panel = Modifier.widthIn(max = 640.dp)
+        val viewport = if (constraints.hasBoundedHeight) panel.verticalScroll(rememberScrollState()) else panel
+        Column(
+            modifier = viewport
+                .fillMaxWidth()
+                .padding(look.padding),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(look.spacing)) {
+            AppIcon(
+                imageVector = FeatherIcons.AlertCircle,
+                contentDescription = null,
+                modifier = Modifier.size(look.iconSize),
+                tint = look.iconTint)
 
-        Text(
-            text = stringResource(Res.string.error_title),
-            style = look.titleStyle,
-            textAlign = TextAlign.Center)
+            Text(
+                text = stringResource(Res.string.error_title),
+                style = look.titleStyle,
+                textAlign = TextAlign.Center)
 
-        Text(
-            text = stringResource(Res.string.error_description),
-            style = look.descriptionStyle,
-            textAlign = TextAlign.Center)
+            Text(
+                text = stringResource(Res.string.error_description),
+                style = look.descriptionStyle,
+                textAlign = TextAlign.Center)
 
-        MillenniumCard(
-            modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(0.dp)) {
-            Column(
-                modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(look.detailsHeaderPadding),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = stringResource(Res.string.error_details),
-                        style = look.detailsHeaderStyle)
-
+            MillenniumCard(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(0.dp)) {
+                Column(
+                    modifier = Modifier.fillMaxWidth()) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        MillenniumIconButton(
-                            onClick = {
-                                clipboardManager.setText(AnnotatedString(errorMessage))
-                            },
-                            modifier = Modifier.size(look.detailsActionSize),
-                            style = MillenniumIconButtonStyle.Quiet) {
-                            AppIcon(
-                                imageVector = FeatherIcons.Copy,
-                                contentDescription = stringResource(Res.string.error_copy_to_clipboard),
-                                modifier = Modifier.size(look.detailsIconSize))
-                        }
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(look.detailsHeaderPadding),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = stringResource(Res.string.error_details),
+                            style = look.detailsHeaderStyle,
+                            modifier = Modifier.weight(1f),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis)
 
-                        MillenniumIconButton(
-                            onClick = { showFullLog = true },
-                            modifier = Modifier.size(look.detailsActionSize),
-                            style = MillenniumIconButtonStyle.Quiet) {
-                            AppIcon(
-                                imageVector = FeatherIcons.Maximize2,
-                                contentDescription = stringResource(Res.string.error_view_full_log),
-                                modifier = Modifier.size(look.detailsIconSize))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            MillenniumIconButton(
+                                onClick = {
+                                    clipboardManager.setText(AnnotatedString(errorMessage))
+                                },
+                                modifier = Modifier.size(look.detailsActionSize),
+                                style = MillenniumIconButtonStyle.Quiet) {
+                                AppIcon(
+                                    imageVector = FeatherIcons.Copy,
+                                    contentDescription = stringResource(Res.string.error_copy_to_clipboard),
+                                    modifier = Modifier.size(look.detailsIconSize))
+                            }
+
+                            MillenniumIconButton(
+                                onClick = { showFullLog = true },
+                                modifier = Modifier.size(look.detailsActionSize),
+                                style = MillenniumIconButtonStyle.Quiet) {
+                                AppIcon(
+                                    imageVector = FeatherIcons.Maximize2,
+                                    contentDescription = stringResource(Res.string.error_view_full_log),
+                                    modifier = Modifier.size(look.detailsIconSize))
+                            }
                         }
                     }
-                }
 
-                MillenniumCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(0.dp)) {
-                    SelectionContainer {
-                        Text(
-                            text = errorMessage,
-                            style = look.logStyle,
-                            maxLines = look.logMaxLines,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(look.logPadding))
+                    MillenniumCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentPadding = PaddingValues(0.dp)) {
+                        SelectionContainer {
+                            Text(
+                                text = errorMessage,
+                                style = look.logStyle,
+                                maxLines = look.logMaxLines,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(look.logPadding))
+                        }
                     }
                 }
             }
-        }
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            MillenniumButton(
-                onClick = onRetry,
-                modifier = Modifier.height(look.retryHeight)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    AppIcon(
-                        imageVector = FeatherIcons.RefreshCw,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 8.dp).size(look.retryIconSize))
-                    Text(stringResource(Res.string.common_retry))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                MillenniumButton(
+                    onClick = onRetry,
+                    modifier = Modifier.height(look.retryHeight)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AppIcon(
+                            imageVector = FeatherIcons.RefreshCw,
+                            contentDescription = null,
+                            modifier = Modifier.padding(end = 8.dp).size(look.retryIconSize))
+                        Text(stringResource(Res.string.common_retry))
+                    }
                 }
             }
         }

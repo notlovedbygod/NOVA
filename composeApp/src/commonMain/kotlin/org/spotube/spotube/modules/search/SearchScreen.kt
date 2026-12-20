@@ -121,6 +121,7 @@ import org.spotube.spotube.modules.library.LibraryRepository
 import org.spotube.spotube.modules.library.playlist.AddToPlaylistPicker
 import org.spotube.spotube.modules.shell.LocalAppShellBottomInset
 import org.spotube.spotube.resources.iconsax.Iconsax
+import org.spotube.spotube.core.ui.component.cards.MediaEmptyState
 import org.spotube.spotube.resources.iconsax.IconsaxSearchBroken
 import org.spotube.spotube.resources.iconsax.IconsaxTrash
 import org.spotube.spotube.resources.iconsax.InconsaxClock
@@ -1171,23 +1172,8 @@ private fun SearchLoadingIndicator(
 }
 
 @Composable
-private fun SearchMessage(
-    message: String,
-    modifier: Modifier = Modifier,
-    isError: Boolean = false
-) {
-    Box(
-        modifier = modifier,
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = message,
-            color = if (isError) AppTheme.colors.error else AppTheme.colors.onSurfaceVariant,
-            style = AppTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(16.dp)
-        )
-    }
+private fun SearchMessage(message: String, modifier: Modifier = Modifier) {
+    MediaEmptyState(icon = Iconsax.IconsaxSearchBroken, title = message, modifier = modifier)
 }
 
 @Composable

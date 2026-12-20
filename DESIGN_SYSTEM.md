@@ -26,14 +26,14 @@ Source: `composeApp/src/commonMain/kotlin/org/spotube/spotube/core/ui/theming/en
 | `muted` | `#23232E` | `#ECECF2` | hover/pressed fills, artwork placeholders, tracks |
 | `border` | `#2A2A37` | `#E1E1EA` | 1 px separators and outlines |
 | `fg` | `#F4F4F8` | `#0E0E16` | primary text and icons |
-| `mutedFg` | `#9C9CB0` | `#5D5D72` | secondary text, idle icons |
+| `mutedFg` | `#ADADBF` | `#56566C` | secondary text, idle icons |
 | `primary` / `primary2` | per accent | per accent | accent and its gradient partner |
 | `primarySoft` | `primary` @ 16 % | same | selected rows, active nav item, icon boxes |
 | `destructive` | `#F25555` | `#DC2626` | danger buttons, destructive menu items |
 | `success` | `#34D399` | `#16A34A` | success states |
 | scrim | `#000000A6` | | modal scrims |
 
-Contrast: `fg` on `bg` is ~18:1, `mutedFg` on `bg` 7.3:1 (dark) and 6.0:1 (light), dark-on-Aurora button text 6.0:1, white on every light-mode accent stop ≥ 4.9:1 — all above WCAG AA (4.5:1). Computed with the WCAG relative-luminance formula.
+Contrast: `fg` on `bg` is ~18:1, `mutedFg` on `bg` 8.9:1 (dark) and 6.6:1 (light), dark-on-Aurora button text 6.0:1, white on every light-mode accent stop ≥ 4.9:1 — all above WCAG AA (4.5:1). Computed with the WCAG relative-luminance formula.
 
 ### Accents (user parameter `accent`)
 | Name | Dark `primary` → `primary2` | Light |
@@ -69,7 +69,7 @@ Millennium's type scale with NOVA weights: section titles 20/700, collection tit
 buttons 14/600, card titles 14/600, nav labels 11/500 (700 selected), current lyric line 700.
 
 ## Iconography
-Lucide outline icons at 18 dp (inherited from the Modern icon replacement set), tinted `mutedFg` at rest and
+Lucide outline icons at 20 dp in the sidebar and 18 dp elsewhere (inherited from the Modern icon replacement set), tinted `mutedFg` at rest and
 `fg`/`primary` when active.
 
 ## Motion

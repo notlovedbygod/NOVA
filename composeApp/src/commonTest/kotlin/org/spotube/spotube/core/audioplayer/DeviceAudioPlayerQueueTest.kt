@@ -156,6 +156,18 @@ class DeviceAudioPlayerQueueTest {
     }
 
     @Test
+    fun `load keeps the selected occurrence when earlier entries are skipped`() = runTest {
+        val queue = createQueue()
+        val track = localEntry()
+        val entries = listOf(track, localEntry(url = " "), track, localEntry("Next"))
+
+        queue.load(entries, startPosition = 2)
+        assertEquals(1, fakePlayer.lastLoadStartPosition)
+        queue.load(entries, startPosition = 1)
+        assertEquals(1, fakePlayer.lastLoadStartPosition)
+    }
+
+    @Test
     fun `load sets collection context`() = runTest {
         val queue = createQueue()
         val colEntry = QueueCollectionEntry.Playlist("pl-1")

@@ -48,6 +48,7 @@ data class QueueContentUiState(
     val filterQuery: String = "",
     val displayItems: List<QueueItemUi> = emptyList(),
     val isFiltered: Boolean = false,
+    val hasEntries: Boolean = false,
     /** Guests cannot reorder/remove/clear the shared jam queue. */
     val isReadOnly: Boolean = false,
     val isJamHost: Boolean = false,
@@ -130,6 +131,7 @@ class PlayerQueueContentViewModel(
             filterQuery = filterQuery,
             displayItems = buffer ?: filtered,
             isFiltered = isFiltered,
+            hasEntries = items.isNotEmpty(),
             isReadOnly = role == JamRole.Guest,
             isJamHost = role == JamRole.Host,
             participants = participants)

@@ -1210,8 +1210,8 @@
     <!-- Player -->
     <string name="player_like_content_description">Like</string>
     <string name="player_unlike_content_description">Unlike</string>
-    <string name="player_fallback_title">No-op track title</string>
-    <string name="player_fallback_artists">No-op artists</string>
+    <string name="player_fallback_title">Unknown track</string>
+    <string name="player_fallback_artists">Unknown artist</string>
     <string name="player_unknown_album">Unknown Album</string>
     <string name="player_seek_label">Seek</string>
     <string name="player_volume_label">Volume</string>

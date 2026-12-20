@@ -133,13 +133,11 @@ class DeviceAudioPlayerQueue(
         startPosition: Int,
         collectionEntry: QueueCollectionEntry?) {
         logger.i { "Loading queue with ${entries.size} entries, autoPlay=$autoPlay, startPosition=$startPosition" }
-        val resolved = resolveMediaItems(entries)
+        val (resolved, normalizedStartPosition) = resolveMediaItems(entries, startPosition)
         val mediaItems = resolved.map { it.first }
         if (mediaItems.isEmpty()) {
             logger.w { "load: no valid media items after filtering blanks" }
         }
-        val normalizedStartPosition =
-            if (mediaItems.isEmpty()) 0 else startPosition.coerceIn(0, mediaItems.lastIndex)
         logger.d { "Normalized start position: $startPosition -> $normalizedStartPosition" }
         entryByMediaUrl.value = entriesByUrl(resolved)
         updateCollectionContext(collectionEntry)
@@ -410,14 +408,13 @@ class DeviceAudioPlayerQueue(
             return
         }
 
-        val restored = resolveMediaItems(withLocalCovers(state.entries))
+        val (restored, normalizedStartPosition) = resolveMediaItems(withLocalCovers(state.entries), state.currentIndex)
         if (restored.isEmpty()) {
             logger.w { "restorePersistedState: all entries had blank urls" }
             return
         }
         val mediaItems = restored.map { it.first }
         entryByMediaUrl.value = entriesByUrl(restored)
-        val normalizedStartPosition = state.currentIndex.coerceIn(0, mediaItems.lastIndex)
         logger.d { "Loading restored playlist with normalized start position: ${state.currentIndex} -> $normalizedStartPosition" }
         audioPlayer.load(mediaItems, autoPlay = false, startPosition = normalizedStartPosition)
         logger.i { "Persisted state restored successfully" }
@@ -427,8 +424,19 @@ class DeviceAudioPlayerQueue(
      * Converts each entry once. Looking every item's entry up again by converting the whole list
      * per item was quadratic: ~900k suspending conversions to start a 1353-track playlist.
      */
-    private suspend fun resolveMediaItems(entries: List<QueueEntry>): List<Pair<MediaItem, QueueEntry>> =
-        entries.mapNotNull { entry -> entry.toMediaItem()?.let { it to entry } }
+    private suspend fun resolveMediaItems(
+        entries: List<QueueEntry>,
+        startPosition: Int
+    ): Pair<List<Pair<MediaItem, QueueEntry>>, Int> {
+        // Count playable predecessors. A skipped selection advances to the next track, or the last available one.
+        var position = 0
+        val resolved = entries.mapIndexedNotNull { index, entry ->
+            val item = entry.toMediaItem() ?: return@mapIndexedNotNull null
+            if (index < startPosition) position++
+            item to entry
+        }
+        return resolved to position.coerceAtMost(resolved.lastIndex.coerceAtLeast(0))
+    }
 
     /** First entry wins for a repeated url, as before. */
     private fun entriesByUrl(resolved: List<Pair<MediaItem, QueueEntry>>): Map<String, QueueEntry> = buildMap {

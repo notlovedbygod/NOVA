@@ -102,6 +102,9 @@ class ThemePackageRepositoryTest {
         val repo = repo()
         val sentinel = "$base/data/keep.txt".toPath()
         fs.createDirectories(sentinel.parent!!); fs.write(sentinel) { writeUtf8("x") }
+        repo.install(repo.prepare(theme("keep")))
+        repo.remove(".")
+        assertTrue(fs.exists("$base/data/themes/keep".toPath()))
         repo.remove("../")
         repo.remove("..")
         assertTrue(fs.exists(sentinel))

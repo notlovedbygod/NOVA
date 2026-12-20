@@ -100,7 +100,7 @@ internal const val NOVA_OVERRIDES_JSON = """
     "raised":  { "type": "color", "value": { "light": "#FFFFFF", "dark": "#1A1A23" } },
     "fg":      { "type": "color", "value": { "light": "#0E0E16", "dark": "#F4F4F8" } },
     "muted":   { "type": "color", "value": { "light": "#ECECF2", "dark": "#23232E" } },
-    "mutedFg": { "type": "color", "value": { "light": "#5D5D72", "dark": "#9C9CB0" } },
+    "mutedFg": { "type": "color", "value": { "light": "#56566C", "dark": "#ADADBF" } },
     "border":  { "type": "color", "value": { "light": "#E1E1EA", "dark": "#2A2A37" } },
     "primary": { "type": "color", "value": ["match", "{params.accent}", {
       "aurora": { "light": "#6A55F5", "dark": "#8B7CFF" },
@@ -250,14 +250,14 @@ internal const val NOVA_OVERRIDES_JSON = """
         "footer": { "base": { "dividerColor": "{vars.none}", "dividerWidth": 0 } },
         "item": {
           "base": {
-            "shape": "{vars.r}", "iconSize": 18, "iconTint": "{vars.mutedFg}", "foreground": "{vars.mutedFg}",
-            "hoverBackground": "{vars.wash}", "focusBackground": "{vars.wash}", "pressedBackground": "{vars.wash}",
+            "shape": "{vars.r}", "iconSize": 20, "labelStyle": { "fontSize": 14, "lineHeight": 20, "fontWeight": 500 }, "iconTint": "{vars.mutedFg}", "foreground": "{vars.mutedFg}",
+            "hoverBackground": "{vars.wash}", "focusBackground": "{vars.primarySoft}", "pressedBackground": "{vars.primarySoft}",
             "selectedBackground": "{vars.primarySoft}", "selectedIndicatorColor": "{vars.primary}", "selectedIndicatorBrush": "{vars.primary}", "selectedIndicatorWidth": 3
           },
           "states": {
             "hovered":  { "background": "{vars.wash}", "iconTint": "{vars.fg}", "foreground": "{vars.fg}" },
-            "pressed":  { "background": "{vars.wash}", "iconTint": "{vars.fg}", "foreground": "{vars.fg}" },
-            "focused":  { "background": "{vars.wash}", "iconTint": "{vars.fg}", "foreground": "{vars.fg}" },
+            "pressed":  { "background": "{vars.primarySoft}", "iconTint": "{vars.fg}", "foreground": "{vars.fg}" },
+            "focused":  { "background": "{vars.primarySoft}", "iconTint": "{vars.primary}", "foreground": "{vars.fg}" },
             "selected": { "background": "{vars.primarySoft}", "iconTint": "{vars.primary}", "foreground": "{vars.fg}", "labelStyle": { "fontWeight": 700 } }
           }
         }
@@ -326,7 +326,7 @@ internal const val NOVA_OVERRIDES_JSON = """
     "trackList": {
       "variants": {
         "row": {
-          "base": { "artworkShape": "{vars.rSm}" },
+          "base": { "artworkShape": "{vars.rSm}", "leadingSpacing": 12, "titleStyle": { "fontSize": 15, "lineHeight": 21, "fontWeight": 500 } },
           "states": { "selected": { "selectedBackground": "{vars.primarySoft}", "titleStyle": { "fontWeight": 700 } } }
         }
       }
@@ -342,9 +342,11 @@ internal const val NOVA_OVERRIDES_JSON = """
       "variants": { "header": { "base": { "titleStyle": { "fontSize": 20, "fontWeight": 700 } } } }
     },
 
-    "emptyState": { "base": { "iconBoxShape": "{vars.rLg}", "iconBoxBackground": "{vars.primarySoft}", "iconBoxBorderColor": "{vars.none}", "iconTint": "{vars.primary}" } },
+    "errorDisplay": { "base": { "spacing": 16, "iconSize": 44, "titleStyle": { "fontSize": 20, "lineHeight": 26, "fontWeight": 700 } } },
 
-    "loginRequired": { "base": { "badgeShape": "{vars.rLg}", "badgeBackground": "{vars.primarySoft}", "iconTint": "{vars.primary}" } },
+    "emptyState": { "base": { "maxWidth": 400, "titleStyle": { "fontSize": 18, "lineHeight": 24, "fontWeight": 600 }, "descriptionStyle": { "fontSize": 14, "lineHeight": 20 }, "iconBoxShape": "{vars.rLg}", "iconBoxBackground": "{vars.primarySoft}", "iconBoxBorderColor": "{vars.none}", "iconTint": "{vars.primary}" } },
+
+    "loginRequired": { "base": { "badgeSize": 64, "iconSize": 30, "spacing": 12, "titleStyle": { "fontSize": 20, "lineHeight": 26 }, "badgeShape": "{vars.rLg}", "badgeBackground": "{vars.primarySoft}", "iconTint": "{vars.primary}" } },
 
     "lyricsLine": {
       "variants": {

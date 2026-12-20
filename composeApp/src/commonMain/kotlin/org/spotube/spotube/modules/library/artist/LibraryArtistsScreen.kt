@@ -14,7 +14,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.composeunstyled.Text
+import org.spotube.spotube.core.ui.component.cards.MediaEmptyState
+import org.spotube.spotube.resources.iconsax.Iconsax
+import org.spotube.spotube.resources.iconsax.User
 import org.spotube.spotube.core.ui.component.ArtistCard
 import org.spotube.spotube.core.ui.component.ErrorDisplay
 import org.spotube.spotube.core.ui.component.LocalArtistCard
@@ -52,19 +54,16 @@ fun LibraryArtistsScreen(
                     )
                 }
                 if (data != null && data.items.isEmpty() && current !is LibraryArtistsState.Data.LoadingMore) {
-                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        Text(
-                            if (data.query.isNotBlank()) stringResource(
-                                Res.string.library_artists_no_results,
-                                data.query
-                            )
-                            else stringResource(
-                                if (data.sourceFilter == LibrarySourceFilter.Local)
-                                    Res.string.library_artists_empty_local
-                                else Res.string.library_artists_empty
-                            )
+                    MediaEmptyState(
+                        icon = Iconsax.User,
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
+                        title = if (data.query.isNotBlank()) {
+                            stringResource(Res.string.library_artists_no_results, data.query)
+                        } else stringResource(
+                            if (data.sourceFilter == LibrarySourceFilter.Local) Res.string.library_artists_empty_local
+                            else Res.string.library_artists_empty
                         )
-                    }
+                    )
                 } else LibraryMediaCollection<LibraryArtistEntry>(
                     items = data?.items.orEmpty(), itemKey = { it.id }, viewMode = viewMode,
                     loading = current is LibraryArtistsState.Loading,

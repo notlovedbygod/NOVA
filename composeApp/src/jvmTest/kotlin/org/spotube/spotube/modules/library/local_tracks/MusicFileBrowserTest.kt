@@ -157,7 +157,7 @@ class MusicFileBrowserTest {
         val music = index.listings.getValue(root).folders.single().second
         val release = index.listings.getValue(music).folders.single().second
         val track = index.listings.getValue(release).tracks.single()
-        assertEquals(rawPath, track.path)
+        assertEquals(java.io.File(rawPath).path, track.path)
         assertEquals(uri, track.playbackPath)
     }
 }

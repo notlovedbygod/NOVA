@@ -178,6 +178,6 @@ class ThemePackageRepository(private val dataDir: String, private val cacheDir: 
 
     private companion object {
         const val ZIP_NAME = "theme.zip"
-        val THEME_DIR = Regex("[A-Za-z0-9._-]{1,48}")
+        val THEME_DIR = Regex("[A-Za-z0-9._-]{0,47}[A-Za-z0-9_-]")
     }
 }

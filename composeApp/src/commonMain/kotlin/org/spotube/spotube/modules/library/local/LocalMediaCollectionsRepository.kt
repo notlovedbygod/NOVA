@@ -42,6 +42,21 @@ internal fun List<LocalMediaTrack>.indexByReferencePath(): Map<String, LocalMedi
     }
 }
 
+/** Different saved URIs can resolve to one file. Keep the clicked row's position after skipping missing files. */
+internal fun LocalPlaylist.resolvePlayback(
+    tracksByPath: Map<String, LocalMediaTrack>,
+    startPath: String? = null
+): Pair<List<LocalMediaTrack>, Int> {
+    val tracks = mutableListOf<LocalMediaTrack>()
+    var index = if (startPath == null) 0 else -1
+    for (path in trackPaths) {
+        val track = tracksByPath[path] ?: continue
+        if (path == startPath) index = tracks.size
+        tracks.add(track)
+    }
+    return tracks to index
+}
+
 /**
  * Turns the raw local media index (folders of [LocalMediaTrack]s) into the derived collections
  * the library shows: a flat track list, synthetic albums and synthetic artists. The grouping is

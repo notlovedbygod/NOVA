@@ -1,9 +1,13 @@
-# NOVA 1.2.2
+# NOVA 1.2.3
 
 <!-- nova-summary
-en: Sleep timer presets, listening stats, backup, Wi-Fi-only updates, shortcut list, Glass settings and player on PC
-ru: Пресеты таймера сна, статистика, резервная копия, обновления по Wi‑Fi, список горячих клавиш, Glass‑настройки и плеер на ПК
+en: Queue and search fixes, more reliable local playlists, and better desktop layouts
+ru: Исправления очереди и поиска, локальных плейлистов и интерфейса на ПК
 -->
+
+* Fixed queue selection, local playlist handling, and favorites in search.
+* Improved desktop empty and sign-in screens in small windows and cleaned up the idle player.
+* Includes the 1.2.2 changes below, which were not previously published.
 
 <details>
 <summary><b>NOVA 1.2.2</b></summary>

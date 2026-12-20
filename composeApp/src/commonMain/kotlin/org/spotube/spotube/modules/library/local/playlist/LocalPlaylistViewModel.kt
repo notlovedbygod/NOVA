@@ -38,6 +38,7 @@ import org.spotube.spotube.core.i18n.getString
 import org.spotube.spotube.core.navigation.NavigationCommands
 import org.spotube.spotube.modules.library.local.LocalMediaCollectionsRepository
 import org.spotube.spotube.modules.library.local.indexByReferencePath
+import org.spotube.spotube.modules.library.local.resolvePlayback
 import org.spotube.spotube.modules.library.local.LocalCollectionTrack
 import org.spotube.spotube.modules.library.local.LocalPlaylist
 import org.spotube.spotube.modules.library.local.LocalPlaylistRepository
@@ -185,7 +186,7 @@ class LocalPlaylistViewModel(
     /** The playlist's tracks in user order, resolved from the current index snapshot. */
     private fun resolveTracks(playlist: LocalPlaylist): List<LocalMediaTrack> {
         val tracksByPath = collectionsRepository.tracks.value.indexByReferencePath()
-        return playlist.trackPaths.mapNotNull { tracksByPath[it] }
+        return playlist.resolvePlayback(tracksByPath).first
     }
 
     private fun LocalMediaTrack.toQueueEntry() = QueueEntry.LocalTrack(
@@ -224,8 +225,8 @@ class LocalPlaylistViewModel(
 
     fun playFrom(trackPath: String) {
         val state = uiState.value as? LocalPlaylistUiState.Loaded ?: return
-        val tracks = resolveTracks(state.playlist)
-        val index = tracks.indexOfFirst { trackPath in it.referencePaths }
+        val (tracks, index) = state.playlist.resolvePlayback(
+            collectionsRepository.tracks.value.indexByReferencePath(), trackPath)
         if (index >= 0) playTracks(tracks, index)
     }
 

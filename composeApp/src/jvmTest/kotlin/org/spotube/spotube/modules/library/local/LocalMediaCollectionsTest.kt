@@ -115,6 +115,17 @@ class LocalMediaCollectionsTest {
     }
 
     @Test
+    fun playbackStartsAtTheSelectedAliasAfterSkippingMissingTracks() {
+        val song = track("media").copy(aliases = setOf("picked"))
+        val lookup = listOf(song, track("other")).indexByReferencePath()
+        val playlist = LocalPlaylist("local:1", "Saved", trackPaths = listOf("media", "missing", "other", "picked"))
+        val (tracks, index) = playlist.resolvePlayback(lookup, "picked")
+        assertEquals(listOf("media", "other", "media"), tracks.map { it.path })
+        assertEquals(2, index)
+        assertEquals(-1, playlist.resolvePlayback(lookup, "missing").second)
+    }
+
+    @Test
     fun mediaStoreAndDocumentUrisResolveToOneTrackWithoutLosingPlaylistReferences() {
         val media = track("content://media/external/audio/media/9", artists = listOf("Artist"), album = "Album")
             .copy(browserPath = "/storage/emulated/0/Music/song.m4a")
