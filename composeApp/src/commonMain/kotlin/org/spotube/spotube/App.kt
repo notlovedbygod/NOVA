@@ -71,7 +71,6 @@ import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxCd
 import org.spotube.spotube.resources.iconsax.IconsaxDirectboxReceive
 import org.spotube.spotube.resources.iconsax.IconsaxHome
-import org.spotube.spotube.resources.iconsax.IconsaxMirrorScreenRegular
 import org.spotube.spotube.resources.iconsax.IconsaxMusicDashboard
 import org.spotube.spotube.resources.iconsax.IconsaxMusicLibrary
 import org.spotube.spotube.resources.iconsax.IconsaxSearch
@@ -93,7 +92,6 @@ import spotube.composeapp.generated.resources.library_tab_downloads
 import spotube.composeapp.generated.resources.library_tab_local_tracks
 import spotube.composeapp.generated.resources.library_tab_playlists
 import spotube.composeapp.generated.resources.library_toolbar_compact_title
-import spotube.composeapp.generated.resources.nav_devices
 import spotube.composeapp.generated.resources.nav_group_connect
 import spotube.composeapp.generated.resources.nav_group_on_device
 import spotube.composeapp.generated.resources.nav_home
@@ -151,7 +149,6 @@ val sidebarTabs = tabs + listOf(
     NavigationItem.Group(
         Res.string.nav_group_connect,
         items = listOf(
-            NavigationItem.Tab(Res.string.nav_devices, Iconsax.IconsaxMirrorScreenRegular, Routes.Devices),
             NavigationItem.Tab(Res.string.jam_screen_title, Iconsax.IconsaxSoundTwotone, Routes.Jam)
         )
     )

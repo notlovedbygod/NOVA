@@ -44,7 +44,6 @@ import com.composeunstyled.Text
 import compose.icons.FeatherIcons
 import compose.icons.feathericons.ChevronRight
 import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.spotube.spotube.core.ui.theming.AppIcon
 import org.spotube.millennium.theme.MillenniumTheme
@@ -52,24 +51,18 @@ import org.spotube.spotube.core.ui.theming.AppTheme
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.connect_jam_hosting
 import spotube.composeapp.generated.resources.connect_jam_joined
-import spotube.composeapp.generated.resources.devices_remote_playing_on
-import spotube.composeapp.generated.resources.devices_status_connected
 
 /**
- * Slim "something is live" strip under the Home header: one row while remote-controlling a device,
- * one while in a Group Jam. Renders nothing when neither is active.
+ * Compact Home shows this strip only during an active Group Jam.
  */
 @Composable
 fun ConnectStatusBanner(
-    onOpenRemote: () -> Unit,
     onOpenJam: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ConnectStatusViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val remote = state.remote
-    val jam = state.jam
-    if (remote == null && jam == null) return
+    val jam = state.jam ?: return
 
     val root = AppComponents.slot(ScreensSlots.ConnectBannerRoot)[AppState.Default]
     Column(
@@ -78,8 +71,7 @@ fun ConnectStatusBanner(
             .padding(root.padding),
         verticalArrangement = Arrangement.spacedBy(root.spacing)
     ) {
-        if (remote != null) StatusRow(remoteStatusLabel(remote), onOpenRemote)
-        if (jam != null) StatusRow(jamStatusLabel(jam), onOpenJam)
+        StatusRow(jamStatusLabel(jam), onOpenJam)
     }
 }
 
@@ -112,11 +104,6 @@ private fun StatusRow(label: String, onClick: () -> Unit) {
         )
     }
 }
-
-@Composable
-internal fun remoteStatusLabel(status: RemoteConnectStatus): String =
-    status.deviceName?.let { stringResource(Res.string.devices_remote_playing_on, it) }
-        ?: stringResource(Res.string.devices_status_connected)
 
 @Composable
 internal fun jamStatusLabel(status: JamConnectStatus): String = pluralStringResource(

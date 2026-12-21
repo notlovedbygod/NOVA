@@ -31,11 +31,20 @@ class SupportedLanguagesSerializerTest {
 
     @Test
     fun removedLanguageFallsBackToSystemWithoutLosingSettings() {
-        val stored = json.encodeToString(UserSettings(autoCheckForUpdates = false))
+        val stored = json.encodeToString(UserSettings(updateOnWifiOnly = false))
             .replace("\"appLanguage\":\"SYSTEM\"", "\"appLanguage\":\"DE\"")
         assertTrue("\"appLanguage\":\"DE\"" in stored)
         val settings = json.decodeFromString<UserSettings>(stored)
         assertEquals(SupportedLanguages.SYSTEM, settings.language)
-        assertEquals(false, settings.autoCheckForUpdates)
+        assertEquals(false, settings.updateOnWifiOnly)
+    }
+
+    @Test
+    fun legacyOptOutDoesNotDisableAutomaticUpdates() {
+        val settings = json.decodeFromString<UserSettings>(
+            """{"autoCheckForUpdates":false,"autoDownloadUpdates":false}"""
+        )
+        assertTrue(settings.autoCheckForUpdates)
+        assertTrue(settings.autoDownloadUpdates)
     }
 }

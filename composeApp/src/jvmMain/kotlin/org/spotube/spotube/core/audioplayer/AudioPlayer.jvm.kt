@@ -67,11 +67,12 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
     private val originalPlaylist = mutableListOf<MediaItem>()
     private val currentPlaylist = mutableListOf<MediaItem>()
 
-    private var currentIndex = -1
+    @Volatile private var currentIndex = -1
+    private val transitions = VlcTransitions()
     private var pendingNextIndex: Int? = null
     private var shuffleEnabled = false
     private var disposed = false
-    private var hasStartedPlayback = false
+    @Volatile private var hasStartedPlayback = false
     private var positionPollingJob: Job? = null
 
     private val _playerState = MutableStateFlow(PlayerState.IDLE)
@@ -131,6 +132,7 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
             }
 
             override fun playing(mediaPlayer: MediaPlayer) {
+                transitions.playing()
                 hasStartedPlayback = true
                 _playerState.tryEmit(PlayerState.PLAYING)
                 // each track can start on a new audio output, which does not inherit the volume set before it
@@ -147,6 +149,7 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
             }
 
             override fun finished(mediaPlayer: MediaPlayer) {
+                transitions.finished(currentIndex)?.let { recoverMissedTransition(it) }
                 _playerState.tryEmit(PlayerState.COMPLETED)
                 _completion.tryEmit(Unit)
             }
@@ -207,7 +210,7 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
                         }.getOrNull()
 
                         if (currentMrl != null) {
-                            currentPlaylist.indexOfFirst { it.toMrl() == currentMrl }
+                            indexForVlcMrl(currentPlaylist, currentMrl)
                         } else {
                             -1
                         }
@@ -255,7 +258,10 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
             if (currentIndex !in currentPlaylist.indices) {
                 currentIndex = 0
             }
-            if (hasStartedPlayback) {
+            val state = mediaPlayer.status().state()
+            if (state == State.PLAYING) return
+            transitions.request(true)
+            if (hasStartedPlayback && state !in terminalVlcStates) {
                 mediaListPlayer.controls().setPause(false)
             } else {
                 mediaListPlayer.controls().play(currentIndex)
@@ -266,13 +272,15 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
     actual override suspend fun pause() {
         lock.withLock {
             if (disposed) return
-            mediaListPlayer.controls().pause()
+            transitions.request(false)
+            mediaListPlayer.controls().setPause(true)
         }
     }
 
     actual override suspend fun stop() {
         lock.withLock {
             if (disposed) return
+            transitions.request(false)
             mediaListPlayer.controls().stop()
             hasStartedPlayback = false
             _position.tryEmit(Duration.ZERO)
@@ -354,6 +362,8 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
         lock.withLock {
             if (disposed) return
 
+            transitions.request(autoPlay && playlist.isNotEmpty())
+            pendingNextIndex = null
             originalPlaylist.clear()
             originalPlaylist.addAll(playlist)
             currentPlaylist.clear()
@@ -430,12 +440,14 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
 
             if (removalIndices.isEmpty()) return
 
+            transitions.invalidatePending()
             removalIndices.asReversed().forEach { index ->
                 mediaList.media().remove(index)
                 currentPlaylist.removeAt(index)
             }
 
             if (currentPlaylist.isEmpty()) {
+                transitions.request(false)
                 currentIndex = -1
                 _currentMediaItem.tryEmit(null)
                 mediaListPlayer.controls().stop()
@@ -480,6 +492,7 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
             logger.d { "skipToNext: currentIndex=$currentIndex, targetIndex=$nextIndex" }
             currentIndex = nextIndex
             _currentMediaItem.value = currentPlaylist[nextIndex]
+            transitions.request(true)
             pendingNextIndex = nextIndex
             mediaListPlayer.controls().play(nextIndex)
         }
@@ -492,6 +505,7 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
             logger.d { "skipToPrevious: currentIndex=$currentIndex, targetIndex=$prevIndex" }
             currentIndex = prevIndex
             _currentMediaItem.value = currentPlaylist[prevIndex]
+            transitions.request(true)
             pendingNextIndex = prevIndex
             mediaListPlayer.controls().play(prevIndex)
         }
@@ -502,6 +516,7 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
             if (disposed || index !in currentPlaylist.indices) return
             currentIndex = index
             _currentMediaItem.tryEmit(currentPlaylist[index])
+            transitions.request(true)
             pendingNextIndex = index
             mediaListPlayer.controls().play(index)
         }
@@ -560,6 +575,7 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
     }
 
     private fun rebuildVlcMediaListLocked() {
+        transitions.invalidatePending()
         val oldList = mediaList
         mediaList = mediaPlayerFactory.media().newMediaList()
         currentPlaylist.forEach { mediaItem ->
@@ -567,6 +583,34 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
         }
         mediaListPlayer.list().setMediaList(mediaList.newMediaListRef())
         oldList.release()
+    }
+
+    // VLC normally advances its own list. Only intervene if the old item ended and VLC stayed
+    // stopped. A user command or a successful transition invalidates the ticket during the grace period.
+    private fun recoverMissedTransition(ticket: VlcTransitions.Ticket) {
+        scope.launch {
+            delay(1500.milliseconds)
+            repeat(31) { attempt ->
+                if (attempt > 0) delay(500.milliseconds)
+                lock.withLock {
+                    if (disposed || !transitions.isPending(ticket)) return@launch
+                    val state = mediaPlayer.status().state()
+                    if (state == State.OPENING || state == State.BUFFERING) {
+                        // Do not restart a slow stream. Watch briefly for a later terminal error.
+                        if (attempt == 30) transitions.expire(ticket)
+                        return@withLock
+                    }
+                    val target = transitions.recover(ticket, currentIndex, currentPlaylist.size,
+                        _loopState.value, state) ?: return@launch
+                    logger.w { "VLC stopped between items, retrying queue index $target once" }
+                    currentIndex = target
+                    pendingNextIndex = target
+                    _currentMediaItem.value = currentPlaylist[target]
+                    mediaListPlayer.controls().play(target)
+                    return@launch
+                }
+            }
+        }
     }
 
     private fun startPositionPolling() {
@@ -621,4 +665,64 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
             logger.d { "VLC volume not applied yet (no audio output)" }
         }
     }
+}
+
+private val terminalVlcStates = setOf(State.STOPPED, State.ENDED, State.ERROR, State.NOTHING_SPECIAL)
+
+/** Called from both the VLC event thread and player controls. Never call VLC while holding this monitor. */
+internal class VlcTransitions {
+    class Ticket(val from: Int)
+
+    private var requested = false
+    private var started = false
+    private var pending: Ticket? = null
+
+    @Synchronized fun request(play: Boolean) {
+        requested = play
+        started = false
+        pending = null
+    }
+
+    @Synchronized fun invalidatePending() {
+        pending = null
+    }
+
+    @Synchronized fun playing() {
+        started = requested
+        pending = null
+    }
+
+    @Synchronized fun finished(index: Int): Ticket? {
+        if (!started || index < 0) return null
+        started = false
+        return Ticket(index).also { pending = it }
+    }
+
+    @Synchronized fun isPending(ticket: Ticket): Boolean = pending === ticket
+
+    @Synchronized fun expire(ticket: Ticket) {
+        if (pending === ticket) pending = null
+    }
+
+    @Synchronized fun recover(ticket: Ticket, current: Int, size: Int, loop: LoopState, state: State): Int? {
+        if (pending !== ticket || state == State.OPENING || state == State.BUFFERING) return null
+        pending = null
+        if (state !in terminalVlcStates || ticket.from !in 0 until size) return null
+        val target = when {
+            loop == LoopState.ONE -> ticket.from
+            ticket.from + 1 < size -> ticket.from + 1
+            loop == LoopState.ALL -> 0
+            else -> return null
+        }
+        // nextItem can arrive before a failed open, so either index is legitimate.
+        return target.takeIf { current == ticket.from || current == target }
+    }
+}
+
+/** libVLC reports a file URI even when a local item was loaded using an absolute path. */
+internal fun indexForVlcMrl(playlist: List<MediaItem>, mrl: String): Int {
+    val path = if (mrl.startsWith("file:", ignoreCase = true)) {
+        runCatching { java.io.File(java.net.URI(mrl)).absolutePath }.getOrNull()
+    } else null
+    return playlist.indexOfFirst { it.url == mrl || it.url == path }
 }

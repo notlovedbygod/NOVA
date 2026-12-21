@@ -30,6 +30,7 @@ interface AudioPlayerQueue {
 		autoPlay: Boolean = true,
 		startPosition: Int = 0,
 		collectionEntry: QueueCollectionEntry? = null)
+	suspend fun loadWave(entries: List<QueueEntry>) = load(entries)
 	suspend fun addToQueue(entry: QueueEntry)
 	suspend fun addAllToQueue(entries: List<QueueEntry>, collectionEntry: QueueCollectionEntry? = null)
 	suspend fun addAllAfterCurrent(entries: List<QueueEntry>)

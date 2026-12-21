@@ -28,6 +28,10 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.draw.paint
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -220,7 +224,15 @@ val LocalAppBackground = staticCompositionLocalOf<Brush?> { null }
 @Composable
 fun Modifier.appBackground(): Modifier {
     val brush = LocalAppBackground.current
-    return if (brush != null) background(brush) else background(MillenniumTheme.colors.background)
+    val base = if (brush != null) background(brush) else background(MillenniumTheme.colors.background)
+    val wallpaper = LocalDesktopWallpaper.current ?: return base
+    val image = wallpaper.state.collectAsState().value.image ?: return base
+    return base.paint(
+        painter = remember(image) { BitmapPainter(image) },
+        sizeToIntrinsics = false,
+        contentScale = ContentScale.Crop,
+        alpha = 0.22f
+    )
 }
 /** The theme's `tokens.app.panel` / `tokens.app.bevel` fills, or null to derive them from the palette. */
 @Immutable

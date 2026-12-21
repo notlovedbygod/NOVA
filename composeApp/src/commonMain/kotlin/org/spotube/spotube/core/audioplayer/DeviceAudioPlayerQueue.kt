@@ -58,6 +58,10 @@ class DeviceAudioPlayerQueue(
     private val currentCollectionEntryState = MutableStateFlow<QueueCollectionEntry?>(null)
     private val collectionHistoryState = MutableStateFlow<List<QueueCollectionEntry>>(emptyList())
 
+    // A new queue invalidates any in-flight recommendations, including a previous wave.
+    private class Session(val wave: Boolean)
+    private val session = MutableStateFlow(Session(false))
+
     private var isRestoringPersistedState = true
 
     // Eagerly: callers read `.value` (the stream proxy looks up the track it's asked to play,
@@ -120,18 +124,28 @@ class DeviceAudioPlayerQueue(
                 if (currentIndex < 0) return@collect
 
                 val tracksAfterCurrent = playlist.size - currentIndex - 1
-                if (tracksAfterCurrent <= 0) {
+                if (tracksAfterCurrent <= 0 || (session.value.wave && tracksAfterCurrent == 1)) {
                     handleQueueCompletion()
                 }
             }
         }
     }
 
+    override suspend fun loadWave(entries: List<QueueEntry>) =
+        loadQueue(entries, true, 0, null, wave = true)
+
     override suspend fun load(
         entries: List<QueueEntry>,
         autoPlay: Boolean,
         startPosition: Int,
-        collectionEntry: QueueCollectionEntry?) {
+        collectionEntry: QueueCollectionEntry?) =
+        loadQueue(entries, autoPlay, startPosition, collectionEntry, wave = false)
+
+    private suspend fun loadQueue(
+        entries: List<QueueEntry>,
+        autoPlay: Boolean,
+        startPosition: Int,
+        collectionEntry: QueueCollectionEntry?, wave: Boolean) {
         logger.i { "Loading queue with ${entries.size} entries, autoPlay=$autoPlay, startPosition=$startPosition" }
         val (resolved, normalizedStartPosition) = resolveMediaItems(entries, startPosition)
         val mediaItems = resolved.map { it.first }
@@ -139,6 +153,7 @@ class DeviceAudioPlayerQueue(
             logger.w { "load: no valid media items after filtering blanks" }
         }
         logger.d { "Normalized start position: $startPosition -> $normalizedStartPosition" }
+        session.value = Session(wave)
         entryByMediaUrl.value = entriesByUrl(resolved)
         updateCollectionContext(collectionEntry)
         audioPlayer.load(mediaItems, autoPlay, normalizedStartPosition)
@@ -286,6 +301,7 @@ class DeviceAudioPlayerQueue(
     }
 
     override suspend fun clear() {
+        session.value = Session(false)
         logger.i { "Clearing queue and collection history" }
         entryByMediaUrl.value = emptyMap()
         currentCollectionEntryState.value = null
@@ -326,9 +342,10 @@ class DeviceAudioPlayerQueue(
         if (isFetchingRecommendations || endlessPlaybackSuppressed) return
 
         val settings = settingsProvider.settingsState.value ?: return
-        if (!settings.enableEndlessPlayback) return
+        val active = session.value
+        if (!active.wave && !settings.enableEndlessPlayback) return
 
-        val queue = queueFlow.value
+        val queue = getQueue()
         val streamingTracks = queue.filterIsInstance<QueueEntry.StreamingTrack>()
         if (streamingTracks.isEmpty()) return
 
@@ -365,7 +382,9 @@ class DeviceAudioPlayerQueue(
             val blacklistedTrackIds = blacklistRepository.blacklistedTracks.first().map { it.id }.toSet()
             val blacklistedArtistIds = blacklistRepository.blacklistedArtists.first().map { it.id }.toSet()
 
+            val existing = if (active.wave) streamingTracks.mapTo(mutableSetOf()) { it.track.id } else null
             val filteredRecommendations = recommendations.filter { track ->
+                if (existing != null && !existing.add(track.id)) return@filter false
                 val trackBlacklisted = track.id in blacklistedTrackIds
                 val artistBlacklisted = track.artists.any { it.id in blacklistedArtistIds }
                 !trackBlacklisted && !artistBlacklisted
@@ -382,7 +401,7 @@ class DeviceAudioPlayerQueue(
             }
 
             logger.i { "Endless playback: adding ${newEntries.size} recommended tracks to queue" }
-            addAllToQueue(newEntries)
+            if (active === session.value && !endlessPlaybackSuppressed) addAllToQueue(newEntries)
         } catch (e: Exception) {
             logger.e(e) { "Endless playback: failed to fetch recommendations" }
         } finally {

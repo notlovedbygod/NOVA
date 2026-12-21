@@ -28,7 +28,6 @@ import org.spotube.spotube.modules.settings.SettingsViewModel
 import org.spotube.spotube.modules.settings.UserSettings
 import org.spotube.spotube.modules.settings.components.SwitchSettingCard
 import org.spotube.spotube.resources.iconsax.Iconsax
-import org.spotube.spotube.resources.iconsax.IconsaxRefreshArrow2
 import org.jetbrains.compose.resources.stringResource
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.settings_about_check_available
@@ -40,10 +39,6 @@ import spotube.composeapp.generated.resources.settings_about_check_up_to_date
 import spotube.composeapp.generated.resources.settings_about_version_subtitle
 import spotube.composeapp.generated.resources.settings_about_version_title
 import spotube.composeapp.generated.resources.settings_section_updates
-import spotube.composeapp.generated.resources.settings_updates_auto_check_subtitle
-import spotube.composeapp.generated.resources.settings_updates_auto_check_title
-import spotube.composeapp.generated.resources.settings_auto_download_updates_subtitle
-import spotube.composeapp.generated.resources.settings_auto_download_updates_title
 import spotube.composeapp.generated.resources.settings_update_wifi_only_subtitle
 import spotube.composeapp.generated.resources.settings_update_wifi_only_title
 import org.spotube.spotube.modules.update.AppUpdatePlatform
@@ -83,37 +78,7 @@ internal fun LazyListScope.updatesSection(
                     SettingsItemIcon(Iconsax.IconsaxRefreshRight, stringResource(Res.string.settings_about_check_title))
                 },
                 onClick = settingsViewModel::checkForAppUpdates)
-        }, {
-            SwitchSettingCard(
-                title = stringResource(Res.string.settings_updates_auto_check_title),
-                subtitle = stringResource(Res.string.settings_updates_auto_check_subtitle),
-                icon = {
-                    SettingsItemIcon(
-                        Iconsax.IconsaxRefreshArrow2,
-                        stringResource(Res.string.settings_updates_auto_check_title)
-                    )
-                },
-                checked = settings.autoCheckForUpdates,
-                onCheckedChange = { enabled ->
-                    settingsViewModel.updateSettings {
-                        copy(autoCheckForUpdates = enabled)
-                    }
-                }
-            )
-        }, if (AppUpdatePlatform.assetName == null) null else ({
-            SwitchSettingCard(
-                title = stringResource(Res.string.settings_auto_download_updates_title),
-                subtitle = stringResource(Res.string.settings_auto_download_updates_subtitle),
-                icon = {
-                    SettingsItemIcon(
-                        Iconsax.IconsaxImportArrow2,
-                        stringResource(Res.string.settings_auto_download_updates_title))
-                },
-                checked = settings.autoDownloadUpdates,
-                onCheckedChange = { enabled ->
-                    settingsViewModel.updateSettings { copy(autoDownloadUpdates = enabled) }
-                })
-        }), if (!AppUpdatePlatform.detectsMeteredNetwork || !settings.autoDownloadUpdates) null else ({
+        }, if (!AppUpdatePlatform.detectsMeteredNetwork) null else ({
             SwitchSettingCard(
                 title = stringResource(Res.string.settings_update_wifi_only_title),
                 subtitle = stringResource(Res.string.settings_update_wifi_only_subtitle),

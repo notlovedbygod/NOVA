@@ -70,7 +70,6 @@ data class UserSettings(
     val showHomeCarousel: Boolean = true,
     val showHomeGenres: Boolean = true,
     /** Phone Home header: optional shortcuts next to the always-shown Support button (off by default). */
-    val showHomeDevicesButton: Boolean = false,
     val showHomeJamButton: Boolean = false,
     val playerBackground: PlayerBackground = PlayerBackground.Plain,
 
@@ -120,9 +119,6 @@ data class UserSettings(
     val discordRichPresence: Boolean = true,
 
     // Updates
-    val autoCheckForUpdates: Boolean = true,
-    /** Download a found app update in the background and offer Install / Restart (Android, Windows). */
-    val autoDownloadUpdates: Boolean = true,
     /** Android: automatic update downloads wait for an unmetered connection (Wi-Fi). */
     val updateOnWifiOnly: Boolean = true,
     val ignoredAppUpdateVersion: String? = null,
@@ -132,7 +128,11 @@ data class UserSettings(
 
     // Support
     val supportRemindersEnabled: Boolean = true,
-    val lastSupportReminderEpochMs: Long = 0L)
+    val lastSupportReminderEpochMs: Long = 0L) {
+    // Former opt-outs are ignored when decoding older settings and backups.
+    val autoCheckForUpdates: Boolean get() = true
+    val autoDownloadUpdates: Boolean get() = true
+}
 
 /** Resolves the selected download location, while preserving older custom-folder settings. */
 fun UserSettings.downloadFolderPath(paths: Paths): String =

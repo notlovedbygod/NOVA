@@ -36,6 +36,13 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import io.github.vinceglb.filekit.dialogs.FileKitType
+import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
+import org.spotube.spotube.core.ui.theming.LocalDesktopWallpaper
+import org.spotube.millennium.composables.MillenniumIconButton
+import org.spotube.millennium.composables.MillenniumIconButtonStyle
+import compose.icons.feathericons.RotateCcw
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -118,6 +125,7 @@ internal fun LazyListScope.appearanceSection(
         { ThemeModeCard(settings, settingsViewModel) },
         { HomeSectionsSettingRow() },
         { PlayerBackgroundSettingRow(settings, settingsViewModel) }))
+    item { DesktopWallpaperRow() }
     item { ThemesPanel() }
 }
 
@@ -182,4 +190,36 @@ internal fun Theme.displayLabel(): String {
         Theme.DARK -> stringResource(Res.string.settings_theme_dark)
         Theme.SYSTEM -> stringResource(Res.string.settings_theme_system)
     }
+}
+
+@Composable
+internal fun DesktopWallpaperRow() {
+    val wallpaper = LocalDesktopWallpaper.current ?: return
+    val state by wallpaper.state.collectAsState()
+    val picker = rememberFilePickerLauncher(type = FileKitType.Image) { file ->
+        file?.let(wallpaper::choose)
+    }
+    val title = stringResource(Res.string.settings_wallpaper_title)
+    SettingCardItem(
+        enabled = !state.busy,
+        title = title,
+        subtitle = stringResource(when {
+            state.failed -> Res.string.settings_wallpaper_failed
+            state.image != null -> Res.string.settings_wallpaper_change
+            else -> Res.string.settings_wallpaper_pick
+        }),
+        icon = { SettingsItemIcon(Iconsax.IconsaxColorSwatch, title) },
+        trailingContent = {
+            if (state.image != null || state.failed) {
+                MillenniumIconButton(
+                    enabled = !state.busy,
+                    onClick = wallpaper::reset,
+                    style = MillenniumIconButtonStyle.Quiet
+                ) {
+                    AppIcon(FeatherIcons.RotateCcw, stringResource(Res.string.settings_wallpaper_reset))
+                }
+            } else AppIcon(FeatherIcons.ChevronRight, null)
+        },
+        onClick = { picker.launch() }
+    )
 }

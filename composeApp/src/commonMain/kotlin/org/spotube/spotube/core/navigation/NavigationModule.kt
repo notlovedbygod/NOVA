@@ -132,9 +132,7 @@ sealed interface Routes : NavKey {
 val navigationModule = module {
     singleOf(::NavigationCommands)
     navigation<Routes.Home> {
-        MetadataPluginGuard {
-            HomeScreen(viewModel = koinViewModel())
-        }
+        HomeScreen(viewModel = koinViewModel())
     }
     navigation<Routes.Search> {
         MetadataPluginGuard {

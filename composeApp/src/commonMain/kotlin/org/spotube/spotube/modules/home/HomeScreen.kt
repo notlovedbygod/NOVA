@@ -29,6 +29,9 @@ import org.spotube.millennium.composables.MillenniumIconButtonStyle
 import org.spotube.millennium.composables.MillenniumButton
 import org.spotube.millennium.composables.MillenniumButtonStyle
 import org.spotube.millennium.theme.MillenniumTheme
+import org.spotube.spotube.modules.plugin.guard.MetadataPluginGuard
+import org.spotube.spotube.modules.plugin.guard.MetadataPluginGuardState
+import org.spotube.spotube.modules.plugin.guard.MetadataPluginGuardViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -90,18 +93,20 @@ import org.spotube.spotube.resources.iconsax.IconsaxMirroringScreen
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import spotube.composeapp.generated.resources.Res
+import spotube.composeapp.generated.resources.wave_title
+import spotube.composeapp.generated.resources.wave_empty
+import spotube.composeapp.generated.resources.wave_failed
+import spotube.composeapp.generated.resources.wave_guest
 import org.koin.compose.viewmodel.koinViewModel
 import org.spotube.spotube.modules.profile.ProfileHeaderTitle
 import org.spotube.spotube.modules.profile.ProfileSheetHost
 import org.spotube.spotube.modules.profile.ProfileViewModel
 import spotube.composeapp.generated.resources.support_button_label
-import spotube.composeapp.generated.resources.devices_title
 import spotube.composeapp.generated.resources.jam_screen_title
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.Font
 import org.spotube.millennium.adaptive.WindowBreakpoints
-import org.spotube.spotube.resources.iconsax.IconsaxMirrorScreenRegular
 
 @Composable
 fun HomeScreen(viewModel: HomeScreenViewModel) {
@@ -110,7 +115,10 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
     val openSupport = LocalSupportPrompt.current
     val isSmallScreen = currentWindowWidthBreakpoint() isBelow WindowBreakpoints.Medium
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val wave by viewModel.waveState.collectAsStateWithLifecycle()
     val headerButtons by viewModel.headerButtons.collectAsStateWithLifecycle()
+    val guard = koinViewModel<MetadataPluginGuardViewModel>()
+    val availability by guard.uiState.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
 
     val selectedGenreId = when (val s = state) {
@@ -156,15 +164,6 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
             },
             actions = {
                 if (isSmallScreen) {
-                    if (headerButtons.devices) MillenniumIconButton(
-                        onClick = { navigationCommands.navigateTo(Routes.Devices) },
-                        style = MillenniumIconButtonStyle.Quiet
-                    ) {
-                        AppIcon(
-                            imageVector = Iconsax.IconsaxMirrorScreenRegular,
-                            contentDescription = stringResource(Res.string.devices_title)
-                        )
-                    }
                     if (headerButtons.jam) MillenniumIconButton(
                         onClick = { navigationCommands.navigateTo(Routes.Jam) },
                         style = MillenniumIconButtonStyle.Quiet
@@ -186,9 +185,13 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
                     }
                 }
             })
+        if (availability !is MetadataPluginGuardState.Available) {
+            WaveButton(wave, viewModel::startWave)
+            MetadataPluginGuard(showTopBar = false, viewModel = guard) {}
+            return@Column
+        }
         if (isSmallScreen) {
             ConnectStatusBanner(
-                onOpenRemote = { navigationCommands.navigateTo(Routes.RemoteControl) },
                 onOpenJam = { navigationCommands.navigateTo(Routes.Jam) }
             )
         }
@@ -201,6 +204,8 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
                 HomeContent(
                     listState = listState,
                     state = state,
+                    wave = wave,
+                    onWave = viewModel::startWave,
                     onRetry = { viewModel.refresh() },
                     onGenreSelected = { viewModel.selectGenre(it) })
             } else {
@@ -214,6 +219,8 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
                     HomeContent(
                         listState = listState,
                         state = state,
+                        wave = wave,
+                        onWave = viewModel::startWave,
                         onRetry = { viewModel.refresh() },
                         onGenreSelected = { viewModel.selectGenre(it) })
                 }
@@ -229,9 +236,32 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
 }
 
 @Composable
+private fun WaveButton(wave: WaveState, onWave: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        MillenniumButton(onClick = onWave, loading = wave == WaveState.Loading) {
+            AppIcon(Iconsax.IconsaxSoundTwotone, contentDescription = null)
+            Text(stringResource(Res.string.wave_title), modifier = Modifier.padding(start = 8.dp))
+        }
+        val message = when (wave) {
+            WaveState.Empty -> Res.string.wave_empty
+            WaveState.Failed -> Res.string.wave_failed
+            WaveState.Guest -> Res.string.wave_guest
+            else -> null
+        }
+        if (message != null) Text(stringResource(message), style = AppTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
 private fun HomeContent(
     listState: androidx.compose.foundation.lazy.LazyListState,
     state: HomeScreenState,
+    wave: WaveState,
+    onWave: () -> Unit,
     onRetry: () -> Unit,
     onGenreSelected: (String) -> Unit
 ) {
@@ -247,6 +277,7 @@ private fun HomeContent(
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(screen.sectionSpacing)
     ) {
+        item(key = "my-wave") { WaveButton(wave, onWave) }
         when (state) {
             is HomeScreenState.Loading -> {
                 item {

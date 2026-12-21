@@ -103,6 +103,24 @@ class AudioPlayerTest {
     // --- Playback ---
 
     @Test
+    fun `VLC continues to the next local file without manual play`() = runBlocking {
+        val items = realAudioItems(2)
+        player.load(items, autoPlay = true, startPosition = 0)
+        withTimeout(10.seconds) {
+            while (player.playerStateFlow.value != PlayerState.PLAYING ||
+                player.durationFlow.value <= 0.seconds) delay(50)
+        }
+        player.seekTo((player.durationFlow.value - 2.seconds).coerceAtLeast(0.seconds))
+        withTimeout(12.seconds) {
+            while (player.currentMediaItemFlow.value?.url != items[1].url ||
+                player.playerStateFlow.value != PlayerState.PLAYING) delay(50)
+        }
+        delay(1800)
+        assertEquals(items[1].url, player.currentMediaItemFlow.value?.url)
+        assertEquals(PlayerState.PLAYING, player.playerStateFlow.value)
+    }
+
+    @Test
     fun `play transitions to PLAYING`() = runBlocking {
         withTimeout(10000.milliseconds) {
             player.load(realAudioItems(1), autoPlay = false, startPosition = 0)

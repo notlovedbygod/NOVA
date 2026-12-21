@@ -17,6 +17,18 @@
 
 package org.spotube.spotube.modules.home
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import org.spotube.spotube.core.audioplayer.AudioPlayerQueue
+import org.spotube.spotube.core.audioplayer.QueueEntry
+import org.spotube.spotube.core.jam.JamRole
+import org.spotube.spotube.core.jam.JamRoomService
+import org.spotube.spotube.modules.blacklist.BlacklistRepository
+import org.spotube.spotube.modules.library.history.ListeningHistoryRepository
+import org.spotube.spotube.modules.library.local.indexByReferencePath
+import org.spotube.spotube.modules.library.local_tracks.media.LocalMediaLibraryCoordinator
+import org.spotube.spotube.modules.saved_tracks.SavedTracksRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import org.spotube.plugin_interfaces.plugin_apis.metadata.browse.MetadataBrowseGenre
@@ -85,8 +97,80 @@ class HomeScreenViewModel(
     private val repository: HomeScreenRepository,
     private val pluginManager: PluginManager,
     settingsSource: UserSettingsSource,
+    private val history: ListeningHistoryRepository,
+    private val savedTracks: SavedTracksRepository,
+    private val blacklist: BlacklistRepository,
+    private val localMedia: LocalMediaLibraryCoordinator,
+    private val queue: AudioPlayerQueue,
+    private val jam: JamRoomService,
 ) : ViewModel(), KoinComponent {
     private val logger by injectLogger<HomeScreenViewModel>()
+
+    private val wave = MutableStateFlow(WaveState.Idle)
+    val waveState = wave.asStateFlow()
+
+    fun startWave() {
+        if (wave.value == WaveState.Loading) return
+        wave.value = WaveState.Loading
+        viewModelScope.launch {
+            try {
+                if (jam.role.value == JamRole.Guest) {
+                    wave.value = WaveState.Guest
+                    return@launch
+                }
+                val plugin = pluginManager.selectedMetadataPlugin.value
+                val blockedTracks = blacklist.blacklistedTracks.first().mapTo(mutableSetOf()) { it.id }
+                val blockedArtists = blacklist.blacklistedArtists.first().mapTo(mutableSetOf()) { it.id }
+                val local = localMedia.cacheState.value.folders.flatMap { it.tracks }
+                val index = local.indexByReferencePath()
+                val recent = history.history.first().mapNotNull { play ->
+                    when (val entry = play.entry) {
+                        is QueueEntry.LocalTrack -> index[entry.url]?.let { entry.copy(url = it.path, coverBytes = it.coverBytes) }
+                        is QueueEntry.StreamingTrack -> if (plugin == null) null else entry.copy(url = "", addedBy = "")
+                    }
+                }
+                val library = local.shuffled().take(25).map {
+                    QueueEntry.LocalTrack(it.name, it.artists, it.durationMs, it.album, it.coverBytes, it.path)
+                }
+                val familiar = waveSeeds(recent, library, blockedTracks, blockedArtists)
+                val seeds = if (plugin == null) familiar else supplementWaveSeeds(familiar) {
+                    val saved = savedTracks.getSavedTracks()?.items.orEmpty().map { QueueEntry.StreamingTrack(it, "") }
+                    waveSeeds(emptyList(), saved, blockedTracks, blockedArtists)
+                }
+                if (seeds.isEmpty()) {
+                    wave.value = WaveState.Empty
+                    return@launch
+                }
+                val ids = seeds.filterIsInstance<QueueEntry.StreamingTrack>().take(5).map { it.track.id }
+                val discoveries = if (plugin == null || ids.isEmpty()) emptyList() else try {
+                    withTimeoutOrNull(5_000) {
+                        pluginManager.withScope {
+                            plugin.use { metadataTrackAPI.recommendationsBasedOnTracks(ids, limit = 20) }
+                        }
+                    }.orEmpty().map { QueueEntry.StreamingTrack(it, "") }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logger.w(e) { "Wave recommendations unavailable, playing familiar tracks" }
+                    emptyList()
+                }
+                val fresh = waveSeeds(emptyList(), discoveries, blockedTracks, blockedArtists)
+                if (jam.role.value == JamRole.Guest) wave.value = WaveState.Guest
+                else if (pluginManager.selectedMetadataPlugin.value !== plugin) wave.value = WaveState.Failed
+                else {
+                    queue.loadWave(waveMix(seeds, fresh))
+                    wave.value = WaveState.Idle
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logger.e(e) { "Failed to start My Wave" }
+                wave.value = WaveState.Failed
+            } finally {
+                wave.compareAndSet(WaveState.Loading, WaveState.Idle)
+            }
+        }
+    }
 
     private val state = MutableStateFlow<HomeScreenState>(HomeScreenState.Loading)
 
@@ -97,7 +181,7 @@ class HomeScreenViewModel(
 
     /** Which optional shortcuts the phone header shows (Support is always there). */
     val headerButtons: StateFlow<HomeHeaderButtons> = settingsSource.userSettings
-        .map { HomeHeaderButtons(devices = it.showHomeDevicesButton, jam = it.showHomeJamButton) }
+        .map { HomeHeaderButtons(jam = it.showHomeJamButton) }
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.Eagerly, HomeHeaderButtons())
 
@@ -187,7 +271,7 @@ class HomeScreenViewModel(
     }
 }
 
-data class HomeHeaderButtons(val devices: Boolean = false, val jam: Boolean = false)
+data class HomeHeaderButtons(val jam: Boolean = false)
 
 /**
  * Applies the Home settings: the user's order and hidden rows to the first chip ("All", the plugin's own Home;

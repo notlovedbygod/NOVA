@@ -95,7 +95,6 @@ fun AppSidebar(
     connectStatusViewModel: ConnectStatusViewModel = koinViewModel()
 ) {
     val connectStatus by connectStatusViewModel.uiState.collectAsStateWithLifecycle()
-    val remoteStatus = connectStatus.remote?.let { remoteStatusLabel(it) }
     val jamStatus = connectStatus.jam?.let { jamStatusLabel(it) }
     var expanded by rememberSaveable { mutableStateOf(true) }
     val groupExpansion = remember { mutableStateMapOf<String, Boolean>() }
@@ -152,7 +151,6 @@ fun AppSidebar(
                                             item = item,
                                             selected = selected,
                                             status = when (item.route) {
-                                                Routes.Devices -> remoteStatus
                                                 Routes.Jam -> jamStatus
                                                 else -> null
                                             },

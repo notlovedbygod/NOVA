@@ -16,6 +16,10 @@
   -->
 
 <resources>
+    <string name="wave_title">My Wave</string>
+    <string name="wave_empty">Play a few songs, save a track or add a music folder to start your mix.</string>
+    <string name="wave_failed">Could not start My Wave. Check your connection and try again.</string>
+    <string name="wave_guest">Only the host can start My Wave in a Jam.</string>
     <string name="queue_title">Queue</string>
     <string name="queue_clear_queue">Clear Queue</string>
     <string name="queue_filter_queue">Filter queue...</string>
@@ -1503,4 +1507,9 @@
     <string name="widget_config_show_shuffle_repeat">Shuffle and repeat</string>
     <string name="widget_config_show_shuffle_repeat_subtitle">On the larger sizes; buttons that don’t fit are hidden</string>
     <string name="widget_config_save">Save</string>
+    <string name="settings_wallpaper_title">App background</string>
+    <string name="settings_wallpaper_pick">Choose an image from this computer</string>
+    <string name="settings_wallpaper_change">Choose a different image</string>
+    <string name="settings_wallpaper_reset">Restore theme background</string>
+    <string name="settings_wallpaper_failed">Could not update background. Try a PNG or JPEG up to 20 MB and 32 megapixels.</string>
 </resources>

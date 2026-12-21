@@ -69,7 +69,7 @@ class DesktopStatesGalleryTest {
                     Box(Modifier.fillMaxSize().appBackground()) {
                         HomeSectionsContent(
                             state = state, onMove = { _, _ -> }, onDragStop = {}, onHide = {}, onShow = {},
-                            onShowCarousel = {}, onShowGenres = {}, onShowDevicesButton = {}, onShowJamButton = {}, onRetry = {})
+                            onShowCarousel = {}, onShowGenres = {}, onShowJamButton = {}, onRetry = {})
                     }
                 }
             }

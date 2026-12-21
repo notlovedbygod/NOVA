@@ -23,6 +23,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import org.spotube.spotube.core.ui.theming.DesktopWallpaperStore
+import org.spotube.spotube.core.ui.theming.LocalDesktopWallpaper
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -165,6 +167,9 @@ fun main() {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     nucleusApplication(backend = NucleusBackend.Tao) {
+        val wallpaper = remember {
+            DesktopWallpaperStore(appScope, java.nio.file.Path.of(KoinPathsProvider.paths.getApplicationDataDirPath()))
+        }
         val windowStateRepository = remember { KoinServicesProvider.windowStateRepository }
         // Needed before the window is created, so the one-time read at startup is blocking
         val restored = remember { restoreWindowState(runBlocking { windowStateRepository.load() }) }
@@ -236,6 +241,7 @@ fun main() {
             CompositionLocalProvider(
                 LocalApplicationScope provides this@nucleusApplication,
                 LocalWindowScope provides this@DecoratedWindow,
+                LocalDesktopWallpaper provides wallpaper,
                 LocalWindowState provides windowState
             ) {
                 App()

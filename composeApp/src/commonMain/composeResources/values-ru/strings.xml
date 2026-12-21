@@ -16,6 +16,10 @@
   -->
 
 <resources>
+    <string name="wave_title">Моя волна</string>
+    <string name="wave_empty">Послушайте несколько треков, добавьте их в избранное или выберите папку с музыкой.</string>
+    <string name="wave_failed">Не удалось запустить волну. Проверьте соединение и попробуйте снова.</string>
+    <string name="wave_guest">В совместной сессии запустить волну может только ведущий.</string>
     <string name="queue_title">Очередь</string>
     <string name="queue_clear_queue">Очистить очередь</string>
     <string name="queue_filter_queue">Фильтр очереди...</string>
@@ -1117,4 +1121,9 @@
     <string name="profile_add_service">Добавить сервис</string>
     <string name="settings_theme_glass_name">Glass</string>
     <string name="settings_theme_glass_description">Современная и лёгкая, как нынешние мессенджеры: мини-плеер и вкладки парят стеклянными капсулами над содержимым, крупные заголовки, сгруппированные списки с цветными иконками и плеер в цветах обложки. «Настроить → Glass → Solid» выключает размытие на слабых телефонах.</string>
+    <string name="settings_wallpaper_title">Фон приложения</string>
+    <string name="settings_wallpaper_pick">Выбрать изображение с компьютера</string>
+    <string name="settings_wallpaper_change">Выбрать другое изображение</string>
+    <string name="settings_wallpaper_reset">Вернуть фон темы</string>
+    <string name="settings_wallpaper_failed">Не удалось обновить фон. Попробуйте PNG или JPEG до 20 МБ и 32 Мп.</string>
 </resources>
